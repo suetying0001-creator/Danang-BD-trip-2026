@@ -237,7 +237,6 @@
   </main>
 
   <script>
-    // 基準酒店座標（相對位置視覺化用）：Balcona Hotel 位於美溪沙灘東側海濱
     const DAYS = [
       {
         id: 'd1',
@@ -413,7 +412,7 @@
         id: 'd3',
         label: 'Day 3',
         date: '12/3（週四）',
-        title: '貓狗咖啡慢活・Pizza 4P's 之夜',
+        title: '貓狗咖啡慢活・Pizza 4P’s 之夜',
         badge: '睡到自然醒＋擼貓逗狗',
         illustration: 'coffee',
         mapSummary: '先在海灘北側吃越菜，午後進海洲區撸貓與吃 Pizza，距酒店 0 – 3.6 km',
@@ -461,9 +460,9 @@
           },
           {
             step: 4,
-            shortName: 'Pizza 4P's',
+            shortName: 'Pizza 4P’s',
             time: '18:30',
-            name: 'Pizza 4P's Hoang Van Thu',
+            name: 'Pizza 4P’s Hoang Van Thu',
             district: '海洲區 Hoàng Văn Thụ',
             distFromHotel: '3.6 km',
             transport: '距 Phin Cu 1.5 km・車程約 6 分鐘',
@@ -764,7 +763,7 @@
 
     const CHECKLIST = [
       { id: 'c1', text: '預約 12/2 19:00 Cabanon Palace 生日晚餐（備註慶生）' },
-      { id: 'c2', text: '預約 Pizza 4P's (Hoang Van Thu) 12/3 18:30 晚餐' },
+      { id: 'c2', text: '預約 Pizza 4P’s (Hoang Van Thu) 12/3 18:30 晚餐' },
       { id: 'c3', text: '預約 Herbal Spa 四手聯彈按摩＋越式洗頭（12/4 18:00）' },
       { id: 'c4', text: '購買巴拿山 Sun World 純門票（不買自助餐套票）' },
       { id: 'c5', text: '護照效期確認、越南上網卡/eSIM 與 Grab App 綁卡' },
@@ -778,7 +777,7 @@
       { t: '2026-12-01T11:40:00+07:00', title: '🇻🇳 抵達峴港國際機場 T2', meta: '12/1 11:40 (UTC+7) 叫 Grab 前往 Balcona Hotel' },
       { t: '2026-12-02T09:30:00+07:00', title: '🎂 生日快樂！Day 2 粉紅大教堂晨拍', meta: '12/2 09:30 (UTC+7) 越菜午餐・酒店旁咖啡廳・生日 SPA・Cabanon 大餐' },
       { t: '2026-12-02T19:00:00+07:00', title: '🥂 生日浪漫晚餐：Cabanon Palace', meta: '12/2 19:00 (UTC+7) 隨後可逛山茶夜市喝現榨蘋果汁' },
-      { t: '2026-12-03T14:30:00+07:00', title: '🐱 Day 3：Phin Cu 貓狗咖啡廳', meta: '12/3 14:30 (UTC+7) 18:30 吃 Pizza 4P's' },
+      { t: '2026-12-03T14:30:00+07:00', title: '🐱 Day 3：Phin Cu 貓狗咖啡廳', meta: '12/3 14:30 (UTC+7) 18:30 吃 Pizza 4P’s' },
       { t: '2026-12-04T08:30:00+07:00', title: '🏔️ Day 4：巴拿山全日行程', meta: '12/4 08:30 (UTC+7) 17:00 前下山・18:00 Herbal Spa 四手按摩' },
       { t: '2026-12-05T10:30:00+07:00', title: '🏮 Day 5：五行山＆會安古鎮燈籠夜', meta: '12/5 10:30 (UTC+7) 吃 Madam Khanh 法包與 Restaurant JAN 煎餅' },
       { t: '2026-12-06T21:00:00+07:00', title: '🐉 龍橋週末噴火噴水秀', meta: '12/6 21:00 (UTC+7) 建議 20:40 到龍頭東側橋畔卡位' },
@@ -805,17 +804,12 @@
     function renderDayMap(day) {
       const container = document.getElementById('dayMapCard');
       const hp = day.hotelPin;
-
-      // 連線路徑（依當天行程順序連起來）
       const polyPoints = day.items.map(it => `${it.pin.x},${it.pin.y}`).join(' ');
-
-      // 酒店輻射虛線（顯示每個行程點到酒店的空間關係）
       const radialLines = day.items.map(it => {
         if (it.pin.x === hp.x && it.pin.y === hp.y) return '';
         return `<line x1="${hp.x}" y1="${hp.y}" x2="${it.pin.x}" y2="${it.pin.y}" stroke="#C68B73" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.65"/>`;
       }).join('');
 
-      // 景點圓點與序號標記
       const stopNodes = day.items.map(it => {
         const isHotelSpot = it.pin.x === hp.x && it.pin.y === hp.y;
         if (isHotelSpot) return '';
@@ -831,7 +825,6 @@
         `;
       }).join('');
 
-      // 距離速覽膠囊清單（每個行程點與酒店的距離 & 所在位置）
       const distRows = day.items.map(it => `
         <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-2xl bg-morandi-surface/80 dark:bg-[#171A1E] text-xs">
           <div class="flex items-center gap-2 min-w-0">
@@ -860,28 +853,19 @@
           </a>
         </div>
 
-        <!-- 手繪風格當日位置示意地圖 -->
         <div class="rounded-2xl overflow-hidden border border-morandi-line dark:border-[#323841] bg-[#E8EFEA]">
           <svg viewBox="0 0 320 165" class="w-full h-auto block" role="img" aria-label="${day.label} 景點與酒店相對位置圖">
-            <!-- 海岸與陸地手繪底圖 -->
             <rect x="0" y="0" width="320" height="165" fill="#DCE8EC"/>
             <path d="M 0,0 L 238,0 C 245,35 248,75 256,115 C 262,140 272,155 280,165 L 0,165 Z" fill="#F5F1EA" stroke="#CFC6B8" stroke-width="1.8"/>
-            <!-- 韓江／河道手繪線 -->
             <path d="M 176,0 C 172,48 170,95 162,165" fill="none" stroke="#B8D4DF" stroke-width="6" stroke-linecap="round"/>
             <text x="292" y="45" font-size="8.5" font-weight="700" fill="#5D7E8C" text-anchor="middle">南中國海</text>
             <text x="292" y="57" font-size="7.5" fill="#5D7E8C" text-anchor="middle">美溪海岸</text>
             <text x="162" y="22" font-size="7.5" font-weight="700" fill="#5D7E8C" text-anchor="middle">韓江</text>
 
-            <!-- 與酒店的距離虛線 -->
             ${radialLines}
-
-            <!-- 當日行程動線 -->
             <polyline points="${polyPoints}" fill="none" stroke="#5E7469" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
-
-            <!-- 行程節點 -->
             ${stopNodes}
 
-            <!-- Balcona Hotel 基準大本營圖釘 -->
             <g>
               <circle cx="${hp.x}" cy="${hp.y}" r="11" fill="#C68B73" fill-opacity="0.25"/>
               <circle cx="${hp.x}" cy="${hp.y}" r="7" fill="#C68B73" stroke="#FFFFFF" stroke-width="2"/>
@@ -892,7 +876,6 @@
           </svg>
         </div>
 
-        <!-- 每個行程與酒店之間的距離及位置列表 -->
         <div class="mt-2.5 space-y-1.5">
           ${distRows}
         </div>
