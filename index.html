@@ -1,1319 +1,832 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>峴港 8 日慢活美食旅行手冊 | 2026.12.01 - 12.08</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<title>峴港・會安 8 日慢活美食手冊 | 2026.12.01 - 12.08</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          morandi: {
+            bg: '#F3EFEA',
+            card: '#FAF8F5',
+            surface: '#EAE4DC',
+            ink: '#2F3437',
+            muted: '#6C7378',
+            line: '#DCD4C9',
+            sage: '#7D9488',
+            sageDark: '#5E7469',
+            terracotta: '#C68B73',
+            terracottaDark: '#A86E56',
+            rose: '#B87D8B',
+            slate: '#778A99',
+            sand: '#C9B393'
+          }
+        }
+      }
+    }
+  };
+</script>
 <style>
   :root {
-    --bg: #faf8f5;
-    --card-bg: #ffffff;
-    --card-alt: #f3efe8;
-    --text: #22252a;
-    --text-muted: #5c6370;
-    --border: #e5dfd5;
-    --accent: #d96b27;
-    --accent-soft: rgba(217, 107, 39, 0.12);
-    --teal: #1b7f79;
-    --teal-soft: rgba(27, 127, 121, 0.12);
-    --warn: #c0392b;
-    --warn-soft: rgba(192, 57, 43, 0.12);
-    --shadow: 0 4px 16px rgba(34, 37, 42, 0.06);
-    --radius: 16px;
+    color-scheme: light dark;
   }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #121518;
-      --card-bg: #1b2025;
-      --card-alt: #232930;
-      --text: #eceef2;
-      --text-muted: #9aa2b1;
-      --border: #2e3640;
-      --accent: #f08a4b;
-      --accent-soft: rgba(240, 138, 75, 0.16);
-      --teal: #4db6ac;
-      --teal-soft: rgba(77, 182, 172, 0.16);
-      --warn: #ff6b6b;
-      --warn-soft: rgba(255, 107, 107, 0.16);
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-    }
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    padding: 16px 14px 48px;
     -webkit-font-smoothing: antialiased;
   }
-
-  .container {
-    max-width: 760px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  header.hero-header {
-    text-align: center;
-    padding: 10px 4px 2px;
-  }
-
-  header.hero-header h1 {
-    font-size: 1.55rem;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-  }
-
-  header.hero-header .subtitle {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-top: 4px;
-  }
-
-  .card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 16px;
-    box-shadow: var(--shadow);
-  }
-
-  .section-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-title span.badge-tag {
-    font-size: 0.72rem;
-    font-weight: 600;
-    background: var(--teal-soft);
-    color: var(--teal);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  /* 1. 此刻關注卡片 */
-  .focus-card {
-    background: linear-gradient(135deg, var(--card-bg) 0%, var(--card-alt) 100%);
-    border: 1.5px solid var(--accent);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .focus-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    background: var(--accent-soft);
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 1.6s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.8); }
-  }
-
-  .focus-event-title {
-    font-size: 1.25rem;
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-
-  .focus-event-meta {
-    font-size: 0.88rem;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-  }
-
-  .countdown-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .cd-box {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 4px;
-    text-align: center;
-  }
-
-  .cd-num {
-    font-size: 1.7rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    color: var(--accent);
-    line-height: 1.15;
-  }
-
-  .cd-unit {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
-
-  .clock-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    border-top: 1px dashed var(--border);
-    padding-top: 10px;
-  }
-
-  /* 2. 手繪感總覽地圖 */
-  .map-wrapper {
-    width: 100%;
-    background: var(--card-alt);
-    border-radius: 12px;
-    padding: 10px;
-    border: 1px solid var(--border);
-  }
-
-  .map-wrapper svg {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .map-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    margin-top: 10px;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-  }
-
-  .legend-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .legend-line {
-    width: 16px;
-    height: 3px;
-    border-radius: 2px;
-  }
-
-  /* 3. 已確認訂單 */
-  .booking-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .booking-item {
-    background: var(--card-alt);
-    border-radius: 12px;
-    padding: 13px 14px;
-    border-left: 4px solid var(--teal);
-  }
-
-  .booking-item.flight {
-    border-left-color: var(--accent);
-  }
-
-  .booking-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 0.98rem;
-    margin-bottom: 6px;
-  }
-
-  .booking-status {
-    font-size: 0.72rem;
-    padding: 2px 8px;
-    border-radius: 6px;
-    background: var(--teal-soft);
-    color: var(--teal);
-    font-weight: 600;
-  }
-
-  .booking-detail {
-    font-size: 0.86rem;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .booking-detail strong {
-    color: var(--text);
-  }
-
-  /* 地點超連結 */
-  a.map-link {
-    color: var(--teal);
-    text-decoration: none;
-    font-weight: 600;
-    border-bottom: 1px dashed var(--teal);
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    transition: opacity 0.15s;
-  }
-
-  a.map-link:hover {
-    opacity: 0.78;
-  }
-
-  a.phone-link {
-    color: var(--accent);
-    text-decoration: none;
-    font-weight: 600;
-  }
-
-  /* 4. 逐日行程 */
-  .day-card {
-    margin-bottom: 16px;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .day-header {
-    padding: 14px 16px;
-    background: var(--card-alt);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .day-title-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .day-title {
-    font-size: 1.05rem;
-    font-weight: 800;
-  }
-
-  .day-color-pill {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 6px;
-  }
-
-  .day-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn-mini {
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--card-bg);
-    color: var(--text);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .btn-mini.nav-all {
-    background: var(--teal);
-    color: #fff;
-    border-color: var(--teal);
-  }
-
-  .day-route-drawer {
+  .no-scrollbar::-webkit-scrollbar {
     display: none;
-    padding: 12px 16px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    font-size: 0.84rem;
   }
-
-  .day-route-drawer.open {
-    display: block;
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
-
-  .route-chain {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-  }
-
-  .route-node {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-weight: 600;
-    font-size: 0.8rem;
-  }
-
-  .timeline {
-    padding: 12px 16px;
-  }
-
-  .tl-row {
-    display: grid;
-    grid-template-columns: 82px 1fr;
-    gap: 10px;
-    padding: 10px 0;
-    border-bottom: 1px dashed var(--border);
-  }
-
-  .tl-row:last-child {
-    border-bottom: none;
-    padding-bottom: 2px;
-  }
-
-  .tl-time {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    line-height: 1.35;
-  }
-
-  .tl-tz {
-    display: block;
-    font-size: 0.68rem;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-
-  .tl-content {
-    font-size: 0.92rem;
-  }
-
-  .tl-place {
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .tl-desc {
-    font-size: 0.84rem;
-    color: var(--text-muted);
-  }
-
-  .book-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    background: var(--warn-soft);
-    color: var(--warn);
-    border: 1px solid var(--warn);
-    padding: 1px 6px;
-    border-radius: 5px;
-    margin-left: 5px;
-    vertical-align: middle;
-  }
-
-  .alt-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    background: var(--teal-soft);
-    color: var(--teal);
-    padding: 1px 6px;
-    border-radius: 5px;
-    margin-left: 5px;
-    vertical-align: middle;
-  }
-
-  /* 候補靈感庫 */
-  .backup-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  @media (min-width: 600px) {
-    .backup-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  .backup-card {
-    background: var(--card-alt);
-    border-radius: 10px;
-    padding: 11px 12px;
-    border: 1px solid var(--border);
-    font-size: 0.85rem;
-  }
-
-  .backup-card-title {
-    font-weight: 700;
-    margin-bottom: 3px;
-  }
-
-  .backup-card-desc {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-  }
-
-  /* 5. 待辦清單（純列表，不可勾選） */
-  ul.todo-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  ul.todo-list li {
-    background: var(--card-alt);
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 0.88rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 9px;
-  }
-
-  .todo-priority {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 5px;
-    white-space: nowrap;
-    margin-top: 2px;
-  }
-
-  .prio-high {
-    background: var(--warn-soft);
-    color: var(--warn);
-  }
-
-  .prio-mid {
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-
-  .prio-low {
-    background: var(--teal-soft);
-    color: var(--teal);
-  }
-
-  /* 6. 實用貼士 */
-  .tips-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 0.88rem;
-  }
-
-  .tips-list li {
-    padding-left: 14px;
-    border-left: 3px solid var(--accent);
-  }
-
-  footer {
-    text-align: center;
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-top: 8px;
+  .sketch-stroke {
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 </style>
 </head>
-<body>
+<body class="bg-morandi-bg text-morandi-ink dark:bg-[#16191C] dark:text-[#ECEAE4] min-h-screen pb-16 transition-colors duration-200">
 
-<div class="container">
-  <header class="hero-header">
-    <h1>🇻🇳 峴港・會安 8 日慢活美食手冊</h1>
-    <div class="subtitle">2026年12月1日（週二）– 12月8日（週二）｜2 人同行｜全程 Grab 慢活版</div>
+  <!-- 頂部手繪橫幅與此刻關注倒數 -->
+  <header class="max-w-xl mx-auto px-4 pt-5 pb-3">
+    <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-morandi-sage/20 text-morandi-sageDark dark:text-[#9AB5A7]">
+            <span>2026.12.01 – 12.08</span>
+            <span>・8 日慢活</span>
+          </span>
+          <h1 class="text-xl font-extrabold tracking-tight mt-2">峴港・會安 8 日美食手冊</h1>
+          <p class="text-xs text-morandi-muted dark:text-[#A4ABB3] mt-0.5">
+            2 人同行・連住 Balcona Hotel・含 12/2 生日特別行程
+          </p>
+        </div>
+        <!-- 手繪小插畫：海灘椰子與飛機 -->
+        <svg class="w-16 h-16 shrink-0 text-morandi-terracotta dark:text-[#DDA38B]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="56" cy="22" r="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+          <path d="M10 64 Q40 58 70 64" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/>
+          <path d="M24 61 L26 36" stroke="#5E7469" stroke-width="2.5" class="sketch-stroke"/>
+          <path d="M26 36 Q15 29 10 36" stroke="#5E7469" stroke-width="2.2" class="sketch-stroke"/>
+          <path d="M26 36 Q22 24 14 25" stroke="#5E7469" stroke-width="2.2" class="sketch-stroke"/>
+          <path d="M26 36 Q33 25 41 28" stroke="#5E7469" stroke-width="2.2" class="sketch-stroke"/>
+          <path d="M26 36 Q37 33 42 40" stroke="#5E7469" stroke-width="2.2" class="sketch-stroke"/>
+          <path d="M44 18 L66 11 L58 20 L63 26 L54 22 L48 26 L50 19 Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="1.8" class="sketch-stroke"/>
+        </svg>
+      </div>
+
+      <!-- 此刻關注倒計時 -->
+      <div class="mt-3.5 pt-3 border-t border-dashed border-morandi-line dark:border-[#323841]">
+        <div class="flex items-center justify-between text-[11px] font-semibold text-morandi-terracottaDark dark:text-[#E2A890] mb-1.5">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-morandi-terracotta animate-pulse"></span>
+            此刻關注・下一個節點
+          </span>
+          <span id="clockPair" class="text-morandi-muted dark:text-[#9FA6B0] font-normal">HKT / ICT</span>
+        </div>
+        <div id="nextTitle" class="text-sm font-bold leading-snug">載入行程節點中...</div>
+        <div id="nextMeta" class="text-xs text-morandi-muted dark:text-[#9FA6B0] mt-0.5">校準時區中...</div>
+        <div class="grid grid-cols-4 gap-2 mt-2.5">
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl py-2 text-center border border-morandi-line/70 dark:border-[#2C323B]">
+            <div id="cdD" class="text-base font-extrabold tabular-nums text-morandi-sageDark dark:text-[#9FC0B0]">--</div>
+            <div class="text-[10px] text-morandi-muted dark:text-[#8E96A0]">天</div>
+          </div>
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl py-2 text-center border border-morandi-line/70 dark:border-[#2C323B]">
+            <div id="cdH" class="text-base font-extrabold tabular-nums text-morandi-sageDark dark:text-[#9FC0B0]">--</div>
+            <div class="text-[10px] text-morandi-muted dark:text-[#8E96A0]">時</div>
+          </div>
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl py-2 text-center border border-morandi-line/70 dark:border-[#2C323B]">
+            <div id="cdM" class="text-base font-extrabold tabular-nums text-morandi-sageDark dark:text-[#9FC0B0]">--</div>
+            <div class="text-[10px] text-morandi-muted dark:text-[#8E96A0]">分</div>
+          </div>
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl py-2 text-center border border-morandi-line/70 dark:border-[#2C323B]">
+            <div id="cdS" class="text-base font-extrabold tabular-nums text-morandi-sageDark dark:text-[#9FC0B0]">--</div>
+            <div class="text-[10px] text-morandi-muted dark:text-[#8E96A0]">秒</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <!-- 1. 頂部「此刻關注」卡片 -->
-  <section class="card focus-card" aria-label="此刻關注與倒計時">
-    <div class="focus-label"><span class="pulse-dot"></span> 此刻關注・下一個行程節點</div>
-    <div class="focus-event-title" id="nextEventTitle">載入行程時間中...</div>
-    <div class="focus-event-meta" id="nextEventMeta">正在校準跨時區時間...</div>
+  <!-- 頂部天數切換標籤（Day 1 ~ Day 8） -->
+  <nav aria-label="天數切換" class="sticky top-0 z-30 bg-morandi-bg/95 dark:bg-[#16191C]/95 backdrop-blur border-y border-morandi-line dark:border-[#2C323B] py-2.5">
+    <div id="dayTabs" class="max-w-xl mx-auto px-4 flex gap-2 overflow-x-auto no-scrollbar"></div>
+  </nav>
 
-    <div class="countdown-grid">
-      <div class="cd-box"><div class="cd-num" id="cdDays">--</div><div class="cd-unit">天</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdHours">--</div><div class="cd-unit">時</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdMins">--</div><div class="cd-unit">分</div></div>
-      <div class="cd-box"><div class="cd-num" id="cdSecs">--</div><div class="cd-unit">秒</div></div>
-    </div>
+  <!-- 主內容單欄：當前天數時間軸卡片 -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+    <section id="dayBanner" class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3"></section>
+    <section id="timelineList" class="space-y-3.5" aria-label="當日時間軸行程"></section>
 
-    <div class="clock-bar">
-      <span>🇭🇰 香港時間 (UTC+8)：<strong id="clockHK">--:--:--</strong></span>
-      <span>🇻🇳 峴港時間 (UTC+7)：<strong id="clockVN">--:--:--</strong></span>
-    </div>
-  </section>
+    <!-- 折疊式工具抽屜：行前清單 / 匯率換算 / 緊急聯絡資訊 -->
+    <section class="space-y-3 pt-1" aria-label="實用工具抽屜">
+      <div class="text-xs font-bold tracking-wider uppercase text-morandi-muted dark:text-[#9FA6B0] px-1">
+        實用抽屜・行前清單 / 匯率換算 / 緊急聯絡
+      </div>
 
-  <!-- 2. 手繪感 SVG 行程總覽地圖 -->
-  <section class="card">
-    <div class="section-title">🗺️ 行程總覽手繪路線圖 <span class="badge-tag">全程 7 晚住同一酒店</span></div>
-    <div class="map-wrapper">
-      <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="峴港與會安 8 日手繪路線總覽圖">
-        <!-- 海洋背景 -->
-        <rect x="0" y="0" width="640" height="380" rx="10" fill="#d9eef5" opacity="0.45"/>
-        <!-- 陸地輪廓 (手繪感曲線) -->
-        <path d="M 0,0 L 360,0 C 375,35 455,25 470,55 C 485,85 410,95 385,105 C 365,115 375,165 395,215 C 415,265 445,315 475,380 L 0,380 Z"
-              fill="#f4efe4" stroke="#c9bfa9" stroke-width="2.5" stroke-linejoin="round"/>
-        <!-- 韓江與秋盆河水系 -->
-        <path d="M 335,98 C 325,135 322,175 330,220 C 335,245 315,270 295,290"
-              fill="none" stroke="#8ecae6" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
-        <path d="M 442,322 C 410,328 380,335 350,348"
-              fill="none" stroke="#8ecae6" stroke-width="6" stroke-linecap="round" opacity="0.75"/>
+      <!-- 抽屜 1：可勾選的行前／行李清單 -->
+      <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDrawer('drawerChecklist', 'chevChecklist')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="flex items-center gap-2.5">
+            <!-- 手繪清單插畫 -->
+            <svg class="w-6 h-6 text-morandi-sageDark dark:text-[#9FC0B0]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="6" y="5" width="20" height="23" rx="4" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M10 12 L12 14 L15 10" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M18 12 H22" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M10 19 H22" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+            </svg>
+            <span class="font-bold text-sm">可勾選・行前與行李清單</span>
+            <span id="checklistProgress" class="text-[11px] px-2 py-0.5 rounded-full bg-morandi-sage/20 text-morandi-sageDark dark:text-[#9FC0B0] font-semibold">0/8</span>
+          </span>
+          <span id="chevChecklist" class="text-xs text-morandi-muted transition-transform">▼</span>
+        </button>
+        <div id="drawerChecklist" class="hidden px-4 pb-4 pt-1 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-2"></div>
+      </div>
 
-        <!-- 海域文字 -->
-        <text x="515" y="165" font-size="13" fill="#4a7c9b" font-weight="700" letter-spacing="2">南中國海</text>
-        <text x="502" y="185" font-size="11" fill="#4a7c9b">美溪沙灘海岸線</text>
-
-        <!-- 每日路線 (不同顏色虛線/實線) -->
-        <!-- Day 4: 巴拿山 (西側山區) -->
-        <path d="M 378,175 Q 230,145 95,120" fill="none" stroke="#8e44ad" stroke-width="3" stroke-dasharray="6,4"/>
-        <!-- Day 2: 山茶半島 + 粉紅教堂 -->
-        <path d="M 378,175 Q 345,140 332,145 Q 395,95 448,58" fill="none" stroke="#2980b9" stroke-width="3"/>
-        <!-- Day 3 & 6: 市區美食 & Pizza 4P's & 龍橋 -->
-        <path d="M 378,175 Q 345,165 330,165 Q 332,188 338,195" fill="none" stroke="#e67e22" stroke-width="3"/>
-        <!-- Day 5: 五行山 -> 迦南島 -> 會安古鎮 -->
-        <path d="M 378,175 Q 392,215 398,242 Q 422,285 436,316 Q 425,326 410,326" fill="none" stroke="#16a085" stroke-width="3.2"/>
-        <!-- Day 1 & 8: 峴港機場 -->
-        <path d="M 378,175 L 285,172" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="3,3"/>
-
-        <!-- 地標節點 -->
-        <!-- 巴拿山 -->
-        <circle cx="95" cy="120" r="6" fill="#8e44ad" stroke="#fff" stroke-width="2"/>
-        <text x="55" y="105" font-size="12" font-weight="700" fill="#5b2c6f">🏔️ 巴拿山 (D4)</text>
-
-        <!-- 山茶半島靈應寺 -->
-        <circle cx="448" cy="58" r="6" fill="#2980b9" stroke="#fff" stroke-width="2"/>
-        <text x="415" y="44" font-size="12" font-weight="700" fill="#1b4f72">🙏 山茶半島 (D2)</text>
-
-        <!-- 峴港機場 -->
-        <circle cx="285" cy="172" r="6" fill="#c0392b" stroke="#fff" stroke-width="2"/>
-        <text x="205" y="176" font-size="11.5" font-weight="700" fill="#922b21">✈️ 峴港機場 DAD</text>
-
-        <!-- 市區核心 (粉紅教堂/Con Market/4P's/龍橋) -->
-        <circle cx="330" cy="155" r="6" fill="#e67e22" stroke="#fff" stroke-width="2"/>
-        <text x="220" y="142" font-size="11.5" font-weight="700" fill="#a04000">⛪ 市區美食 &amp; 龍橋</text>
-        <text x="225" y="156" font-size="10" fill="#6e2c00">(D2 / D3 / D6)</text>
-
-        <!-- 住宿大本營: Balcona Hotel Da Nang -->
-        <rect x="366" y="163" width="24" height="24" rx="6" fill="#d96b27" stroke="#fff" stroke-width="2.5"/>
-        <text x="378" y="179" font-size="13" text-anchor="middle" fill="#fff">🏨</text>
-        <rect x="396" y="156" width="168" height="38" rx="7" fill="#ffffff" stroke="#d96b27" stroke-width="1.5"/>
-        <text x="404" y="172" font-size="11.5" font-weight="800" fill="#d96b27">📍 Balcona Hotel (連住7晚)</text>
-        <text x="404" y="187" font-size="10" fill="#555">美溪沙灘・Bé Ni 2・Herbal Spa</text>
-
-        <!-- 五行山 -->
-        <circle cx="398" cy="242" r="5.5" fill="#16a085" stroke="#fff" stroke-width="2"/>
-        <text x="410" y="246" font-size="11.5" font-weight="700" fill="#0e6251">⛰️ 五行山 (D5)</text>
-
-        <!-- 迦南島椰子船 (後備) -->
-        <circle cx="436" cy="316" r="5" fill="#16a085" stroke="#fff" stroke-width="1.5"/>
-        <text x="446" y="315" font-size="10.5" font-weight="600" fill="#0e6251">🥥 迦南島 (D5後備)</text>
-
-        <!-- 會安古鎮 -->
-        <circle cx="410" cy="326" r="6.5" fill="#16a085" stroke="#fff" stroke-width="2"/>
-        <text x="335" y="346" font-size="12" font-weight="800" fill="#0e6251">🏮 會安古鎮夜景 (D5)</text>
-      </svg>
-    </div>
-    <div class="map-legend">
-      <span class="legend-item"><span class="legend-line" style="background:#c0392b"></span>D1/D8 機場接駁</span>
-      <span class="legend-item"><span class="legend-line" style="background:#2980b9"></span>D2 山茶半島線</span>
-      <span class="legend-item"><span class="legend-line" style="background:#e67e22"></span>D3/D6 市區美食線</span>
-      <span class="legend-item"><span class="legend-line" style="background:#8e44ad"></span>D4 巴拿山線</span>
-      <span class="legend-item"><span class="legend-line" style="background:#16a085"></span>D5 五行山＆會安線</span>
-    </div>
-  </section>
-
-  <!-- 3. 已確認的機票與酒店 -->
-  <section class="card">
-    <div class="section-title">🎫 已確認預訂資訊 <span class="badge-tag">已出票</span></div>
-    <div class="booking-grid">
-      <div class="booking-item flight">
-        <div class="booking-header">
-          <span>🛫 去程航班｜HK Express UO556</span>
-          <span class="booking-status">已出票</span>
-        </div>
-        <div class="booking-detail">
-          <div><strong>時間：</strong>2026年12月1日（週二）10:45 (HKG UTC+8) → 11:40 (DAD UTC+7)</div>
-          <div><strong>航廈：</strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport+Terminal+2" target="_blank" rel="noopener">香港國際機場 T2 ↗</a> → <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Da+Nang+International+Airport+Terminal+2" target="_blank" rel="noopener">峴港國際機場 T2 ↗</a></div>
-          <div><strong>機型與時長：</strong>Airbus A320｜飛行 1 小時 55 分</div>
+      <!-- 抽屜 2：VND ⇄ HKD 匯率換算 -->
+      <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDrawer('drawerFx', 'chevFx')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="flex items-center gap-2.5">
+            <!-- 手繪硬幣插畫 -->
+            <svg class="w-6 h-6 text-morandi-terracottaDark dark:text-[#E2A890]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="13" cy="17" r="8" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <circle cx="21" cy="13" r="7" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+            </svg>
+            <span class="font-bold text-sm">匯率快速換算（VND ⇄ HKD）</span>
+          </span>
+          <span id="chevFx" class="text-xs text-morandi-muted transition-transform">▼</span>
+        </button>
+        <div id="drawerFx" class="hidden px-4 pb-4 pt-2 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-3">
+          <div class="flex items-center justify-between gap-2 text-xs text-morandi-muted dark:text-[#9FA6B0]">
+            <span>參考基準：1 HKD ≈ 3,250 VND（可自行調整）</span>
+            <label class="inline-flex items-center gap-1">
+              <span>匯率:</span>
+              <input id="fxRateInput" type="number" value="3250" min="1000" max="10000" step="10" oninput="calcFx('vnd')" class="w-20 px-2 py-1 rounded-lg bg-morandi-surface dark:bg-[#171A1E] border border-morandi-line dark:border-[#323841] text-morandi-ink dark:text-[#ECEAE4] text-right font-semibold"/>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 border border-morandi-line/70 dark:border-[#2C323B]">
+              <label for="vndInput" class="block text-[11px] font-semibold text-morandi-muted dark:text-[#9FA6B0] mb-1">越南盾 (VND)</label>
+              <input id="vndInput" type="number" value="300000" min="0" step="10000" oninput="calcFx('vnd')" class="w-full bg-transparent text-base font-extrabold focus:outline-none tabular-nums"/>
+              <div id="vndToHkd" class="text-xs text-morandi-sageDark dark:text-[#9FC0B0] font-semibold mt-1">≈ 92.31 HKD</div>
+            </div>
+            <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 border border-morandi-line/70 dark:border-[#2C323B]">
+              <label for="hkdInput" class="block text-[11px] font-semibold text-morandi-muted dark:text-[#9FA6B0] mb-1">港幣 (HKD)</label>
+              <input id="hkdInput" type="number" value="100" min="0" step="10" oninput="calcFx('hkd')" class="w-full bg-transparent text-base font-extrabold focus:outline-none tabular-nums"/>
+              <div id="hkdToVnd" class="text-xs text-morandi-terracottaDark dark:text-[#E2A890] font-semibold mt-1">≈ 325,000 VND</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setQuickVnd(100000)" class="text-xs px-2.5 py-1 rounded-full bg-morandi-surface dark:bg-[#2A3038] border border-morandi-line dark:border-[#373E48]">100k VND</button>
+            <button type="button" onclick="setQuickVnd(300000)" class="text-xs px-2.5 py-1 rounded-full bg-morandi-surface dark:bg-[#2A3038] border border-morandi-line dark:border-[#373E48]">300k VND</button>
+            <button type="button" onclick="setQuickVnd(500000)" class="text-xs px-2.5 py-1 rounded-full bg-morandi-surface dark:bg-[#2A3038] border border-morandi-line dark:border-[#373E48]">500k VND</button>
+            <button type="button" onclick="setQuickVnd(1000000)" class="text-xs px-2.5 py-1 rounded-full bg-morandi-surface dark:bg-[#2A3038] border border-morandi-line dark:border-[#373E48]">1,000k VND</button>
+          </div>
         </div>
       </div>
 
-      <div class="booking-item flight">
-        <div class="booking-header">
-          <span>🛬 回程航班｜HK Express UO559</span>
-          <span class="booking-status">已出票</span>
-        </div>
-        <div class="booking-detail">
-          <div><strong>時間：</strong>2026年12月8日（週二）18:30 (DAD UTC+7) → 21:25 (HKG UTC+8)</div>
-          <div><strong>航廈：</strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Da+Nang+International+Airport+Terminal+2" target="_blank" rel="noopener">峴港國際機場 T2 ↗</a> → <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport+Terminal+1" target="_blank" rel="noopener">香港國際機場 T1 ↗</a></div>
-          <div><strong>提醒：</strong>建議 16:00 (UTC+7) 前抵達峴港機場辦理登機</div>
-        </div>
-      </div>
-
-      <div class="booking-item">
-        <div class="booking-header">
-          <span>🏨 全程住宿｜峴港巴洛那酒店 (Balcona Hotel Da Nang)</span>
-          <span class="booking-status">連住 7 晚</span>
-        </div>
-        <div class="booking-detail">
-          <div><strong>日期：</strong>2026年12月1日 14:00 Check-in – 12月8日 12:00 Check-out（1 間雙人房）</div>
-          <div><strong>地址：</strong><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Balcona+Hotel+Da+Nang+288+Vo+Nguyen+Giap" target="_blank" rel="noopener">288 Võ Nguyên Giáp, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng ↗</a></div>
-          <div><strong>前臺電話：</strong><a class="phone-link" href="tel:+842366299292">+84 236 6299 292</a>（美溪沙灘正對面）</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. 逐日行程 -->
-  <section>
-    <div class="section-title" style="padding: 0 4px;">📅 逐日慢活行程表 <span class="badge-tag">點擊地點可直接導航</span></div>
-
-    <!-- DAY 1 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#c0392b"></span>Day 1｜12月1日（週二）抵達峴港・美溪初見</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d1')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Da+Nang+International+Airport&destination=Moc+Quan+Seafood+Da+Nang&waypoints=Balcona+Hotel+Da+Nang|Bun+Bo+Ba+Roi+Da+Nang|My+Khe+Beach&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
+      <!-- 抽屜 3：緊急聯絡資訊與航班酒店 -->
+      <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDrawer('drawerEmergency', 'chevEmergency')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="flex items-center gap-2.5">
+            <!-- 手繪救生圈/電話插畫 -->
+            <svg class="w-6 h-6 text-morandi-rose" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <circle cx="16" cy="16" r="4.5" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M12.8 7.5 L14 11.6 M19.2 7.5 L18 11.6 M12.8 24.5 L14 20.4 M19.2 24.5 L18 20.4" stroke="currentColor" stroke-width="1.8" class="sketch-stroke"/>
+            </svg>
+            <span class="font-bold text-sm">緊急聯絡資訊・航班與酒店</span>
+          </span>
+          <span id="chevEmergency" class="text-xs text-morandi-muted transition-transform">▼</span>
+        </button>
+        <div id="drawerEmergency" class="hidden px-4 pb-4 pt-2 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-2.5 text-xs">
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 space-y-1">
+            <div class="font-bold text-sm">🏨 Balcona Hotel Da Nang（連住 7 晚）</div>
+            <div class="text-morandi-muted dark:text-[#9FA6B0]">288 Võ Nguyên Giáp, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng</div>
+            <div>前臺電話：<a href="tel:+842366299292" class="underline font-semibold text-morandi-sageDark dark:text-[#9FC0B0]">+84 236 6299 292</a></div>
           </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d1">
-          <strong>今日動線（機場 → 酒店 → 順化牛粉 → 美溪沙灘 → 晚餐）：</strong>
-          <div class="route-chain">
-            <span class="route-node">峴港機場 T2</span> →
-            <span class="route-node">Balcona Hotel</span> →
-            <span class="route-node">Bún Bò Bà Rơi</span> →
-            <span class="route-node">美溪沙灘</span> →
-            <span class="route-node">Mộc quán Seafood</span>
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 space-y-1">
+            <div class="font-bold text-sm">✈️ 航班資訊（HK Express）</div>
+            <div>去程 UO556：12/1 10:45 (HKT) → 11:40 (ICT)｜香港 T2 → 峴港 T2</div>
+            <div>回程 UO559：12/8 18:30 (ICT) → 21:25 (HKT)｜峴港 T2 → 香港 T1</div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <a href="tel:113" class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-2.5 border border-morandi-line/70 dark:border-[#2C323B]">
+              <div class="text-[11px] text-morandi-muted">越南報警</div>
+              <div class="font-extrabold text-sm text-morandi-rose">113</div>
+            </a>
+            <a href="tel:115" class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-2.5 border border-morandi-line/70 dark:border-[#2C323B]">
+              <div class="text-[11px] text-morandi-muted">越南急救</div>
+              <div class="font-extrabold text-sm text-morandi-rose">115</div>
+            </a>
+            <a href="tel:+8521868" class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-2.5 border border-morandi-line/70 dark:border-[#2C323B]">
+              <div class="text-[11px] text-morandi-muted">香港入境處1868</div>
+              <div class="font-extrabold text-sm text-morandi-sageDark dark:text-[#9FC0B0]">+852 1868</div>
+            </a>
           </div>
         </div>
       </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">10:45<span class="tl-tz">HKT UTC+8</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hong+Kong+International+Airport+Terminal+2" target="_blank" rel="noopener">香港機場 T2 起飛 (UO556)</a></div>
-            <div class="tl-desc">11:40 (ICT UTC+7) 抵達峴港國際機場 T2，入境取行李並叫 Grab 前往酒店（車程約 15 分鐘）。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">13:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Balcona+Hotel+Da+Nang" target="_blank" rel="noopener">Balcona Hotel Da Nang 寄存行李</a></div>
-            <div class="tl-desc">先到酒店寄存行李（14:00 可辦理入住），輕裝出門吃第一頓地道午餐。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">13:45<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bun+Bo+Ba+Roi+Da+Nang" target="_blank" rel="noopener">Bún Bò Bà Rơi 順化牛肉粉</a> ＋ <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ca+Phe+Muoi+Hue+Da+Nang" target="_blank" rel="noopener">Cà Phê Muối Huế 3 鹽咖啡</a></div>
-            <div class="tl-desc">湯底濃郁有特色，比一般 Pho 更驚豔；順路買杯鹹甜順口的招牌鹽咖啡。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">16:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=My+Khe+Beach+Da+Nang" target="_blank" rel="noopener">美溪沙灘 (My Khe Beach) 黃昏散步</a></div>
-            <div class="tl-desc">酒店過馬路即達，吹海風看日落，純散步放空（不衝浪不下水）。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">18:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Moc+Quan+Seafood+Da+Nang" target="_blank" rel="noopener">Mộc quán Seafood Đà Nẵng</a> <span class="book-badge">建議提前訂位</span></div>
-            <div class="tl-desc">高人氣海鮮名店，必點鮮甜蜆粥＋鮮榨果汁，離酒店非常近。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </section>
+  </main>
 
-    <!-- DAY 2 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#2980b9"></span>Day 2｜12月2日（週三）山茶半島・首度 SPA・山茶夜市</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d2')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Son+Tra+Night+Market&waypoints=Da+Nang+Cathedral|Con+Market+Da+Nang|Bep+Cuon+Da+Nang|Linh+Ung+Pagoda+Son+Tra&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
-          </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d2">
-          <strong>今日動線（粉紅教堂 → 共市場 → 午餐 → 山茶半島 → SPA → 山茶夜市）：</strong>
-          <div class="route-chain">
-            <span class="route-node">粉紅大教堂</span> →
-            <span class="route-node">Con Market</span> →
-            <span class="route-node">Bếp Cuốn</span> →
-            <span class="route-node">山茶半島靈應寺</span> →
-            <span class="route-node">SPA 第1次</span> →
-            <span class="route-node">山茶夜市</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">09:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Da+Nang+Cathedral" target="_blank" rel="noopener">峴港粉紅大教堂</a> → <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Con+Market+Da+Nang" target="_blank" rel="noopener">Con Market 共市場</a></div>
-            <div class="tl-desc">避開擁擠商業化的漢市場，改逛更接地氣的本地 Con Market 感受市井生活（注意財物）。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">12:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Bep+Cuon+Da+Nang" target="_blank" rel="noopener">Bếp Cuốn Đà Nẵng</a> <span class="book-badge">建議提前訂位</span></div>
-            <div class="tl-desc">有冷氣的舒適越菜館，必點豬肉脆餅拼盤與春捲，中午錯峰或提前訂位免久等。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">14:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Linh+Ung+Pagoda+Son+Tra+Da+Nang" target="_blank" rel="noopener">山茶半島・靈應寺 (Linh Ứng Pagoda)</a></div>
-            <div class="tl-desc">參拜 67 米高白玉觀音像並俯瞰整個峴港海岸線。建議用 GrabRent 或請去程司機等候 1 小時方便下山。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">17:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Golden+Lotus+Oriental+Organic+Spa+Da+Nang" target="_blank" rel="noopener">按摩 SPA 第 1 次（越式洗頭＋肩頸精油）</a> <span class="book-badge">提前1天預約</span></div>
-            <div class="tl-desc">推薦 Golden Lotus Oriental Organic Spa 或酒店周邊評價高的 SPA，洗頭＋敷面膜徹底放鬆。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">19:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Son+Tra+Night+Market+Da+Nang" target="_blank" rel="noopener">山茶夜市 (Son Tra Night Market)</a></div>
-            <div class="tl-desc">朋友實測大推：必買新鮮水果即榨果汁，特別點名<strong>即榨蘋果汁</strong>超好喝！順逛龍橋畔夜景。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <script>
+    const DAYS = [
+      {
+        id: 'd1',
+        label: 'Day 1',
+        date: '12/1（週二）',
+        title: '抵達峴港・美溪初見',
+        badge: '機場接駁＋海岸散步',
+        illustration: 'beach',
+        items: [
+          {
+            time: '11:40',
+            name: '峴港國際機場 T2 (DAD) 抵達',
+            location: '海洲區 Nguyễn Văn Linh・距酒店約 5.5 km',
+            transport: 'GrabCar 約 15 分鐘',
+            query: 'Da Nang International Airport Terminal 2',
+            note: '10:45 (HKT) 香港 T2 起飛，11:40 (ICT) 落地入境取行李，叫 Grab 前往酒店。',
+            tag: '航班抵達'
+          },
+          {
+            time: '13:00',
+            name: 'Balcona Hotel Da Nang 寄存行李',
+            location: '美溪沙灘海濱 288 Võ Nguyên Giáp・起點',
+            transport: '酒店大堂（14:00 入住）',
+            query: 'Balcona Hotel Da Nang',
+            note: '先寄存行李、輕裝出門吃午餐，下午再回房 check-in 休息。',
+            tag: '連住 7 晚'
+          },
+          {
+            time: '13:45',
+            name: 'Bún Bò Bà Rơi 順化牛肉粉 ＋ Cà Phê Muối Huế 3',
+            location: '海洲區市區・距酒店約 3.2 km',
+            transport: 'GrabCar 約 10 分鐘',
+            query: 'Bun Bo Ba Roi Da Nang',
+            note: '湯底濃郁有層次，比一般 Pho 更驚豔；順路買杯招牌鹽咖啡解渴。',
+            tag: '地道午餐'
+          },
+          {
+            time: '16:00',
+            name: '美溪沙灘 (My Khe Beach) 黃昏散步',
+            location: '酒店正對面海岸線・距酒店約 150 m',
+            transport: '步行約 2 分鐘',
+            query: 'My Khe Beach Da Nang',
+            note: '過馬路即達，吹海風看夕陽，純散步放空（不衝浪不下水）。',
+            tag: '海風放空'
+          },
+          {
+            time: '18:30',
+            name: 'Mộc quán Seafood Đà Nẵng',
+            location: '山茶區 Tô Hiến Thành・距酒店約 1.4 km',
+            transport: 'GrabCar 約 5 分鐘',
+            query: 'Moc Quan Seafood Da Nang',
+            note: '高人氣海鮮名店，必點鮮甜蜆粥＋鮮榨果汁，建議提前訂位。',
+            tag: '建議訂位'
+          }
+        ]
+      },
+      {
+        id: 'd2',
+        label: 'Day 2',
+        date: '12/2（週三）',
+        title: '🎂 生日特別行程・教堂・下午茶・SPA・大餐',
+        badge: '男朋友生日快樂',
+        isBirthday: true,
+        illustration: 'cake',
+        items: [
+          {
+            time: '09:30',
+            name: '峴港粉紅大教堂 生日晨拍',
+            location: '海洲區 Trần Phú・距酒店約 3.4 km',
+            transport: 'GrabCar 約 10 分鐘',
+            query: 'Da Nang Cathedral',
+            note: '上午光線柔和、人潮較少，替壽星拍一組粉紅教堂生日紀念照（可順逛 Con Market）。',
+            tag: '🎂 生日晨拍'
+          },
+          {
+            time: '12:00',
+            name: 'Bếp Cuốn Đà Nẵng 生日午宴',
+            location: '海洲區 Trần Văn Trứ・距酒店約 2.5 km',
+            transport: '距教堂約 1.6 km・車程約 6 分鐘',
+            query: 'Bep Cuon Da Nang',
+            note: '有冷氣的舒適越菜館，點豬肉脆餅拼盤、春捲與特色小菜幫壽星開胃。',
+            tag: '建議訂位'
+          },
+          {
+            time: '14:30',
+            name: '酒店附近咖啡廳自由選（到時候再挑一間）',
+            location: '安海區／美溪沙灘周邊・距酒店約 0.6–1.6 km',
+            transport: 'GrabCar 約 3–6 分鐘',
+            query: 'Petanco coffee bakery Da Nang',
+            note: '① Petanco coffee & bakery（溫馨蛋糕下午茶）｜② Cửa Ngõ Café（復古綠意巷弄與鹹奶油/椰子蛋奶霜特調）｜③ Hẻm Cafe & Bistro - Trần Văn Dư（營業至 23:00 兼顧輕食）。',
+            tag: '☕ 三選一'
+          },
+          {
+            time: '17:00',
+            name: '按摩 SPA 第 1 次（生日舒壓按摩＋越式洗頭）',
+            location: '美溪沙灘／安海生活圈・距酒店約 0.5–1.2 km',
+            transport: 'GrabCar 約 3–5 分鐘',
+            query: 'Golden Lotus Oriental Organic Spa Da Nang',
+            note: '預約時可備註「Birthday」，讓壽星在生日當天好好洗頭＋按摩舒壓。',
+            tag: '🎂 生日禮遇'
+          },
+          {
+            time: '19:00',
+            name: 'Cabanon Palace 生日浪漫晚餐',
+            location: '海洲區市區・距酒店約 2.6 km',
+            transport: 'GrabCar 約 8–10 分鐘',
+            query: 'Cabanon Palace Da Nang',
+            note: '主菜份量紮實不怕男生吃不飽，務必提前預約並備註慶生與甜點安排。',
+            tag: '🎂 生日大餐'
+          },
+          {
+            time: '21:00',
+            name: '山茶夜市 (Son Tra Night Market) 生日夜宵甜飲',
+            location: '山茶區龍橋東岸・距酒店約 1.8 km',
+            transport: '距 Cabanon 約 2.2 km・車程約 7 分鐘',
+            query: 'Son Tra Night Market Da Nang',
+            note: '買一杯朋友狂推的新鮮即榨蘋果汁，替生日夜畫下清爽句點。',
+            tag: '現榨蘋果汁'
+          }
+        ]
+      },
+      {
+        id: 'd3',
+        label: 'Day 3',
+        date: '12/3（週四）',
+        title: '貓狗咖啡慢活・Pizza 4P's 之夜',
+        badge: '睡到自然醒＋擼貓逗狗',
+        illustration: 'coffee',
+        items: [
+          {
+            time: '10:00',
+            name: '睡到自然醒・酒店頂樓無邊際泳池放空',
+            location: 'Balcona Hotel 頂樓・酒店內',
+            transport: '搭電梯直達',
+            query: 'Balcona Hotel Da Nang',
+            note: '昨晚慶生完今天睡飽再出門，完全不趕路，享受慢活假期節奏。',
+            tag: '慢活放空'
+          },
+          {
+            time: '12:30',
+            name: 'Ăn Thôi 越菜餐廳',
+            location: '山茶區 Lê Văn Quý・距酒店約 1.6 km',
+            transport: 'GrabCar 約 6 分鐘',
+            query: 'An Thoi Restaurant Da Nang',
+            note: '朋友清單 MVP 1st 越南菜（必試烤生蠔與特色越菜），熱門時段建議提前預約。',
+            tag: '必吃越菜'
+          },
+          {
+            time: '14:30',
+            name: 'Phin Cu Coffee（有貓有狗咖啡廳）',
+            location: '海洲區市區巷弄・距酒店約 3.2 km',
+            transport: '距 Ăn Thôi 約 2.8 km・車程約 9 分鐘',
+            query: 'Phin Cu Coffee Da Nang',
+            note: '指定必去寵物咖啡廳！店內有親人可愛的貓咪與狗狗，點杯越南滴漏咖啡度過慵懶午後。',
+            tag: '貓狗療癒'
+          },
+          {
+            time: '18:30',
+            name: 'Pizza 4P's Hoang Van Thu',
+            location: '海洲區 Hoàng Văn Thụ・距酒店約 3.6 km',
+            transport: '距 Phin Cu 約 1.5 km・車程約 6 分鐘',
+            query: 'Pizza 4Ps Hoang Van Thu Da Nang',
+            note: '極難訂位的神級手工芝士薄餅，建議點雙拼披薩＋螃蟹意粉＋布拉塔芝士沙拉。',
+            tag: '務必提前訂位'
+          }
+        ]
+      },
+      {
+        id: 'd4',
+        label: 'Day 4',
+        date: '12/4（週五）',
+        title: '巴拿山全日・Herbal Spa 四手按摩',
+        badge: '佛手金橋＋四手聯彈＋火焰秀',
+        illustration: 'mountain',
+        items: [
+          {
+            time: '08:30',
+            name: '巴拿山 Sun World Ba Na Hills',
+            location: '和榮縣 Hòa Ninh 山區・距酒店約 35 km',
+            transport: 'GrabCar 約 50–60 分鐘',
+            query: 'Sun World Ba Na Hills',
+            note: '買純門票即可（不買自助餐套票），玩高山滑車與啤酒廠；務必在 17:00 前搭纜車下山並帶防風外套。',
+            tag: '17:00 前下山'
+          },
+          {
+            time: '18:00',
+            name: 'Herbal Spa 四手聯彈按摩＋越式洗頭（SPA 第 2 次）',
+            location: '山茶區 Dương Đình Nghệ・距酒店約 1.1 km',
+            transport: 'GrabCar 約 4 分鐘',
+            query: 'Herbal Spa 201 Duong Dinh Nghe Da Nang',
+            note: '兩位理療師同步四手按摩＋深層越式洗頭，務必提前官網或 LINE 預約。',
+            tag: '四手按摩'
+          },
+          {
+            time: '20:30',
+            name: 'ESCO Beach Bar Lounge & Restaurant',
+            location: '美溪沙灘海濱・距酒店約 0.6 km',
+            transport: '距 Herbal Spa 約 0.9 km・車程約 3 分鐘',
+            query: 'ESCO Beach Bar Lounge & Restaurant Da Nang',
+            note: '美溪沙灘海濱餐廳，週五晚間 21:30 有精彩火焰秀，吃完走回酒店只需幾分鐘。',
+            tag: '21:30 火焰秀'
+          }
+        ]
+      },
+      {
+        id: 'd5',
+        label: 'Day 5',
+        date: '12/5（週六）',
+        title: '五行山・會安古鎮燈籠夜',
+        badge: '石洞登高＋燈籠河畔',
+        illustration: 'lantern',
+        items: [
+          {
+            time: '10:30',
+            name: '五行山 (Marble Mountains)',
+            location: '五行山區 Hòa Hải・距酒店約 7.5 km',
+            transport: 'GrabCar 約 12–15 分鐘',
+            query: 'Marble Mountains Da Nang',
+            note: '建議買電梯票直達水山觀景台與玄空洞，輕鬆不費腿。',
+            tag: '建議搭電梯'
+          },
+          {
+            time: '13:30',
+            name: '迦南島椰子船體驗（後備彈性項目）',
+            location: '會安錦青社 Cẩm Thanh・距五行山約 16 km',
+            transport: '車程約 25 分鐘',
+            query: 'Cam Thanh Coconut Village Hoi An',
+            note: '視當天下午天氣與心情決定是否體驗；若下雨或不想坐，直接跳過提前進會安古鎮。',
+            tag: '後備彈性'
+          },
+          {
+            time: '15:30',
+            name: 'Madam Khanh - The Banh Mi Queen',
+            location: '會安市 Trần Cao Vân・距酒店約 26 km',
+            transport: '車程約 35–40 分鐘',
+            query: 'Madam Khanh The Banh Mi Queen Hoi An',
+            note: '攻略力推會安必吃法國麵包，外脆內多汁，買一份邊走邊吃剛剛好。',
+            tag: '會安法包'
+          },
+          {
+            time: '17:30',
+            name: 'Restaurant JAN (Local food) 越式煎餅晚餐',
+            location: '會安古鎮外圍・距 Madam Khanh 約 1 km',
+            transport: '車程約 4 分鐘',
+            query: 'Restaurant JAN Hoi An',
+            note: '避開古鎮核心觀光餐廳，專賣越式煎餅 (Bánh Xèo) 酥脆地道。',
+            tag: '地道煎餅'
+          },
+          {
+            time: '19:00',
+            name: '會安古鎮燈籠夜景＆秋盆河遊船放水燈',
+            location: '會安古鎮秋盆河兩岸・距峴港酒店約 27 km',
+            transport: '距 JAN 約 1.2 km・回程約 35–40 分鐘',
+            query: 'Hoi An Ancient Town',
+            note: '傍晚五點半後全城燈籠亮起最夢幻，逛完約 21:00 叫 Grab 返回峴港酒店。',
+            tag: '燈籠夜景'
+          }
+        ]
+      },
+      {
+        id: 'd6',
+        label: 'Day 6',
+        date: '12/6（週日）',
+        title: '伴手禮採買・韓江夜色・龍橋噴火秀',
+        badge: '超市掃貨＋21:00 噴火秀',
+        illustration: 'shopping',
+        items: [
+          {
+            time: '11:30',
+            name: 'GO! Da Nang 大型超市 → Vigift 手信店',
+            location: '海洲區市區・距酒店約 3.8–4.5 km',
+            transport: 'GrabCar 約 12 分鐘',
+            query: 'GO! Da Nang Supermarket',
+            note: '一站式掃貨越南咖啡、腰果、椰子餅乾與河粉包；可順逛 Hoa Ly Shop 買冰箱貼。',
+            tag: '伴手禮採買'
+          },
+          {
+            time: '18:30',
+            name: '市區輕鬆晚餐（可二訪愛店或選 Bánh Xèo Bà Dưỡng）',
+            location: '海洲區／韓江兩岸・距酒店約 2–3.5 km',
+            transport: 'GrabCar 約 8–10 分鐘',
+            query: 'Banh Xeo Ba Duong Da Nang',
+            note: '今晚輕鬆吃越式煎餅或輕食，保留體力看晚間噴火秀。',
+            tag: '彈性晚餐'
+          },
+          {
+            time: '20:40',
+            name: '龍橋 (Dragon Bridge) 週末噴火噴水秀',
+            location: '橫跨韓江・距酒店約 2.1 km',
+            transport: 'GrabCar 約 7 分鐘',
+            query: 'Dragon Bridge Da Nang',
+            note: '週日 21:00 準時開始（約 10 分鐘），建議 20:40 到龍頭東側橋畔卡位，注意水霧噴濺。',
+            tag: '21:00 噴火秀'
+          }
+        ]
+      },
+      {
+        id: 'd7',
+        label: 'Day 7',
+        date: '12/7（週一）',
+        title: '海邊咖啡・收尾 SPA・Bé Ni 2 海鮮大餐',
+        badge: '木系早午餐＋壓軸活海鮮',
+        illustration: 'seafood',
+        items: [
+          {
+            time: '11:00',
+            name: 'The Hideout Cafe 早午餐放空',
+            location: '五行山區 72/24 Nguyễn Văn Thoại・距酒店約 1.1 km',
+            transport: 'GrabCar 約 4 分鐘／步行約 14 分鐘',
+            query: 'The Hideout Cafe 72/24 Nguyen Van Thoai Da Nang',
+            note: '高分木系咖啡廳，招牌清爽 Salad 與早午餐非常療癒。',
+            tag: '木系早午餐'
+          },
+          {
+            time: '15:30',
+            name: '按摩 SPA 第 3 次（全身熱石／草本精油按摩）',
+            location: '美溪沙灘區・距酒店約 1.1 km',
+            transport: 'GrabCar 約 4 分鐘',
+            query: 'Herbal Spa Da Nang',
+            note: '行程倒數第二天再按一次，把整趟旅途疲勞歸零（建議提前 1 天預約）。',
+            tag: '收尾 SPA'
+          },
+          {
+            time: '18:30',
+            name: 'Bé Ni 2 自選活海鮮大餐',
+            location: '山茶區美溪沙灘北側・距酒店約 1.5 km',
+            transport: 'GrabCar 約 5 分鐘',
+            query: 'Hai San Be Ni 2 Da Nang',
+            note: '朋友回訪三次的壓軸愛店！水池現挑活螃蟹、瀨尿蝦並自選蒜蓉／椒鹽／清蒸煮法。',
+            tag: '壓軸海鮮'
+          }
+        ]
+      },
+      {
+        id: 'd8',
+        label: 'Day 8',
+        date: '12/8（週二）',
+        title: '悠閒退房・最後補貨・返程香港',
+        badge: '12:00 退房・18:30 起飛',
+        illustration: 'plane',
+        items: [
+          {
+            time: '09:30',
+            name: '酒店早餐＆收拾行李（12:00 前退房）',
+            location: 'Balcona Hotel Da Nang・起點酒店',
+            transport: '12:00 前辦理退房',
+            query: 'Balcona Hotel Da Nang',
+            note: '最後看一眼美溪沙灘海景，退房後可先寄放行李或直接帶上 Grab 進市區。',
+            tag: '12:00 退房'
+          },
+          {
+            time: '13:00',
+            name: 'Epic Vietnamese Bistro ＋ Chocolate Corner by Savall',
+            location: '海洲區市區核心・距酒店約 3.2 km',
+            transport: 'GrabCar 約 10 分鐘',
+            query: 'Epic Vietnamese Bistro Da Nang',
+            note: '可刷卡質感越菜館，步行 3 分鐘買手工巧克力作最後手信。',
+            tag: '告別午餐'
+          },
+          {
+            time: '15:45',
+            name: '出發前往峴港國際機場 T2（18:30 UO559 起飛）',
+            location: '海洲區 Nguyễn Văn Linh・距市區約 3.5 km',
+            transport: 'GrabCar 約 12 分鐘（16:00 前抵機場）',
+            query: 'Da Nang International Airport Terminal 2',
+            note: '18:30 (ICT) 峴港 T2 起飛，預計 21:25 (HKT) 抵達香港國際機場 T1。',
+            tag: '返程航班'
+          }
+        ]
+      }
+    ];
 
-    <!-- DAY 3 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#e67e22"></span>Day 3｜12月3日（週四）貓狗咖啡慢活・Pizza 4P's 之夜</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d3')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Pizza+4Ps+Hoang+Van+Thu+Da+Nang&waypoints=An+Thoi+Da+Nang|Phin+Cu+Coffee+Da+Nang&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
-          </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d3">
-          <strong>今日動線（自然醒 → Ăn Thôi 越菜 → 貓狗咖啡廳 → Pizza 4P's 晚餐）：</strong>
-          <div class="route-chain">
-            <span class="route-node">酒店睡到自然醒</span> →
-            <span class="route-node">Ăn Thôi</span> →
-            <span class="route-node">Phin Cu Coffee (貓狗)</span> →
-            <span class="route-node">Pizza 4P's Hoang Van Thu</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">10:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place">睡到自然醒・酒店頂樓無邊際泳池放空</div>
-            <div class="tl-desc">取消遠途美山聖地後，今天完全不趕路，享受慢活假期節奏。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">12:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=An+Thoi+Restaurant+Da+Nang" target="_blank" rel="noopener">Ăn Thôi 越菜餐廳</a> <span class="book-badge">建議提前訂位</span></div>
-            <div class="tl-desc">朋友清單 MVP 1st 越南菜（必試烤生蠔與特色越菜），熱門時段人多建議提前預約或 12 點前到。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">14:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Phin+Cu+Coffee+Da+Nang" target="_blank" rel="noopener">Phin Cu Coffee（有貓有狗咖啡廳）</a></div>
-            <div class="tl-desc">指定必去寵物咖啡廳！店內有親人可愛的貓咪與狗狗，環境清幽好拍，點杯越南滴漏咖啡度過慵懶午後。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">18:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Pizza+4Ps+Hoang+Van+Thu+Da+Nang" target="_blank" rel="noopener">Pizza 4P's Hoang Van Thu</a> <span class="book-badge">務必立刻官網訂位</span></div>
-            <div class="tl-desc">極難訂位的神級手工芝士薄餅，建議點雙拼披薩＋螃蟹意粉＋布拉塔芝士沙拉。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    const CHECKLIST = [
+      { id: 'c1', text: '預約 12/2 19:00 Cabanon Palace 生日晚餐（備註慶生）' },
+      { id: 'c2', text: '預約 Pizza 4P's (Hoang Van Thu) 12/3 18:30 晚餐' },
+      { id: 'c3', text: '預約 Herbal Spa 四手聯彈按摩＋越式洗頭（12/4 18:00）' },
+      { id: 'c4', text: '購買巴拿山 Sun World 純門票（不買自助餐套票）' },
+      { id: 'c5', text: '護照效期確認、越南上網卡/eSIM 與 Grab App 綁卡' },
+      { id: 'c6', text: '準備港幣或美金現鈔至當地兌換 VND' },
+      { id: 'c7', text: '帶防風薄外套（巴拿山山頂較涼）與折疊傘' },
+      { id: 'c8', text: '帶泳衣（酒店頂樓泳池）與舒適好走的散步鞋' }
+    ];
 
-    <!-- DAY 4 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#8e44ad"></span>Day 4｜12月4日（週五）巴拿山全日・Herbal Spa 四手按摩</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d4')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang&waypoints=Sun+World+Ba+Na+Hills|Herbal+Spa+Da+Nang&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
-          </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d4">
-          <strong>今日動線（巴拿山全日 → 下山 Herbal Spa 四手聯彈 → ESCO 海灘火焰秀）：</strong>
-          <div class="route-chain">
-            <span class="route-node">Balcona Hotel</span> →
-            <span class="route-node">巴拿山 Sun World</span> →
-            <span class="route-node">Herbal Spa 四手按摩</span> →
-            <span class="route-node">ESCO Beach 火焰秀</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">08:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills" target="_blank" rel="noopener">巴拿山 Sun World Ba Na Hills</a> <span class="book-badge">提前線上買純門票</span></div>
-            <div class="tl-desc">搭世界最長單線纜車上山，打卡佛手金橋、歐式法國村、玩 3 條路線高山滑車，憑票去啤酒廠免費領啤酒。<strong>攻略提示：</strong>買純門票即可（不買自助餐套票），務必在 <strong>17:00 前搭纜車下山</strong>避開人潮，帶防風外套。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">18:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Herbal+Spa+201+Duong+Dinh+Nghe+Da+Nang" target="_blank" rel="noopener">Herbal Spa 四手聯彈按摩＋越式洗頭（SPA 第 2 次）</a> <span class="book-badge">務必提前官網/LINE預約</span></div>
-            <div class="tl-desc">走完巴拿山重頭戲享受！兩位理療師同步四手按摩＋深層越式洗頭，就在美溪沙灘區離酒店超近。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">20:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang" target="_blank" rel="noopener">ESCO Beach Bar Lounge &amp; Restaurant</a></div>
-            <div class="tl-desc">美溪沙灘海濱餐廳，週五晚間 <strong>21:30 有精彩火焰秀</strong>，吃完走回酒店只需幾分鐘。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    const MILESTONES = [
+      { t: '2026-12-01T10:45:00+08:00', title: '🛫 去程起飛：HK Express UO556', meta: '12/1 10:45 香港 T2 (UTC+8) → 11:40 峴港 T2 (UTC+7)' },
+      { t: '2026-12-01T11:40:00+07:00', title: '🇻🇳 抵達峴港國際機場 T2', meta: '12/1 11:40 (UTC+7) 叫 Grab 前往 Balcona Hotel' },
+      { t: '2026-12-02T09:30:00+07:00', title: '🎂 生日快樂！Day 2 粉紅大教堂晨拍', meta: '12/2 09:30 (UTC+7) 越菜午餐・酒店旁咖啡廳・生日 SPA・Cabanon 大餐' },
+      { t: '2026-12-02T19:00:00+07:00', title: '🥂 生日浪漫晚餐：Cabanon Palace', meta: '12/2 19:00 (UTC+7) 隨後可逛山茶夜市喝現榨蘋果汁' },
+      { t: '2026-12-03T14:30:00+07:00', title: '🐱 Day 3：Phin Cu 貓狗咖啡廳', meta: '12/3 14:30 (UTC+7) 18:30 吃 Pizza 4P's' },
+      { t: '2026-12-04T08:30:00+07:00', title: '🏔️ Day 4：巴拿山全日行程', meta: '12/4 08:30 (UTC+7) 17:00 前下山・18:00 Herbal Spa 四手按摩' },
+      { t: '2026-12-05T10:30:00+07:00', title: '🏮 Day 5：五行山＆會安古鎮燈籠夜', meta: '12/5 10:30 (UTC+7) 吃 Madam Khanh 法包與 Restaurant JAN 煎餅' },
+      { t: '2026-12-06T21:00:00+07:00', title: '🐉 龍橋週末噴火噴水秀', meta: '12/6 21:00 (UTC+7) 建議 20:40 到龍頭東側橋畔卡位' },
+      { t: '2026-12-07T18:30:00+07:00', title: '🦀 Day 7：Bé Ni 2 自選活海鮮大餐', meta: '12/7 18:30 (UTC+7) 現挑活蟹與瀨尿蝦自選煮法' },
+      { t: '2026-12-08T18:30:00+07:00', title: '🛬 回程起飛：HK Express UO559', meta: '12/8 18:30 峴港 T2 (UTC+7) → 21:25 香港 T1 (UTC+8)' }
+    ];
 
-    <!-- DAY 5 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#16a085"></span>Day 5｜12月5日（週六）五行山・會安古鎮燈籠夜</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d5')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Hoi+An+Ancient+Town&waypoints=Marble+Mountains+Da+Nang|Madam+Khanh+The+Banh+Mi+Queen+Hoi+An|Restaurant+JAN+Hoi+An&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
-          </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d5">
-          <strong>今日動線（五行山 → [後備]迦南島 → 會安法包＆煎餅 → 會安燈籠夜景）：</strong>
-          <div class="route-chain">
-            <span class="route-node">五行山</span> →
-            <span class="route-node">(後備) 迦南島椰子船</span> →
-            <span class="route-node">Madam Khanh 法包</span> →
-            <span class="route-node">Restaurant JAN</span> →
-            <span class="route-node">會安古鎮夜景</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">10:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Marble+Mountains+Da+Nang" target="_blank" rel="noopener">五行山 (Marble Mountains)</a></div>
-            <div class="tl-desc">距離酒店僅 10 分鐘車程，建議買電梯票直達水山觀景台與玄空洞，輕鬆不費腿。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">13:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cam+Thanh+Coconut+Village+Hoi+An" target="_blank" rel="noopener">迦南島椰子船體驗</a> <span class="alt-badge">後備彈性項目</span></div>
-            <div class="tl-desc">視當天下午天氣與心情決定是否體驗（若下雨或不想坐，直接跳過提前進會安古鎮喝咖啡）。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">15:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Madam+Khanh+The+Banh+Mi+Queen+Hoi+An" target="_blank" rel="noopener">Madam Khanh - The Banh Mi Queen</a> 下午茶</div>
-            <div class="tl-desc">攻略力推會安必吃法國麵包，外脆內多汁，買一份邊走邊吃剛剛好。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">17:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Restaurant+JAN+Hoi+An" target="_blank" rel="noopener">Restaurant JAN (Local food) 越式煎餅晚餐</a></div>
-            <div class="tl-desc">避開古鎮核心區容易踩雷的觀光餐廳，這家專賣越式煎餅 (Bánh Xèo) 酥脆地道，口碑極佳。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">19:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hoi+An+Ancient+Town" target="_blank" rel="noopener">會安古鎮燈籠夜景＆秋盆河遊船放水燈</a></div>
-            <div class="tl-desc">傍晚五點半後全城燈籠亮起最夢幻，逛完約 21:00 叫 Grab 返回峴港酒店（車程約 35 分鐘）。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    let activeDayId = 'd2'; // 預設 Day 2 生日行程方便立即檢視，可隨時點 Day 1 ~ Day 8 切換
 
-    <!-- DAY 6 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#d35400"></span>Day 6｜12月6日（週日）伴手禮採買・法式晚餐・龍橋噴火秀</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d6')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Dragon+Bridge+Da+Nang&waypoints=GO!+Da+Nang|Vigift+Da+Nang+Specialities|Cabanon+Palace+Da+Nang&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
-          </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d6">
-          <strong>今日動線（GO! 超市＆手信店 → Cabanon 法式晚餐 → 21:00 龍橋噴火秀）：</strong>
-          <div class="route-chain">
-            <span class="route-node">GO! Da Nang 超市</span> →
-            <span class="route-node">Vigift / Hoa Ly 手信</span> →
-            <span class="route-node">Cabanon Palace</span> →
-            <span class="route-node">龍橋 21:00 噴火秀</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">11:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=GO!+Da+Nang+Supermarket" target="_blank" rel="noopener">GO! Da Nang 大型超市</a> → <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Vigift+Da+Nang+Specialities" target="_blank" rel="noopener">Vigift 手信店</a></div>
-            <div class="tl-desc">一站式掃貨越南咖啡、腰果、椰子餅乾、香氛與河粉包；也可順逛 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hoa+Ly+Shop+Da+Nang" target="_blank" rel="noopener">Hoa Ly Shop</a> 買冰箱貼紀念品。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">18:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cabanon+Palace+Da+Nang" target="_blank" rel="noopener">Cabanon Palace 法式餐廳</a> <span class="book-badge">建議提前訂位</span></div>
-            <div class="tl-desc">高顏值法式料理，主菜份量紮實不迷你，環境浪漫適合情侶／雙人約會。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">20:40<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Dragon+Bridge+Da+Nang" target="_blank" rel="noopener">龍橋 (Dragon Bridge) 週末噴火噴水秀</a></div>
-            <div class="tl-desc">週日 <strong>21:00 準時開始（約 10 分鐘）</strong>，建議 20:40 到龍頭東側橋畔卡位，小心水霧噴濺。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    function getDayIllustration(type) {
+      const map = {
+        beach: `<svg class="w-12 h-12 shrink-0 text-morandi-sageDark dark:text-[#9FC0B0]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 36 Q24 31 42 36" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M16 34 L18 17" stroke="#C68B73" stroke-width="2.4" class="sketch-stroke"/><path d="M18 17 Q10 13 7 18" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><path d="M18 17 Q25 11 31 15" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><circle cx="35" cy="14" r="5" stroke="#C68B73" stroke-width="2"/></svg>`,
+        cake: `<svg class="w-12 h-12 shrink-0 text-morandi-rose" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="22" width="24" height="14" rx="4" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><path d="M12 27 Q18 30 24 27 Q30 24 36 27" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><path d="M24 22 V14" stroke="#C68B73" stroke-width="2" class="sketch-stroke"/><path d="M24 10 C26 12 25 14 24 14 C23 14 22 12 24 10 Z" fill="#C68B73"/></svg>`,
+        coffee: `<svg class="w-12 h-12 shrink-0 text-morandi-terracottaDark dark:text-[#E2A890]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="18" width="18" height="15" rx="4" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M30 21 H34 A3.5 3.5 0 0 1 34 28 H30" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M17 13 C16 11 18 9 17 8 M24 13 C23 11 25 9 24 8" stroke="#7D9488" stroke-width="2" class="sketch-stroke"/></svg>`,
+        mountain: `<svg class="w-12 h-12 shrink-0 text-morandi-slate" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 35 L20 15 L29 27 L34 20 L42 35 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M16 21 L20 23 L24 21" stroke="currentColor" stroke-width="1.8" class="sketch-stroke"/></svg>`,
+        lantern: `<svg class="w-12 h-12 shrink-0 text-morandi-terracottaDark dark:text-[#E2A890]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7 V13" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><ellipse cx="24" cy="24" rx="11" ry="11" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M24 13 V35 M18 14 Q15 24 18 34 M30 14 Q33 24 30 34" stroke="currentColor" stroke-width="1.6" class="sketch-stroke"/><path d="M24 35 V41" stroke="#7D9488" stroke-width="2" class="sketch-stroke"/></svg>`,
+        shopping: `<svg class="w-12 h-12 shrink-0 text-morandi-sageDark dark:text-[#9FC0B0]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M12 18 H36 L38 38 H10 Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M18 18 V14 A6 6 0 0 1 30 14 V18" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/></svg>`,
+        seafood: `<svg class="w-12 h-12 shrink-0 text-morandi-slate" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 26 Q24 14 38 26 Q24 35 10 26 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M10 26 L5 22 M10 26 L5 30 M38 26 L43 24" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><circle cx="32" cy="24" r="1.5" fill="currentColor"/></svg>`,
+        plane: `<svg class="w-12 h-12 shrink-0 text-morandi-terracottaDark dark:text-[#E2A890]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M9 28 L38 16 L31 25 L37 31 L29 29 L22 35 L23 27 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" class="sketch-stroke"/></svg>`
+      };
+      return map[type] || map.beach;
+    }
 
-    <!-- DAY 7 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#27ae60"></span>Day 7｜12月7日（週一）海邊咖啡・收尾 SPA・Bé Ni 2 海鮮大餐</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d7')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Hai+San+Be+Ni+2+Da+Nang&waypoints=The+Hideout+Cafe+Da+Nang|Ohio+Spa+%26+Massage+Da+Nang&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
+    function renderTabs() {
+      const container = document.getElementById('dayTabs');
+      container.innerHTML = DAYS.map(d => {
+        const active = d.id === activeDayId;
+        const baseCls = active
+          ? 'bg-morandi-sageDark text-white dark:bg-[#8FB0A0] dark:text-[#15181B] border-transparent shadow-sm'
+          : 'bg-morandi-card dark:bg-[#202429] text-morandi-ink dark:text-[#D5D9DF] border-morandi-line dark:border-[#30363E]';
+        return `
+          <button type="button" onclick="selectDay('${d.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl border text-left transition ${baseCls}">
+            <div class="text-xs font-extrabold leading-none">${d.label}</div>
+            <div class="text-[10px] opacity-85 mt-1 leading-none">${d.date}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDay() {
+      const day = DAYS.find(d => d.id === activeDayId) || DAYS[0];
+      const banner = document.getElementById('dayBanner');
+      banner.className = `rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3 border ${
+        day.isBirthday
+          ? 'bg-[#FBF3F5] dark:bg-[#281E23] border-morandi-rose/50'
+          : 'bg-morandi-card dark:bg-[#202429] border-morandi-line dark:border-[#30363E]'
+      }`;
+      banner.innerHTML = `
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-surface dark:bg-[#171A1E] text-morandi-ink dark:text-[#ECEAE4]">
+              ${day.label}・${day.date}
+            </span>
+            <span class="text-[11px] font-semibold text-morandi-terracottaDark dark:text-[#E2A890]">${day.badge}</span>
           </div>
+          <h2 class="text-base font-extrabold mt-1.5 leading-snug">${day.title}</h2>
         </div>
-        <div class="day-route-drawer" id="drawer-d7">
-          <strong>今日動線（The Hideout Cafe → 收尾 SPA 第3次 → Bé Ni 2 自選活海鮮大餐）：</strong>
-          <div class="route-chain">
-            <span class="route-node">The Hideout Cafe</span> →
-            <span class="route-node">SPA 第3次</span> →
-            <span class="route-node">Bé Ni 2 活海鮮</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">11:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The+Hideout+Cafe+72%2F24+Nguyen+Van+Thoai+Da+Nang" target="_blank" rel="noopener">The Hideout Cafe</a> 早午餐放空</div>
-            <div class="tl-desc">朋友推薦高分木系咖啡廳（72/24 Nguyễn Văn Thoại），招牌清爽 Salad 與早午餐非常療癒。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">15:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Herbal+Spa+Da+Nang" target="_blank" rel="noopener">按摩 SPA 第 3 次（全身熱石／草本精油按摩）</a> <span class="book-badge">提前1天預約</span></div>
-            <div class="tl-desc">行程倒數第二天再按一次，可選 Herbal Spa 經典草本療程或美溪沙灘周邊 SPA，把整趟旅途疲勞歸零。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">18:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hai+San+Be+Ni+2+Da+Nang" target="_blank" rel="noopener">Bé Ni 2 自選活海鮮大餐</a> <span class="book-badge">建議提前訂位</span></div>
-            <div class="tl-desc">朋友回訪三次的壓軸愛店！水池現挑活螃蟹、瀨尿蝦並自選蒜蓉／椒鹽／清蒸煮法，離酒店超近。</div>
-          </div>
-        </div>
-      </div>
-    </div>
+        ${getDayIllustration(day.illustration)}
+      `;
 
-    <!-- DAY 8 -->
-    <div class="card day-card">
-      <div class="day-header">
-        <div class="day-title-row">
-          <div class="day-title"><span class="day-color-pill" style="background:#7f8c8d"></span>Day 8｜12月8日（週二）悠閒退房・最後補貨・返程香港</div>
-          <div class="day-actions">
-            <button class="btn-mini" onclick="toggleDrawer('drawer-d8')">🗺️ 展開當日路線</button>
-            <a class="btn-mini nav-all" href="https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Da+Nang+International+Airport+Terminal+2&waypoints=Epic+Vietnamese+Bistro+Da+Nang|Chocolate+Corner+by+Savall+Da+Nang&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵全天導航</a>
-          </div>
-        </div>
-        <div class="day-route-drawer" id="drawer-d8">
-          <strong>今日動線（酒店退房 → 告別午餐＆手工巧克力 → 16:00 前抵機場）：</strong>
-          <div class="route-chain">
-            <span class="route-node">Balcona Hotel 退房</span> →
-            <span class="route-node">Epic Vietnamese Bistro</span> →
-            <span class="route-node">Savall 巧克力</span> →
-            <span class="route-node">峴港機場 T2</span>
-          </div>
-        </div>
-      </div>
-      <div class="timeline">
-        <div class="tl-row">
-          <div class="tl-time">09:30<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place">酒店早餐＆收拾行李（12:00 前退房）</div>
-            <div class="tl-desc">最後看一眼美溪沙灘海景，12:00 退房後可先寄放行李或直接帶上 Grab 進市區吃午餐。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">13:00<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Epic+Vietnamese+Bistro+Da+Nang" target="_blank" rel="noopener">Epic Vietnamese Bistro</a> ＋ <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Chocolate+Corner+by+Savall+Da+Nang" target="_blank" rel="noopener">Chocolate Corner by Savall</a></div>
-            <div class="tl-desc">攻略推薦可刷卡的質感越菜館（方便花光剩餘越南盾或刷卡），步行 3 分鐘買手工巧克力作最後手信。</div>
-          </div>
-        </div>
-        <div class="tl-row">
-          <div class="tl-time">15:45<span class="tl-tz">ICT UTC+7</span></div>
-          <div class="tl-content">
-            <div class="tl-place"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Da+Nang+International+Airport+Terminal+2" target="_blank" rel="noopener">出發前往峴港國際機場 T2</a></div>
-            <div class="tl-desc">16:00 前抵達機場辦理登機與退稅，搭乘 <strong>18:30 (UTC+7) UO559</strong>，預計 <strong>21:25 (UTC+8)</strong> 抵達香港 T1。</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+      const list = document.getElementById('timelineList');
+      list.innerHTML = day.items.map(item => {
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
+        return `
+          <article class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-morandi-terracotta/15 text-morandi-terracottaDark dark:text-[#E6AF98] tabular-nums">
+                ${item.time} <span class="text-[10px] font-medium opacity-75">UTC+7</span>
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-morandi-sage/15 text-morandi-sageDark dark:text-[#9FC0B0]">
+                ${item.tag}
+              </span>
+            </div>
 
-  <!-- 候補靈感庫（可折疊） -->
-  <section class="card">
-    <div class="section-title" style="justify-content: space-between; margin-bottom: 0;">
-      <span>✨ 候補活動＆餐廳靈感庫 <span class="badge-tag">隨時替換</span></span>
-      <button class="btn-mini" onclick="toggleDrawer('drawer-backup')">展開 / 收起 (11項)</button>
-    </div>
-    <div class="day-route-drawer" id="drawer-backup" style="background: transparent; border: none; padding: 14px 0 0;">
-      <div class="backup-grid">
-        <div class="backup-card">
-          <div class="backup-card-title">🥥 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Cam+Thanh+Coconut+Village+Hoi+An" target="_blank" rel="noopener">迦南島椰子船</a>（活動後備）</div>
-          <div class="backup-card-desc">Day 5 去會安順路可玩，下雨則直接跳過不影響主線。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🏛️ <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=APEC+Park+Da+Nang" target="_blank" rel="noopener">APEC 雕塑公園</a>（雨天備案）</div>
-          <div class="backup-card-desc">龍橋旁白色流線巨型屋頂，免費好拍且有遮蔽不怕小雨。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🗿 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Museum+of+Cham+Sculpture+Da+Nang" target="_blank" rel="noopener">占婆雕刻博物館</a>（室內吹冷氣）</div>
-          <div class="backup-card-desc">在市區 45 分鐘看精緻占婆石雕，替代偏遠的美山聖地。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🎭 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hoi+An+Memories+Land" target="_blank" rel="noopener">《會安記憶》實景秀</a>（週六有演）</div>
-          <div class="backup-card-desc">Day 5 若在會安體力充沛，20:00 有大型水上實景演出。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🛳️ <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Han+River+Cruise+Da+Nang" target="_blank" rel="noopener">韓江夜遊觀光船</a></div>
-          <div class="backup-card-desc">晚上 45 分鐘吹風看橋景，週末可從江面看龍橋噴火。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">💆 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Ohio+Spa+%26+Massage+Da+Nang" target="_blank" rel="noopener">Ohio Spa &amp; Massage</a></div>
-          <div class="backup-card-desc">市區高口碑足浴與全身按摩，若 Herbal Spa 滿檔可替代。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">☕ <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Tan+Coffee+Da+Nang" target="_blank" rel="noopener">Tan Coffee</a></div>
-          <div class="backup-card-desc">工業風綠植人氣咖啡廳，飲品與可頌水準高，適合雨天窩著。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🥥 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Reply+1988+Cafe+Da+Nang" target="_blank" rel="noopener">Reply 1988 Cafe</a></div>
-          <div class="backup-card-desc">復古韓系空間寬敞，椰子咖啡與蛋咖啡很受歡迎。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🥞 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Banh+Xeo+Ba+Duong+Da+Nang" target="_blank" rel="noopener">Bánh Xèo Bà Dưỡng 黃煎餅</a></div>
-          <div class="backup-card-desc">峴港市區老牌巷弄名店，炭烤肉串＋脆皮越式煎餅一絕。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🥖 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Banh+Mi+AA+Happy+Bread+Da+Nang" target="_blank" rel="noopener">Bánh Mì AA Happy Bread</a></div>
-          <div class="backup-card-desc">市區有冷氣的人氣法包店，外帶回酒店當早餐或宵夜很方便。</div>
-        </div>
-        <div class="backup-card">
-          <div class="backup-card-title">🦀 <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Hai+San+Nam+Danh+Da+Nang" target="_blank" rel="noopener">Hải Sản Năm Đảnh 平價海鮮</a></div>
-          <div class="backup-card-desc">山茶腳下本地人排隊大排檔，極實惠新鮮（無冷氣）。</div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <h3 class="text-[15px] font-bold leading-snug">${item.name}</h3>
+            <p class="text-xs text-morandi-muted dark:text-[#9FA6B0] mt-1">${item.location}</p>
+            <p class="text-xs text-morandi-ink/90 dark:text-[#D5D9DF] mt-2 leading-relaxed">${item.note}</p>
 
-  <!-- 5. 待辦清單（純列表，不可勾選） -->
-  <section class="card">
-    <div class="section-title">📋 行前待辦清單 <span class="badge-tag">辦完告訴我幫你更新</span></div>
-    <ul class="todo-list">
-      <li>
-        <span class="todo-priority prio-high">最急迫</span>
-        <div><strong>預約 Pizza 4P's (Hoang Van Thu 分店)</strong>：目標 12/3（週四）18:30 晚餐，2 位。官網或 Google Maps 立即訂位。</div>
-      </li>
-      <li>
-        <span class="todo-priority prio-high">最急迫</span>
-        <div><strong>預約 Herbal Spa 四手聯彈按摩＋越式洗頭</strong>：目標 12/4（週五）18:00，2 位（四手需兩位技師，務必先鎖定）。</div>
-      </li>
-      <li>
-        <span class="todo-priority prio-mid">建議先訂</span>
-        <div><strong>預約熱門晚餐餐廳</strong>：Mộc quán Seafood（12/1 晚）、Bếp Cuốn（12/2 午）、Ăn Thôi（12/3 午）、Cabanon Palace（12/6 晚）、Bé Ni 2（12/7 晚）。</div>
-      </li>
-      <li>
-        <span class="todo-priority prio-mid">線上購票</span>
-        <div><strong>購買巴拿山 Sun World 純門票／纜車票</strong>：建議 12/4 使用，看準天氣預報後在 Klook / KKday 買純門票（不買自助餐套票）。</div>
-      </li>
-      <li>
-        <span class="todo-priority prio-low">出發準備</span>
-        <div><strong>開通越南上網卡／eSIM ＋ 下載綁定 Grab App</strong>：建議出發前在香港綁好信用卡，落地直接叫車免換匯找零。</div>
-      </li>
-      <li>
-        <span class="todo-priority prio-low">出發準備</span>
-        <div><strong>確認港幣／美金現鈔</strong>：帶適量港幣或百元美金新鈔，到峴港機場或市區金店兌換越南盾（VND）。</div>
-      </li>
-    </ul>
-  </section>
+            <div class="mt-3 pt-2.5 border-t border-dashed border-morandi-line dark:border-[#323841] flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-xl bg-morandi-surface dark:bg-[#171A1E] text-morandi-ink dark:text-[#D5D9DF]">
+                🚗 ${item.transport}
+              </span>
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-morandi-sageDark hover:bg-morandi-sage text-white dark:bg-[#8FB0A0] dark:text-[#15181B] transition">
+                <span>Google Maps 導航</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-  <!-- 6. 實用貼士 -->
-  <section class="card">
-    <div class="section-title">💡 峴港・會安 12 月實用貼士</div>
-    <ul class="tips-list">
-      <li><strong>時差與時間換算：</strong>越南時間 (ICT, UTC+7) 比香港 (HKT, UTC+8) <strong>慢 1 小時</strong>（例如香港 10:00 ＝ 峴港 09:00），本手冊所有時間與倒計時已自動按時區校準。</li>
-      <li><strong>全程 Grab 叫車技巧：</strong>機場與市區點對點直接叫 GrabCar；唯獨 <strong>Day 2 山茶半島靈應寺</strong>山上信號偶爾偏弱，建議用 App 內建「GrabRent（2小時包車）」或請去程司機原地等候。</li>
-      <li><strong>12 月天氣與穿搭：</strong>12 月初為峴港雨季尾聲，市區約 22–26°C 舒適微涼偶有陣雨，<strong>巴拿山山頂僅約 15–18°C 且易起霧</strong>，務必帶防風薄外套與折疊傘。</li>
-      <li><strong>避坑提醒：</strong>已徹底刪除體驗極差的「漢市場 (Han Market)」，改去本地人常逛的 <strong>Con Market 共市場</strong> 與 <strong>GO! Da Nang 超市</strong>。</li>
-      <li><strong>貨幣快速換算：</strong>越南盾去掉後面 3 個零再除以 3，約等於港幣（例如 <code>300,000 VND ≈ 100 HKD</code>）。</li>
-    </ul>
-  </section>
+    function selectDay(id) {
+      activeDayId = id;
+      renderTabs();
+      renderDay();
+      window.scrollTo({ top: 170, behavior: 'smooth' });
+    }
 
-  <footer>
-    峴港 8 日雙人旅行手冊｜離線可用・支援深淺色自動切換
-  </footer>
-</div>
+    function toggleDrawer(drawerId, chevId) {
+      const drawer = document.getElementById(drawerId);
+      const chev = document.getElementById(chevId);
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      if (chev) chev.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
 
-<script>
-  // 折疊抽屜切換
-  function toggleDrawer(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('open');
-  }
-
-  // 關鍵行程節點（全部帶精確 ISO 時區偏移量，跨時區打開絕對準確）
-  const milestones = [
-    { time: "2026-12-01T10:45:00+08:00", title: "🛫 去程起飛：HK Express UO556", meta: "12/1 10:45 香港機場 T2 (UTC+8) → 11:40 峴港機場 T2 (UTC+7)" },
-    { time: "2026-12-01T11:40:00+07:00", title: "🇻🇳 抵達峴港國際機場 T2", meta: "12/1 11:40 (UTC+7) 入境取行李，搭 Grab 前往 Balcona Hotel" },
-    { time: "2026-12-01T18:30:00+07:00", title: "🦐 首晚海鮮大餐：Mộc quán Seafood", meta: "12/1 18:30 (UTC+7) 必點蜆粥＋鮮榨果汁" },
-    { time: "2026-12-02T09:30:00+07:00", title: "⛪ Day 2 出發：粉紅教堂＆山茶半島", meta: "12/2 09:30 (UTC+7) 下午首度 SPA，晚上山茶夜市喝即榨蘋果汁" },
-    { time: "2026-12-03T14:30:00+07:00", title: "🐱 Day 3 午後：Phin Cu Coffee 貓狗咖啡廳", meta: "12/3 14:30 (UTC+7) 撸貓逗狗放空，18:30 吃 Pizza 4P's" },
-    { time: "2026-12-04T08:30:00+07:00", title: "🏔️ Day 4 重頭戲：巴拿山佛手金橋", meta: "12/4 08:30 (UTC+7) 17:00 前下山，18:00 Herbal Spa 四手按摩" },
-    { time: "2026-12-04T18:00:00+07:00", title: "💆 Herbal Spa 四手聯彈按摩＋越式洗頭", meta: "12/4 18:00 (UTC+7) 21:30 續攤 ESCO Beach 火焰秀" },
-    { time: "2026-12-05T10:30:00+07:00", title: "🏮 Day 5：五行山＆會安古鎮燈籠夜", meta: "12/5 10:30 (UTC+7) 吃 Madam Khanh 法包、Restaurant JAN 煎餅" },
-    { time: "2026-12-06T21:00:00+07:00", title: "🐉 龍橋週末噴火噴水秀", meta: "12/6 21:00 (UTC+7) 建議 20:40 到龍頭東側橋畔卡位" },
-    { time: "2026-12-07T18:30:00+07:00", title: "🦀 壓軸海鮮盛宴：Bé Ni 2 自選活海鮮", meta: "12/7 18:30 (UTC+7) 現挑活蟹與瀨尿蝦自選煮法" },
-    { time: "2026-12-08T15:45:00+07:00", title: "🧳 出發前往峴港國際機場 T2", meta: "12/8 15:45 (UTC+7) 準備辦理 UO559 登機手續" },
-    { time: "2026-12-08T18:30:00+07:00", title: "🛬 回程起飛：HK Express UO559", meta: "12/8 18:30 峴港 T2 (UTC+7) → 21:25 香港機場 T1 (UTC+8)" }
-  ];
-
-  function pad(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function updateClocksAndCountdown() {
-    const now = new Date();
-    const nowMs = now.getTime();
-
-    // 更新香港 (UTC+8) 與峴港 (UTC+7) 實時時鐘
-    const hkFormatter = new Intl.DateTimeFormat('zh-HK', {
-      timeZone: 'Asia/Hong_Kong',
-      month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit',
-      hour12: false
-    });
-    const vnFormatter = new Intl.DateTimeFormat('zh-HK', {
-      timeZone: 'Asia/Ho_Chi_Minh',
-      month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit',
-      hour12: false
-    });
-
-    document.getElementById('clockHK').textContent = hkFormatter.format(now);
-    document.getElementById('clockVN').textContent = vnFormatter.format(now);
-
-    // 尋找下一個未發生的里程碑
-    let target = null;
-    for (let i = 0; i < milestones.length; i++) {
-      const tMs = Date.parse(milestones[i].time);
-      if (tMs > nowMs) {
-        target = { ...milestones[i], targetMs: tMs };
-        break;
+    function loadCheckedIds() {
+      try {
+        return JSON.parse(localStorage.getItem('danang_checklist_v1') || '[]');
+      } catch {
+        return [];
       }
     }
 
-    if (!target) {
-      document.getElementById('nextEventTitle').textContent = "🎉 峴港 8 日慢活之旅圓滿完成！";
-      document.getElementById('nextEventMeta').textContent = "歡迎平安回到香港，期待下一趟旅程。";
-      document.getElementById('cdDays').textContent = "00";
-      document.getElementById('cdHours').textContent = "00";
-      document.getElementById('cdMins').textContent = "00";
-      document.getElementById('cdSecs').textContent = "00";
-      return;
+    function renderChecklist() {
+      const checked = new Set(loadCheckedIds());
+      const box = document.getElementById('drawerChecklist');
+      box.innerHTML = CHECKLIST.map(c => {
+        const isChecked = checked.has(c.id);
+        return `
+          <label class="flex items-start gap-2.5 p-2 rounded-2xl bg-morandi-surface/80 dark:bg-[#171A1E] cursor-pointer text-xs">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${c.id}')" class="mt-0.5 w-4 h-4 accent-[#5E7469] rounded shrink-0"/>
+            <span class="${isChecked ? 'line-through text-morandi-muted dark:text-[#7E8690]' : 'text-morandi-ink dark:text-[#ECEAE4]'} leading-relaxed">${c.text}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('checklistProgress').textContent = `${checked.size}/${CHECKLIST.length}`;
     }
 
-    document.getElementById('nextEventTitle').textContent = target.title;
-    document.getElementById('nextEventMeta').textContent = target.meta;
+    function toggleCheck(id) {
+      const checked = new Set(loadCheckedIds());
+      if (checked.has(id)) checked.delete(id);
+      else checked.add(id);
+      localStorage.setItem('danang_checklist_v1', JSON.stringify([...checked]));
+      renderChecklist();
+    }
 
-    const diff = Math.max(0, target.targetMs - nowMs);
-    const totalSecs = Math.floor(diff / 1000);
-    const days = Math.floor(totalSecs / 86400);
-    const hours = Math.floor((totalSecs % 86400) / 3600);
-    const mins = Math.floor((totalSecs % 3600) / 60);
-    const secs = totalSecs % 60;
+    function calcFx(source) {
+      const rate = Math.max(1, Number(document.getElementById('fxRateInput').value) || 3250);
+      const vndEl = document.getElementById('vndInput');
+      const hkdEl = document.getElementById('hkdInput');
+      if (source === 'vnd') {
+        const vnd = Math.max(0, Number(vndEl.value) || 0);
+        const hkd = vnd / rate;
+        hkdEl.value = hkd ? hkd.toFixed(2) : '0';
+        document.getElementById('vndToHkd').textContent = `≈ ${hkd.toFixed(2)} HKD`;
+        document.getElementById('hkdToVnd').textContent = `≈ ${Math.round(vnd).toLocaleString()} VND`;
+      } else {
+        const hkd = Math.max(0, Number(hkdEl.value) || 0);
+        const vnd = Math.round(hkd * rate);
+        vndEl.value = vnd;
+        document.getElementById('hkdToVnd').textContent = `≈ ${vnd.toLocaleString()} VND`;
+        document.getElementById('vndToHkd').textContent = `≈ ${hkd.toFixed(2)} HKD`;
+      }
+    }
 
-    document.getElementById('cdDays').textContent = pad(days);
-    document.getElementById('cdHours').textContent = pad(hours);
-    document.getElementById('cdMins').textContent = pad(mins);
-    document.getElementById('cdSecs').textContent = pad(secs);
-  }
+    function setQuickVnd(amount) {
+      document.getElementById('vndInput').value = amount;
+      calcFx('vnd');
+    }
 
-  updateClocksAndCountdown();
-  setInterval(updateClocksAndCountdown, 1000);
-</script>
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function tickClock() {
+      const now = new Date();
+      const nowMs = now.getTime();
+      const hk = new Intl.DateTimeFormat('zh-HK', { timeZone: 'Asia/Hong_Kong', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      const vn = new Intl.DateTimeFormat('zh-HK', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(now);
+      document.getElementById('clockPair').textContent = `HKT ${hk} / ICT ${vn}`;
+
+      let next = null;
+      for (const m of MILESTONES) {
+        const ts = Date.parse(m.t);
+        if (ts > nowMs) {
+          next = { ...m, ts };
+          break;
+        }
+      }
+      if (!next) {
+        document.getElementById('nextTitle').textContent = '🎉 峴港・會安 8 日行程圓滿完成！';
+        document.getElementById('nextMeta').textContent = '期待下一次出發';
+        ['cdD', 'cdH', 'cdM', 'cdS'].forEach(id => document.getElementById(id).textContent = '00');
+        return;
+      }
+      document.getElementById('nextTitle').textContent = next.title;
+      document.getElementById('nextMeta').textContent = next.meta;
+      const diffSec = Math.max(0, Math.floor((next.ts - nowMs) / 1000));
+      document.getElementById('cdD').textContent = pad(Math.floor(diffSec / 86400));
+      document.getElementById('cdH').textContent = pad(Math.floor((diffSec % 86400) / 3600));
+      document.getElementById('cdM').textContent = pad(Math.floor((diffSec % 3600) / 60));
+      document.getElementById('cdS').textContent = pad(diffSec % 60);
+    }
+
+    renderTabs();
+    renderDay();
+    renderChecklist();
+    calcFx('vnd');
+    tickClock();
+    setInterval(tickClock, 1000);
+  </script>
 </body>
 </html>
