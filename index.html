@@ -68,6 +68,12 @@
           <p class="text-xs text-morandi-muted dark:text-[#A4ABB3] mt-0.5">
             2 人同行・連住 Balcona Hotel・含 12/2 生日特別行程
           </p>
+          <div class="mt-2">
+            <button type="button" onclick="openBackupSummary()" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-morandi-slate/15 text-morandi-slate dark:text-[#A4B9CA] hover:opacity-85 transition">
+              <span>🗂️ 查看 Day 1–8 候補總結（含地址）</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
         </div>
         <!-- 手繪小插畫：海灘椰子與飛機 -->
         <svg class="w-16 h-16 shrink-0 text-morandi-terracotta dark:text-[#DDA38B]" viewBox="0 0 80 80" fill="none" aria-hidden="true">
@@ -176,7 +182,19 @@
     <!-- 折疊式工具抽屜：行前清單 / 匯率換算 / 緊急聯絡資訊 -->
     <section class="space-y-3 pt-1" aria-label="實用工具抽屜">
       <div class="text-xs font-bold tracking-wider uppercase text-morandi-muted dark:text-[#9FA6B0] px-1">
-        實用抽屜・行前清單 / 匯率換算 / 緊急聯絡
+        實用抽屜・全行程候補總覽 / 行前清單 / 緊急聯絡
+      </div>
+
+      <!-- 抽屜 0：全行程候補餐廳與景點一覽（含地址） -->
+      <div id="backupSummarySection" class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDrawer('drawerAllBackups', 'chevAllBackups')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="flex items-center gap-2.5">
+            <span class="text-base" aria-hidden="true">🗂️</span>
+            <span class="font-bold text-sm">全行程候補名單總覽（Day 1–8 含地址）</span>
+          </span>
+          <span id="chevAllBackups" class="text-xs text-morandi-muted transition-transform">▼</span>
+        </button>
+        <div id="drawerAllBackups" class="px-4 pb-4 pt-2 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-2.5 text-xs"></div>
       </div>
 
       <!-- 抽屜 1：可勾選的行前／行李清單 -->
@@ -243,7 +261,7 @@
         <button type="button" onclick="toggleDrawer('drawerBookings', 'chevBookings')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
           <span class="flex items-center gap-2.5">
             <span class="text-base" aria-hidden="true">🎟️</span>
-            <span class="font-bold text-sm">已確認預訂憑證（2 筆）</span>
+            <span class="font-bold text-sm">已確認預訂憑證（3 筆）</span>
           </span>
           <span id="chevBookings" class="text-xs text-morandi-muted transition-transform">▼</span>
         </button>
@@ -253,8 +271,9 @@
               <span class="font-bold text-sm">🥂 Cabanon Palace 生日晚餐</span>
               <span class="px-2 py-0.5 rounded-full bg-morandi-sage/20 text-morandi-sageDark dark:text-[#9FC0B0] font-bold">已確認</span>
             </div>
-            <div>日期時間：2026/12/2（週三）18:45（2 People）</div>
+            <div>日期時間：2026/12/2（週三）17:30（2 Guests・已改期提早）</div>
             <div>預約姓名：SY W｜確認號碼：<span class="font-extrabold text-morandi-terracottaDark dark:text-[#E6AF98]">#99SPFT</span></div>
+            <div class="text-morandi-muted dark:text-[#9FA6B0]">備註：Birthday celebration, window or sunset-view table</div>
           </div>
           <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 space-y-1">
             <div class="flex items-center justify-between gap-2">
@@ -263,6 +282,15 @@
             </div>
             <div>日期時間：2026/12/3（週四）19:30（2 People・Seat Pref: Any）</div>
             <div>預約姓名：sy wong｜電話：+852 5398 6859</div>
+          </div>
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">💆 Herbal Spa - Four Hands Harmony</span>
+              <span class="px-2 py-0.5 rounded-full bg-morandi-terracotta/20 text-morandi-terracottaDark dark:text-[#E6AF98] font-bold">已送出預約</span>
+            </div>
+            <div>日期時間：2026/12/4（週五）11:00（2 人・60 分鐘）</div>
+            <div>分店地址：90 & 201 Duong Dinh Nghe, Da Nang</div>
+            <div>優惠碼：<span class="font-extrabold text-morandi-sageDark dark:text-[#9FC0B0]">HBMP2026</span>（-30% 折後 1,890,000 VND / US$76）</div>
           </div>
         </div>
       </div>
@@ -380,7 +408,7 @@
           {
             name: 'My Hanh Seafood (美幸海鮮餐廳)',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Vietnamese_seafood_in_Da_Nang.jpg/640px-Vietnamese_seafood_in_Da_Nang.jpg',
-            district: '美溪沙灘海景第一排（距酒店 1.2 km）',
+            address: 'Lô 18 Võ Nguyên Giáp, Mân Thái, Sơn Trà, Đà Nẵng', district: '美溪沙灘海景第一排（距酒店 1.2 km）',
             coords: [16.0625, 108.2464],
             query: 'My Hanh Seafood Da Nang',
             note: '1991 年開業的老字號米其林入選海鮮館，若 Mộc quán 滿座可無縫改吃這間海景露台位。',
@@ -395,7 +423,7 @@
           {
             name: 'Bún Chả Cá 109（峴港招牌魚餅米線）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF%2C_Da_Nang.jpg/640px-B%C3%BAn_b%C3%B2_Hu%E1%BA%BF%2C_Da_Nang.jpg',
-            district: '海洲區 Nguyễn Chí Thanh（距酒店 3.8 km）',
+            address: '109 Nguyễn Chí Thanh, Hải Châu 1, Hải Châu, Đà Nẵng', district: '海洲區 Nguyễn Chí Thanh（距酒店 3.8 km）',
             coords: [16.0718, 108.2215],
             query: 'Bun Cha Ca 109 Da Nang',
             note: '若第一天航班延誤或想快速吃碗熱湯粉，這間在地老字號上菜極快。',
@@ -412,17 +440,17 @@
         id: 'd2',
         label: 'Day 2',
         date: '12/2（週三）',
-        title: '🎂 生日特別行程・教堂・下午茶・SPA・大餐',
-        badge: '男朋友生日快樂',
+        title: '🎂 生日特別行程・SPA・日落晚宴・買衫一條街',
+        badge: '17:30 日落慶生＋傍晚逛街',
         isBirthday: true,
         illustration: 'cake',
-        mapSummary: '上午市區海洲區、下午全在酒店 1.5 km 生活圈內，距酒店 0.5 – 3.4 km',
-        routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Son+Tra+Night+Market&waypoints=Da+Nang+Cathedral|Bep+Cuon+Da+Nang|Petanco+coffee+bakery+Da+Nang|Cabanon+Palace+Da+Nang&travelmode=driving',
+        mapSummary: '午後 SPA 舒壓 → 17:30 Cabanon 日落慶生 → 傍晚逛 Phan Châu Trinh 買衣服一條街與夜市',
+        routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Son+Tra+Night+Market&waypoints=Da+Nang+Cathedral|Bep+Cuon+Da+Nang|Golden+Lotus+Oriental+Organic+Spa+Da+Nang|Cabanon+Palace+Da+Nang|Phan+Chau+Trinh+Da+Nang&travelmode=driving',
         items: [
           {
             step: 1,
             shortName: '粉紅大教堂',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Da_Nang_Cathedral.jpg/640px-Da_Nang_Cathedral.jpg',
+            visualType: 'church',
             time: '09:30',
             name: '峴港粉紅大教堂 生日晨拍',
             district: '海洲區 Trần Phú（市中心老城）',
@@ -436,15 +464,15 @@
           {
             step: 2,
             shortName: 'Bếp Cuốn 午宴',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Goi_cuon_spring_rolls.jpg/640px-Goi_cuon_spring_rolls.jpg',
-            time: '12:00',
+            visualType: 'vietfood',
+            time: '11:45',
             name: 'Bếp Cuốn Đà Nẵng 生日午宴',
             district: '海洲區 Trần Văn Trứ',
             distFromHotel: '2.5 km',
             transport: '距教堂 1.6 km・車程約 6 分鐘',
             coords: [16.0537, 108.2232],
             query: 'Bep Cuon Da Nang',
-            note: '有冷氣的舒適越菜館，點豬肉脆餅拼盤、春捲與特色小菜幫壽星開胃。',
+            note: '有冷氣的舒適越菜館，點豬肉脆餅拼盤、春捲與特色小菜，吃完剛好去下午 2 點 SPA。',
             reviews: [
               { who: '網友一致好評', text: '「有冷氣且店員會桌邊示範怎麼包越式春捲，招牌綜合拼盤一次吃到烤肉串、炸春捲與越式煎餅，對新手超友善。」' }
             ],
@@ -452,84 +480,84 @@
               { label: 'Bếp Cuốn 官網／訂位', url: 'https://bepcuon.vn/' },
               { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Bep+Cuon+Da+Nang' }
             ],
-            tag: '建議訂位'
+            tag: '生日午餐'
           },
           {
             step: 3,
-            shortName: '酒店旁咖啡廳',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Vietnamese_iced_coffee.jpg/640px-Vietnamese_iced_coffee.jpg',
-            time: '14:30',
-            name: '酒店附近咖啡廳自由選（到時候再挑一間）',
-            district: '安海區／美溪沙灘周邊（近酒店）',
-            distFromHotel: '0.8 – 1.5 km',
-            transport: 'GrabCar 約 3–6 分鐘',
-            coords: [16.0575, 108.2412],
-            query: 'Petanco coffee bakery Da Nang',
-            note: '① Petanco coffee & bakery（距酒店 0.8 km，蛋糕下午茶）｜② Cửa Ngõ Café（距酒店 1.2 km，復古綠意巷弄店）｜③ Hẻm Cafe & Bistro - Trần Văn Dư（距酒店 1.5 km，營業至 23:00）。',
+            shortName: 'Golden Lotus SPA',
+            visualType: 'spa',
+            time: '14:00',
+            name: 'Golden Lotus Oriental Organic Spa（不提前預約・現場挑 Menu）',
+            district: '美溪沙灘／海洲市區分店（距酒店約 1.1 km）',
+            distFromHotel: '1.1 km',
+            transport: '距 Bếp Cuốn 約 2.2 km・GrabCar 約 7 分鐘',
+            coords: [16.0645, 108.2412],
+            query: 'Golden Lotus Oriental Organic Spa Da Nang',
+            note: '提早至下午 14:00 左右開始，不提前預約、直接 Walk-in 現場挑選想做的按摩或越式洗頭項目，結束後時間充裕可先回酒店整理或喝杯咖啡再赴 17:30 晚宴。',
             reviews: [
-              { who: '咖啡控心得', text: '「Petanco 的手工蛋糕精緻不甜膩，很適合生日午後；Cửa Ngõ 則是摩洛哥風拱門庭院，拍照超出片。」' }
+              { who: '旅客口碑', text: '「Golden Lotus 漢方草本香氣很療癒，力道精準、結束還有芒果與茶點；官網有完整價格 Menu 可提前參考。」' }
             ],
             links: [
-              { label: 'Petanco 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Petanco+coffee+bakery+Da+Nang' },
-              { label: 'Cửa Ngõ Café 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Cua+Ngo+Cafe+Da+Nang' }
+              { label: 'Golden Lotus 官網 Menu', url: 'https://spagoldenlotus.com' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Golden+Lotus+Oriental+Organic+Spa+Da+Nang' }
             ],
-            tag: '☕ 三選一'
+            tag: '🎂 14:00 Walk-in'
           },
           {
             step: 4,
-            shortName: '生日 SPA',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Spa_stones_and_towels.jpg/640px-Spa_stones_and_towels.jpg',
-            time: '17:00',
-            name: '按摩 SPA 第 1 次（生日舒壓按摩＋越式洗頭）',
-            district: '美溪沙灘／安海生活圈',
-            distFromHotel: '0.5 – 1.2 km',
-            transport: 'GrabCar 約 3–5 分鐘',
-            coords: [16.0485, 108.2442],
-            query: 'Golden Lotus Oriental Organic Spa Da Nang',
-            note: '預約時可備註「Birthday」，讓壽星在生日當天好好洗頭＋按摩舒壓。',
-            reviews: [
-              { who: '旅客口碑', text: '「Golden Lotus 漢方草本香氣很療癒，力道精準、結束還有芒果與茶點，韓日與港台遊客回訪率超高。」' }
-            ],
-            links: [
-              { label: 'Golden Lotus Spa 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Golden+Lotus+Oriental+Organic+Spa+Da+Nang' }
-            ],
-            tag: '🎂 生日禮遇'
-          },
-          {
-            step: 5,
             shortName: 'Cabanon 晚宴',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Han_River_Bridge%2C_Da_Nang_at_night.jpg/640px-Han_River_Bridge%2C_Da_Nang_at_night.jpg',
-            time: '18:45',
-            name: 'Cabanon Palace 生日浪漫晚餐（已確認 #99SPFT）',
-            district: '海洲區市區質感餐飲街',
+            visualType: 'dinner',
+            time: '17:30',
+            name: 'Cabanon Palace 生日日落晚餐（✅ 已改期 17:30・#99SPFT）',
+            district: '海洲區 21 Trần Phú（頂樓韓江日落景觀）',
             distFromHotel: '2.6 km',
             transport: 'GrabCar 約 8–10 分鐘',
             coords: [16.0638, 108.2248],
             query: 'Cabanon Palace Da Nang',
-            note: '已確認訂位（SY W・2 位・確認碼 #99SPFT）！主菜份量紮實不怕男生吃不飽，入座時可順便確認慶生與甜點安排。',
+            note: '已確認改期至 17:30（2 Guests・確認碼 #99SPFT）！已備註 Birthday celebration 並申請窗邊或日落景觀位，正好趕上韓江黃昏魔幻時刻。',
             reviews: [
-              { who: '食客與米其林推薦心得', text: '「頂樓俯瞰韓江夜景超浪漫，法式經典主菜（油封鴨腿、牛排與手工甜點）火候極佳、份量紮實，慶生儀式感滿分！」' }
+              { who: '食客與米其林推薦心得', text: '「17:30 入座剛好欣賞韓江日落轉夜景，法式經典主菜（油封鴨腿、牛排與手工甜點）火候極佳、份量紮實，慶生儀式感滿分！」' }
             ],
             links: [
               { label: 'Cabanon Palace 官網', url: 'https://www.cabanonpalace.com/' },
               { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Cabanon+Palace+Da+Nang' }
             ],
-            tag: '✅ 已訂位 #99SPFT'
+            tag: '✅ 已訂位 17:30'
+          },
+          {
+            step: 5,
+            shortName: '買衣服一條街',
+            visualType: 'shopping',
+            time: '19:30',
+            name: 'Phan Châu Trinh 買衣服一條街（傍晚逛街掃貨）',
+            district: '海洲區 Phan Châu Trinh（距 Cabanon 步行/車程 3 分鐘）',
+            distFromHotel: '3.1 km',
+            transport: '距 Cabanon 0.7 km・步行約 9 分鐘',
+            coords: [16.0632, 108.2208],
+            query: 'Phan Chau Trinh Hai Chau Da Nang',
+            note: '網友提醒這條服飾街下午較少店開門，傍晚與入夜後整條街本地潮流服飾店、小眾選物店全開最熱鬧，吃完晚宴順路散步逛街剛剛好！',
+            reviews: [
+              { who: '網友逛街攻略', text: '「Phan Châu Trinh 是峴港本地年輕人最愛逛的服飾一條街，下午很多店還沒開，傍晚 6、7 點後燈火通明超好逛，價格親民！」' }
+            ],
+            links: [
+              { label: 'Phan Châu Trinh 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Phan+Chau+Trinh+Hai+Chau+Da+Nang' }
+            ],
+            tag: '👗 傍晚服飾街'
           },
           {
             step: 6,
             shortName: '山茶夜市',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Night_market_in_Vietnam.jpg/640px-Night_market_in_Vietnam.jpg',
+            visualType: 'nightmarket',
             time: '21:00',
             name: '山茶夜市 (Son Tra Night Market) 生日夜宵甜飲',
             district: '山茶區龍橋東岸',
             distFromHotel: '1.8 km',
-            transport: '距 Cabanon 2.2 km・車程約 7 分鐘',
+            transport: '距 Phan Châu Trinh 1.8 km・GrabCar 約 6 分鐘',
             coords: [16.0616, 108.2325],
             query: 'Son Tra Night Market Da Nang',
-            note: '買一杯朋友狂推的新鮮即榨蘋果汁，替生日夜畫下清爽句點。',
+            note: '逛完衣服過龍橋買一杯朋友狂推的新鮮即榨蘋果汁，替生日夜畫下清爽句點。',
             reviews: [
-              { who: '朋友私房推薦', text: '「夜市裡的新鮮即榨蘋果汁清甜純粹，吃完法餐散步過去喝一杯剛剛好！」' }
+              { who: '朋友私房推薦', text: '「夜市裡的新鮮即榨蘋果汁清甜純粹，逛街後喝一杯剛剛好！」' }
             ],
             links: [
               { label: '山茶夜市地圖', url: 'https://www.google.com/maps/search/?api=1&query=Son+Tra+Night+Market+Da+Nang' }
@@ -539,9 +567,25 @@
         ],
         backups: [
           {
+            name: '酒店旁午後咖啡廳三選一（Petanco / Cửa Ngõ Café / Hẻm Cafe）',
+            visualType: 'cafe',
+            address: 'Petanco: 54 Nguyễn Văn Thoại, Ngũ Hành Sơn｜Cửa Ngõ: 4 Trần Bạch Đằng, Sơn Trà｜Hẻm: 158 Trần Văn Dư, Ngũ Hành Sơn',
+            district: '美溪沙灘／安海生活圈（距酒店 0.8 – 1.5 km）',
+            coords: [16.0575, 108.2412],
+            query: 'Petanco coffee bakery Da Nang',
+            note: '原訂 Day 2 下午咖啡廳保留作候補：做完 14:00 SPA 若想坐下喝杯咖啡或吃蛋糕再赴 17:30 晚宴，可就近挑一間。',
+            reviews: [
+              { who: '咖啡控心得', text: '「Petanco 的手工蛋糕精緻不甜膩；Cửa Ngõ 則是摩洛哥風拱門庭院，拍照超出片。」' }
+            ],
+            links: [
+              { label: 'Petanco 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Petanco+coffee+bakery+Da+Nang' },
+              { label: 'Cửa Ngõ Café 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Cua+Ngo+Cafe+Da+Nang' }
+            ]
+          },
+          {
             name: 'Sky36 Rooftop Bar 或 Marine Sky Bar（生日微醺夜景續攤）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Han_River_Bridge%2C_Da_Nang_at_night.jpg/640px-Han_River_Bridge%2C_Da_Nang_at_night.jpg',
-            district: '韓江畔 Novotel 頂樓／美溪海濱（距酒店 0.5 – 3.5 km）',
+            address: '36 Bạch Đằng, Thạch Thang, Hải Châu, Đà Nẵng（Novotel 36 樓）', district: '韓江畔 Novotel 頂樓（距酒店 3.5 km）',
             coords: [16.0772, 108.2244],
             query: 'Sky36 Da Nang',
             note: '若生日晚餐後還不想太早回房，可上高空酒吧小酌看峴港城市燈火。',
@@ -555,7 +599,7 @@
           {
             name: 'Reply 1988 Cafe（高顏值復古工業風咖啡廳）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Vietnamese_iced_coffee.jpg/640px-Vietnamese_iced_coffee.jpg',
-            district: '山茶區 Lê Hồng Phong（距酒店 2.4 km）',
+            address: '20 Lê Hồng Phong, Phước Ninh, Hải Châu, Đà Nẵng', district: '海洲區 Lê Hồng Phong（距酒店 2.4 km）',
             coords: [16.0641, 108.2212],
             query: 'Reply 1988 Cafe Da Nang',
             note: '下午茶若想改去市區靠近教堂一帶，這間空間寬敞、冷氣足且甜點選擇多。',
@@ -674,7 +718,7 @@
           {
             name: 'Bánh Mì AA Happy Bread（人氣爆餡越南法包）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.jpg/640px-B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.jpg',
-            district: '海洲區 Hùng Vương（距 Phin Cu 0.9 km）',
+            address: '14 Hùng Vương, Hải Châu 1, Hải Châu, Đà Nẵng', district: '海洲區 Hùng Vương（距 Phin Cu 0.9 km）',
             coords: [16.0692, 108.2219],
             query: 'Banh Mi AA Happy Bread Da Nang',
             note: '如果午餐吃太飽或下午想墊墊胃，這間法包外皮酥脆、內餡豐富，走路就能順買。',
@@ -688,7 +732,7 @@
           {
             name: 'Thìa Gỗ Restaurant（米其林推介清爽越菜）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Goi_cuon_spring_rolls.jpg/640px-Goi_cuon_spring_rolls.jpg',
-            district: '海洲區 Phan Thúc Duyện（距酒店 1.8 km）',
+            address: '53 Phan Thúc Duyện, Bắc Mỹ Phú, Ngũ Hành Sơn, Đà Nẵng', district: '五行山區 Phan Thúc Duyện（距酒店 1.8 km）',
             coords: [16.0462, 108.2385],
             query: 'Thia Go Restaurant Da Nang',
             note: '若 Ăn Thôi 客滿排不到位，這間同樣獲米其林推介，湯河粉與春捲清爽不油膩。',
@@ -705,66 +749,86 @@
         id: 'd4',
         label: 'Day 4',
         date: '12/4（週五）',
-        title: '巴拿山全日・Herbal Spa 四手按摩',
-        badge: '佛手金橋＋四手聯彈＋火焰秀',
+        title: '上午 Herbal Spa 四手按摩・午後巴拿山・ESCO 火焰秀',
+        badge: '11:00 四手 SPA＋午後上山＋21:30 火焰秀',
         illustration: 'mountain',
-        mapSummary: '白天往西上巴拿山（35 km），傍晚回到酒店 1.1 km 內做四手按摩與看火焰秀',
-        routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang&waypoints=Sun+World+Ba+Na+Hills|Herbal+Spa+Da+Nang&travelmode=driving',
+        mapSummary: '11:00 先在酒店旁做四手 SPA 與午餐 → 午後上巴拿山（35 km）→ 20:15 返程直奔 ESCO 看火焰秀',
+        routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang&waypoints=Herbal+Spa+Da+Nang|Phở+Bắc+63+Đà+Nẵng|Sun+World+Ba+Na+Hills&travelmode=driving',
         items: [
           {
             step: 1,
+            shortName: 'Herbal Spa 四手',
+            visualType: 'spa',
+            time: '11:00',
+            name: 'Herbal Spa 四手聯彈按摩（✅ 已預約 11:00・Four Hands Harmony 60 分鐘）',
+            district: '山茶區 90 & 201 Dương Đình Nghệ（美溪旁）',
+            distFromHotel: '1.1 km',
+            transport: 'GrabCar 約 4 分鐘',
+            coords: [16.0645, 108.2412],
+            query: 'Herbal Spa 201 Duong Dinh Nghe Da Nang',
+            note: '已提交預約（2026/12/4 11:00・2 位・Four Hands Harmony 60 mins，優惠碼 HBMP2026 折後 1,890,000 VND / US$76）！早上睡飽先享受雙人四手按摩，約 12:15 結束。',
+            reviews: [
+              { who: '旅客一致激推', text: '「兩位技師同步四手按摩默契極佳、配合熱石與天然草本精油，按完神清氣爽再出發去巴拿山超舒服！」' }
+            ],
+            links: [
+              { label: 'Herbal Spa 官網', url: 'https://herbalspa.vn/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Herbal+Spa+201+Duong+Dinh+Nghe+Da+Nang' }
+            ],
+            tag: '✅ 11:00 四手 SPA'
+          },
+          {
+            step: 2,
+            shortName: '市區順路午餐',
+            visualType: 'vietfood',
+            time: '12:20',
+            name: '先在市區／往巴拿山順路吃午餐（推薦 Phở Bắc 63 或速食河粉）',
+            district: '海洲區／往西上山沿線',
+            distFromHotel: '3.9 km',
+            transport: '距 Spa 約 3.2 km・GrabCar 約 8 分鐘',
+            coords: [16.0768, 108.2198],
+            query: 'Pho Bac 63 Da Nang',
+            note: '強烈建議 SPA 後先在市區吃飽再上山！因巴拿山車程＋纜車需約 1.5 小時，上山後已過下午 2 點易餓肚子，且山頂餐廳選擇少、價格較高；市區快速吃碗熱河粉約 40 分鐘搞定。',
+            reviews: [
+              { who: '行程順路建議', text: '「Phở Bắc 63 就在從美溪往巴拿山方向的路線上，上菜極快、湯清肉嫩，吃完直接叫 Grab 上山不繞路。」' }
+            ],
+            links: [
+              { label: 'Phở Bắc 63 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Pho+Bac+63+Da+Nang' }
+            ],
+            tag: '先吃飽再上山'
+          },
+          {
+            step: 3,
             shortName: '巴拿山金橋',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Golden_Bridge_Ba_Na_Hills_Da_Nang.jpg/640px-Golden_Bridge_Ba_Na_Hills_Da_Nang.jpg',
-            time: '08:30',
-            name: '巴拿山 Sun World Ba Na Hills',
+            visualType: 'bana',
+            time: '13:15',
+            name: '巴拿山 Sun World Ba Na Hills（午後＋黃昏亮燈版）',
             district: '和榮縣 Hòa Ninh 山區（西側）',
             distFromHotel: '35.0 km',
-            transport: 'GrabCar 約 50–60 分鐘',
+            transport: '距市區午餐約 31 km・GrabCar 約 45–50 分鐘',
             coords: [15.9977, 107.9881],
             query: 'Sun World Ba Na Hills',
-            note: '買純門票即可（不買自助餐套票），玩高山滑車與啤酒廠；務必在 17:00 前搭纜車下山並帶防風外套。',
+            note: '約 14:10 抵達搭纜車上山，買純門票即可！午後旅行團陸續下山人潮反而少，可從容拍佛手金橋、逛法國村與看傍晚點燈，建議 18:30–19:00 搭纜車下山（務必帶防風外套）。',
             reviews: [
-              { who: '過來人經驗', text: '「早上 9 點前上山人最少，佛手金橋雲霧繚繞最夢幻；山頂比市區低 6–8 度，帶件防風外套很關鍵！」' }
+              { who: '午後上山攻略', text: '「下午 2 點後一日遊團客開始撤退，佛手金橋更好拍照！黃昏亮燈後的歐式城堡超浪漫，記得帶外套保暖。」' }
             ],
             links: [
               { label: 'Sun World 官網', url: 'https://banahills.sunworld.vn/en' },
               { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills' }
             ],
-            tag: '17:00 前下山'
+            tag: '18:45 前下山'
           },
           {
-            step: 2,
-            shortName: 'Herbal Spa',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Spa_stones_and_towels.jpg/640px-Spa_stones_and_towels.jpg',
-            time: '18:00',
-            name: 'Herbal Spa 四手聯彈按摩＋越式洗頭（SPA 第 2 次）',
-            district: '山茶區 Dương Đình Nghệ（美溪旁）',
-            distFromHotel: '1.1 km',
-            transport: 'GrabCar 約 4 分鐘',
-            coords: [16.0645, 108.2412],
-            query: 'Herbal Spa 201 Duong Dinh Nghe Da Nang',
-            note: '兩位理療師同步四手按摩＋深層越式洗頭，務必提前官網或 LINE 預約。',
-            reviews: [
-              { who: '旅客一致激推', text: '「走完巴拿山來做四手按摩簡直重生！兩位技師默契極佳、配合熱石與天然草本精油，按完直接想睡著。」' }
-            ],
-            links: [
-              { label: 'Herbal Spa 官網預約', url: 'https://herbalspa.vn/' },
-              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Herbal+Spa+201+Duong+Dinh+Nghe+Da+Nang' }
-            ],
-            tag: '四手按摩'
-          },
-          {
-            step: 3,
+            step: 4,
             shortName: 'ESCO 火焰秀',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/My_Khe_Beach%2C_Da_Nang.jpg/640px-My_Khe_Beach%2C_Da_Nang.jpg',
-            time: '20:30',
-            name: 'ESCO Beach Bar Lounge & Restaurant',
+            visualType: 'beach',
+            time: '20:15',
+            name: 'ESCO Beach Bar Lounge & Restaurant（照常保留・21:30 火焰秀）',
             district: '美溪沙灘海濱（酒店北側）',
             distFromHotel: '0.6 km',
-            transport: '距 Spa 0.9 km・步行回酒店 8 分鐘',
+            transport: '山下叫 Grab 直達約 50 分鐘・步行回酒店 8 分鐘',
             coords: [16.0574, 108.2468],
             query: 'ESCO Beach Bar Lounge & Restaurant Da Nang',
-            note: '美溪沙灘海濱餐廳，週五晚間 21:30 有精彩火焰秀，吃完走回酒店只需幾分鐘。',
+            note: '晚上行程完全照常保留！19:00 從巴拿山腳出發，約 20:00–20:15 剛好抵達 ESCO 邊吃晚餐邊等 21:30 週五火焰秀，吃完散步回酒店超順。',
             reviews: [
               { who: '沙灘夜生活心得', text: '「直接踩在美溪沙灘上的懶人沙發區超 Chill，週五 21:30 火舞秀近距離看超震撼，調酒與薄餅都不錯。」' }
             ],
@@ -772,28 +836,28 @@
               { label: 'ESCO Beach 官網', url: 'https://escobeach.com/' },
               { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang' }
             ],
-            tag: '21:30 火焰秀'
+            tag: '🔥 21:30 火焰秀'
           }
         ],
         backups: [
           {
-            name: 'Phở Bắc 63（下山暖胃老字號生牛肉河粉）',
-            photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF%2C_Da_Nang.jpg/640px-B%C3%BAn_b%C3%B2_Hu%E1%BA%BF%2C_Da_Nang.jpg',
-            district: '海洲區 Đống Đa（距酒店 3.9 km）',
-            coords: [16.0768, 108.2198],
-            query: 'Pho Bac 63 Da Nang',
-            note: '若巴拿山下山後只想快速喝碗熱湯粉暖胃、不想吃海灘西餐，這間北部風味河粉超適合。',
+            name: 'Bánh Mì Bà Lan（往巴拿山順路外帶手工法包）',
+            visualType: 'vietfood',
+            address: '62 Trưng Nữ Vương, Bình Hiên, Hải Châu, Đà Nẵng', district: '海洲區 Trưng Nữ Vương（距酒店 3.2 km）',
+            coords: [16.0585, 108.2215],
+            query: 'Banh Mi Ba Lan Da Nang',
+            note: '若做完 SPA 想更省時間直接叫車上巴拿山，可順路買兩個現烤越式法包帶上車吃，午間最快上山。',
             reviews: [
-              { who: '網友評價', text: '「湯頭清甜不油膩，生牛肉片嫩滑、牛肉丸彈牙，點大碗加一根油條沾湯吃超過癮。」' }
+              { who: '在地口碑', text: '「峴港老牌手工法包，炭火烤得酥脆不刮嘴，肉醬與火腿鹹香十足，外帶在車上吃超方便。」' }
             ],
             links: [
-              { label: 'Phở Bắc 63 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Pho+Bac+63+Da+Nang' }
+              { label: 'Bánh Mì Bà Lan 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Banh+Mi+Ba+Lan+Da+Nang' }
             ]
           },
           {
             name: 'Queen Spa Da Nang（備用高品質竹筒／熱石按摩）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Spa_stones_and_towels.jpg/640px-Spa_stones_and_towels.jpg',
-            district: '山茶區 Phạm Cự Lượng（距酒店 1.7 km）',
+            address: '144 Phạm Cự Lượng, An Hải Bắc, Sơn Trà, Đà Nẵng', district: '山茶區 Phạm Cự Lượng（距酒店 1.7 km）',
             coords: [16.0618, 108.2368],
             query: 'Queen Spa Da Nang',
             note: '若 Herbal Spa 週五傍晚時段約滿，這間同樣在美溪生活圈內、口碑極穩。',
@@ -909,7 +973,7 @@
           {
             name: 'Faifo Coffee（會安古鎮屋頂黃牆咖啡廳）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Hoi_An_lanterns_at_night.jpg/640px-Hoi_An_lanterns_at_night.jpg',
-            district: '會安古鎮 Trần Phú 130 號（古鎮中心）',
+            address: '130 Trần Phú, Phường Minh An, Hội An, Quảng Nam', district: '會安古鎮 Trần Phú 130 號（古鎮中心）',
             coords: [15.8778, 108.3289],
             query: 'Faifo Coffee Hoi An',
             note: '若下午太曬或不想坐椰子船，直接進古鎮上這間三樓天台吹風喝蛋咖啡、俯瞰會安瓦片屋頂。',
@@ -923,7 +987,7 @@
           {
             name: 'Morning Glory Original 或 Miss Ly Cafe（會安三大名菜備選）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/B%C3%A1nh_x%C3%A8o_at_Hoi_An.jpg/640px-B%C3%A1nh_x%C3%A8o_at_Hoi_An.jpg',
-            district: '會安古鎮 Nguyễn Thái Học（古鎮內）',
+            address: '106 Nguyễn Thái Học, Phường Minh An, Hội An, Quảng Nam', district: '會安古鎮 Nguyễn Thái Học（古鎮內）',
             coords: [15.8771, 108.3296],
             query: 'Morning Glory Original Hoi An',
             note: '若晚餐想一次集齊「會安高樓麵 Cao Lầu、白玫瑰餃子、會安雞飯」，可選這兩間老牌名店。',
@@ -1007,7 +1071,7 @@
           {
             name: 'Cộng Cà Phê（韓江畔越共風招牌椰子咖啡冰沙）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Vietnamese_iced_coffee.jpg/640px-Vietnamese_iced_coffee.jpg',
-            district: '海洲區 Bạch Đằng 98 號（距龍橋 0.8 km）',
+            address: '98–96 Bạch Đằng, Hải Châu 1, Hải Châu, Đà Nẵng', district: '海洲區 Bạch Đằng 98 號（距龍橋 0.8 km）',
             coords: [16.0676, 108.2248],
             query: 'Cong Caphe Bach Dang Da Nang',
             note: '採買完下午走累了，或晚餐後等 21:00 龍橋噴火秀前，可在韓江邊陽台喝杯招牌椰子咖啡消磨時間。',
@@ -1021,7 +1085,7 @@
           {
             name: 'Mì Quảng Bà Mua（峴港特色薑黃廣南麵）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF%2C_Da_Nang.jpg/640px-B%C3%BAn_b%C3%B2_Hu%E1%BA%BF%2C_Da_Nang.jpg',
-            district: '海洲區 Trần Bình Trọng（距酒店 3.3 km）',
+            address: '19–21 Trần Bình Trọng, Phước Ninh, Hải Châu, Đà Nẵng', district: '海洲區 Trần Bình Trọng（距酒店 3.3 km）',
             coords: [16.0631, 108.2202],
             query: 'Mi Quang Ba Mua Da Nang',
             note: '如果不想排隊等越式煎餅，這間廣南麵出餐超快，能吃到峴港最道地的少湯拌麵。',
@@ -1107,7 +1171,7 @@
           {
             name: 'Bikini Bottom Express（美溪區美式手工漢堡＆早午餐）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Eq_it-na_pizza-margherita_sep2005_sml.jpg/640px-Eq_it-na_pizza-margherita_sep2005_sml.jpg',
-            district: '五行山區 An Thượng 2（距酒店 0.9 km）',
+            address: '47 An Thượng 2, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng', district: '五行山區 An Thượng 2（距酒店 0.9 km）',
             coords: [16.0488, 108.2458],
             query: 'Bikini Bottom Express Da Nang',
             note: '連吃幾天越南菜如果想換換口味，這間離酒店步行 10 分鐘，手工雙層芝士漢堡與奶昔超邪惡。',
@@ -1121,7 +1185,7 @@
           {
             name: 'Hải Sản Năm Đảnh（在地人激推平價海鮮大排檔）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Vietnamese_seafood_in_Da_Nang.jpg/640px-Vietnamese_seafood_in_Da_Nang.jpg',
-            district: '山茶區 Trần Quang Khải 巷內（距酒店 4.2 km）',
+            address: 'K139/59/38 Trần Quang Khải, Thọ Quang, Sơn Trà, Đà Nẵng', district: '山茶區 Trần Quang Khải 巷內（距酒店 4.2 km）',
             coords: [16.0912, 108.2448],
             query: 'Hai San Nam Danh Da Nang',
             note: '若 Bé Ni 2 現場人潮過多想體驗更地道平價的本地大排檔，這間是峴港本地人心頭好。',
@@ -1199,7 +1263,7 @@
           {
             name: 'Maison Marou Café Da Nang（越南國寶級精品手工巧克力店）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Vietnamese_iced_coffee.jpg/640px-Vietnamese_iced_coffee.jpg',
-            district: '海洲區 Bạch Đằng 197 號（距午餐 0.6 km）',
+            address: '197–199 Bạch Đằng, Phước Ninh, Hải Châu, Đà Nẵng', district: '海洲區 Bạch Đằng 197 號（距午餐 0.6 km）',
             coords: [16.0655, 108.2246],
             query: 'Maison Marou Cafe Da Nang',
             note: '若 Chocolate Corner 某款禮盒缺貨，這間越南頂級可可品牌旗艦店就在旁邊，還可喝杯濃郁冰可可再走。',
@@ -1214,7 +1278,7 @@
           {
             name: '43 Factory Coffee Roaster（世界級工業風精品咖啡館）',
             photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Vietnamese_iced_coffee.jpg/640px-Vietnamese_iced_coffee.jpg',
-            district: '五行山區 Ngũ Hành Sơn（距酒店 1.6 km）',
+            address: 'Lot 422 Ngô Thì Sĩ, Bắc Mỹ An, Ngũ Hành Sơn, Đà Nẵng', district: '五行山區 Ngô Thì Sĩ（距酒店 1.6 km）',
             coords: [16.0432, 108.2398],
             query: '43 Factory Coffee Roaster Da Nang',
             note: '若退房後想先留在酒店附近喝杯頂級手沖咖啡、晚點再直接叫車去機場，這間建築美感極高。',
@@ -1231,9 +1295,9 @@
     ];
 
     const CHECKLIST = [
-      { id: 'c1', text: '已預約 12/2 18:45 Cabanon Palace 生日晚餐（確認碼 #99SPFT・SY W・2位）' },
+      { id: 'c1', text: '已預約 12/2 17:30 Cabanon Palace 生日晚餐（確認碼 #99SPFT・已申請日落窗邊位）' },
       { id: 'c2', text: '已預約 12/3 19:30 Pizza 4P’s Hoang Van Thu（sy wong・2位）' },
-      { id: 'c3', text: '預約 Herbal Spa 四手聯彈按摩＋越式洗頭（12/4 18:00）' },
+      { id: 'c3', text: '已預約 12/4 11:00 Herbal Spa 四手聯彈按摩（Four Hands Harmony・優惠碼 HBMP2026）' },
       { id: 'c4', text: '購買巴拿山 Sun World 純門票（不買自助餐套票）' },
       { id: 'c5', text: '護照效期確認、越南上網卡/eSIM 與 Grab App 綁卡' },
       { id: 'c6', text: '準備港幣或美金現鈔至當地兌換 VND' },
@@ -1244,10 +1308,10 @@
     const MILESTONES = [
       { t: '2026-12-01T10:45:00+08:00', title: '🛫 去程起飛：HK Express UO556', meta: '12/1 10:45 香港 T2 (UTC+8) → 11:40 峴港 T2 (UTC+7)' },
       { t: '2026-12-01T11:40:00+07:00', title: '🇻🇳 抵達峴港國際機場 T2', meta: '12/1 11:40 (UTC+7) 叫 Grab 前往 Balcona Hotel' },
-      { t: '2026-12-02T09:30:00+07:00', title: '🎂 生日快樂！Day 2 粉紅大教堂晨拍', meta: '12/2 09:30 (UTC+7) 越菜午餐・酒店旁咖啡廳・生日 SPA・Cabanon 大餐' },
-      { t: '2026-12-02T18:45:00+07:00', title: '🥂 生日浪漫晚餐：Cabanon Palace（#99SPFT）', meta: '12/2 18:45 (UTC+7)・SY W 2位已確認，隨後可逛山茶夜市喝現榨蘋果汁' },
+      { t: '2026-12-02T09:30:00+07:00', title: '🎂 生日快樂！Day 2 粉紅大教堂晨拍', meta: '12/2 09:30 (UTC+7) 14:00 Golden Lotus SPA・17:30 Cabanon 日落晚宴・傍晚買衣服一條街' },
+      { t: '2026-12-02T17:30:00+07:00', title: '🥂 生日日落晚餐：Cabanon Palace（#99SPFT）', meta: '12/2 17:30 (UTC+7)・已改期日落時段，隨後逛 Phan Châu Trinh 買衣服一條街' },
       { t: '2026-12-03T14:30:00+07:00', title: '🐱 Day 3：Phin Cu 貓狗咖啡廳', meta: '12/3 14:30 (UTC+7) 下午回酒店小憩・19:30 吃 Pizza 4P’s（已訂位）' },
-      { t: '2026-12-04T08:30:00+07:00', title: '🏔️ Day 4：巴拿山全日行程', meta: '12/4 08:30 (UTC+7) 17:00 前下山・18:00 Herbal Spa 四手按摩' },
+      { t: '2026-12-04T11:00:00+07:00', title: '💆 Day 4：11:00 Herbal Spa 四手按摩 → 午後巴拿山', meta: '12/4 11:00 (UTC+7) SPA 後市區午餐・13:15 出發上巴拿山・20:15 ESCO 火焰秀' },
       { t: '2026-12-05T10:30:00+07:00', title: '🏮 Day 5：五行山＆會安古鎮燈籠夜', meta: '12/5 10:30 (UTC+7) 吃 Madam Khanh 法包與 Restaurant JAN 煎餅' },
       { t: '2026-12-06T21:00:00+07:00', title: '🐉 龍橋週末噴火噴水秀', meta: '12/6 21:00 (UTC+7) 建議 20:40 到龍頭東側橋畔卡位' },
       { t: '2026-12-07T18:30:00+07:00', title: '🦀 Day 7：Bé Ni 2 自選活海鮮大餐', meta: '12/7 18:30 (UTC+7) 現挑活蟹與瀨尿蝦自選煮法' },
@@ -1259,7 +1323,19 @@
     function getDayIllustration(type) {
       const map = {
         beach: `<svg class="w-12 h-12 shrink-0 text-morandi-sageDark dark:text-[#9FC0B0]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 36 Q24 31 42 36" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M16 34 L18 17" stroke="#C68B73" stroke-width="2.4" class="sketch-stroke"/><path d="M18 17 Q10 13 7 18" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><path d="M18 17 Q25 11 31 15" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><circle cx="35" cy="14" r="5" stroke="#C68B73" stroke-width="2"/></svg>`,
-        cake: `<svg class="w-12 h-12 shrink-0 text-morandi-rose" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="22" width="24" height="14" rx="4" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><path d="M12 27 Q18 30 24 27 Q30 24 36 27" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><path d="M24 22 V14" stroke="#C68B73" stroke-width="2" class="sketch-stroke"/><path d="M24 10 C26 12 25 14 24 14 C23 14 22 12 24 10 Z" fill="#C68B73"/></svg>`,
+        cake: `<svg class="w-16 h-16 shrink-0 text-morandi-rose" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <ellipse cx="13" cy="18" rx="6" ry="7.5" fill="#C68B73" fill-opacity="0.28" stroke="#A86E56" stroke-width="1.8"/>
+          <path d="M13 25.5 Q11 32 14 38" stroke="#A86E56" stroke-width="1.5" class="sketch-stroke"/>
+          <ellipse cx="51" cy="16" rx="5.5" ry="7" fill="#7D9488" fill-opacity="0.28" stroke="#5E7469" stroke-width="1.8"/>
+          <path d="M51 23 Q53 30 50 36" stroke="#5E7469" stroke-width="1.5" class="sketch-stroke"/>
+          <rect x="18" y="34" width="28" height="17" rx="5" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+          <rect x="22" y="25" width="20" height="9" rx="3.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.8" class="sketch-stroke"/>
+          <path d="M18 41 Q25 44 32 41 Q39 38 46 41" stroke="currentColor" stroke-width="1.8" class="sketch-stroke"/>
+          <path d="M28 25 V18 M36 25 V18" stroke="#C68B73" stroke-width="2" class="sketch-stroke"/>
+          <path d="M28 13 C30 15.5 29 18 28 18 C27 18 26 15.5 28 13 Z" fill="#C68B73"/>
+          <path d="M36 13 C38 15.5 37 18 36 18 C35 18 34 15.5 36 13 Z" fill="#C68B73"/>
+          <path d="M22 10 L24 12 M42 10 L40 12 M32 7 V10" stroke="#B87D8B" stroke-width="1.8" class="sketch-stroke"/>
+        </svg>`,
         coffee: `<svg class="w-12 h-12 shrink-0 text-morandi-terracottaDark dark:text-[#E2A890]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="18" width="18" height="15" rx="4" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M30 21 H34 A3.5 3.5 0 0 1 34 28 H30" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M17 13 C16 11 18 9 17 8 M24 13 C23 11 25 9 24 8" stroke="#7D9488" stroke-width="2" class="sketch-stroke"/></svg>`,
         mountain: `<svg class="w-12 h-12 shrink-0 text-morandi-slate" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M7 35 L20 15 L29 27 L34 20 L42 35 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M16 21 L20 23 L24 21" stroke="currentColor" stroke-width="1.8" class="sketch-stroke"/></svg>`,
         lantern: `<svg class="w-12 h-12 shrink-0 text-morandi-terracottaDark dark:text-[#E2A890]" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 7 V13" stroke="currentColor" stroke-width="2" class="sketch-stroke"/><ellipse cx="24" cy="24" rx="11" ry="11" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="2.2" class="sketch-stroke"/><path d="M24 13 V35 M18 14 Q15 24 18 34 M30 14 Q33 24 30 34" stroke="currentColor" stroke-width="1.6" class="sketch-stroke"/><path d="M24 35 V41" stroke="#7D9488" stroke-width="2" class="sketch-stroke"/></svg>`,
@@ -1411,7 +1487,7 @@
         pool: { bg1: '#D5E4E8', bg2: '#EAE4DC', accent: '#5E7469', label: '頂樓無邊際海景泳池', art: '<path d="M50 96 Q145 84 240 96 T430 96 L430 136 L50 136 Z" fill="#778A99" fill-opacity="0.28"/><path d="M80 112 Q160 104 240 112 T400 112" stroke="#4D6170" stroke-width="2" fill="none"/><circle cx="370" cy="44" r="18" fill="#C68B73" fill-opacity="0.4"/><path d="M110 88 L114 48 M114 48 Q96 42 88 52 M114 48 Q130 40 138 50" stroke="#5E7469" stroke-width="2.5"/>' },
         beach: { bg1: '#F1E2D6', bg2: '#D9E5E2', accent: '#C68B73', label: '美溪沙灘・海風與火舞', art: '<circle cx="355" cy="52" r="22" fill="#C68B73" fill-opacity="0.38"/><path d="M35 104 Q160 92 280 104 T445 104" stroke="#5E7469" stroke-width="2.5" fill="none"/><path d="M35 122 Q180 112 310 122 T445 122" stroke="#778A99" stroke-width="2" fill="none"/><path d="M125 112 L130 56 M130 56 Q105 46 95 60 M130 56 Q152 44 164 58" stroke="#5E7469" stroke-width="2.6"/>' },
         seafood: { bg1: '#DDE5E8', bg2: '#EFE6DC', accent: '#5E7469', label: '現撈活海鮮・蜆粥蟹蝦', art: '<ellipse cx="240" cy="96" rx="115" ry="28" fill="#FAF8F5" stroke="#5E7469" stroke-width="2.5"/><path d="M180 90 Q240 62 300 90" fill="#C68B73" fill-opacity="0.32" stroke="#A86E56" stroke-width="2.4"/><path d="M165 82 L148 70 M315 82 L332 70 M175 102 L155 112 M305 102 L325 112" stroke="#A86E56" stroke-width="2.2"/>' },
-        church: { bg1: '#F4E1E6', bg2: '#EFE8E1', accent: '#B87D8B', label: '峴港粉紅大教堂・晨拍', art: '<path d="M240 24 V42 M232 32 H248" stroke="#9D5D6C" stroke-width="2.5"/><polygon points="240,40 205,74 275,74" fill="#B87D8B" fill-opacity="0.35" stroke="#9D5D6C" stroke-width="2.2"/><rect x="195" y="74" width="90" height="58" rx="6" fill="#FAF8F5" stroke="#9D5D6C" stroke-width="2.2"/><path d="M225 132 V102 A15 15 0 0 1 255 102 V132" fill="#B87D8B" fill-opacity="0.25" stroke="#9D5D6C" stroke-width="2"/>' },
+        church: { bg1: '#F6E2E8', bg2: '#F2EAE2', accent: '#B87D8B', label: '🎂 粉紅教堂・壽星晨拍紀念', art: '<circle cx="112" cy="44" r="16" fill="#C68B73" fill-opacity="0.32"/><path d="M240 16 V34 M232 24 H248" stroke="#9D5D6C" stroke-width="2.5"/><polygon points="240,32 202,68 278,68" fill="#B87D8B" fill-opacity="0.38" stroke="#9D5D6C" stroke-width="2.2"/><rect x="174" y="84" width="24" height="48" rx="4" fill="#FAF8F5" stroke="#9D5D6C" stroke-width="2"/><rect x="282" y="84" width="24" height="48" rx="4" fill="#FAF8F5" stroke="#9D5D6C" stroke-width="2"/><rect x="196" y="68" width="88" height="64" rx="6" fill="#FAF8F5" stroke="#9D5D6C" stroke-width="2.2"/><path d="M225 132 V100 A15 15 0 0 1 255 100 V132" fill="#B87D8B" fill-opacity="0.28" stroke="#9D5D6C" stroke-width="2"/><ellipse cx="362" cy="54" rx="12" ry="15" fill="#B87D8B" fill-opacity="0.32" stroke="#9D5D6C" stroke-width="1.8"/><path d="M362 69 Q358 84 364 98" stroke="#9D5D6C" stroke-width="1.6" fill="none"/><rect x="118" y="96" width="32" height="22" rx="5" fill="#FAF8F5" stroke="#5E7469" stroke-width="2"/><circle cx="134" cy="107" r="5" stroke="#5E7469" stroke-width="1.8"/>' },
         petcafe: { bg1: '#EFE5D8', bg2: '#E1E7DF', accent: '#C68B73', label: '毛孩療癒・貓狗精品咖啡', art: '<path d="M155 72 L163 48 L180 62 Q195 58 210 62 L227 48 L235 72 Q242 98 218 112 Q195 120 172 112 Q148 98 155 72 Z" fill="#FAF8F5" stroke="#A86E56" stroke-width="2.4"/><circle cx="182" cy="82" r="3" fill="#2F3437"/><circle cx="208" cy="82" r="3" fill="#2F3437"/><path d="M190 92 Q195 97 200 92" stroke="#A86E56" stroke-width="2" fill="none"/><rect x="275" y="68" width="44" height="42" rx="8" fill="#FAF8F5" stroke="#5E7469" stroke-width="2.4"/><path d="M319 76 H330 A6 6 0 0 1 330 96 H319" stroke="#5E7469" stroke-width="2.4" fill="none"/>' },
         pizza: { bg1: '#F3E3D5', bg2: '#E5E8DF', accent: '#C68B73', label: '窯烤手工芝士雙拼薄餅', art: '<polygon points="240,34 165,122 315,122" fill="#FAF8F5" stroke="#A86E56" stroke-width="2.6"/><path d="M165 122 Q240 132 315 122" stroke="#C68B73" stroke-width="5" fill="none"/><circle cx="235" cy="76" r="9" fill="#C68B73" fill-opacity="0.55"/><circle cx="212" cy="102" r="10" fill="#C68B73" fill-opacity="0.55"/><circle cx="262" cy="100" r="9" fill="#7D9488" fill-opacity="0.55"/>' },
         bana: { bg1: '#DCE4EC', bg2: '#E5EAE5', accent: '#778A99', label: '巴拿山・雲霧佛手金橋', art: '<path d="M40 126 L145 48 L225 104 L295 42 L440 126" fill="#778A99" fill-opacity="0.16" stroke="#5A6E7D" stroke-width="2.4"/><path d="M110 92 Q240 68 370 92" stroke="#C68B73" stroke-width="5" fill="none"/><path d="M225 82 V124 M255 82 V124" stroke="#A86E56" stroke-width="3"/>' },
@@ -1419,10 +1495,10 @@
         boat: { bg1: '#D7E6E4', bg2: '#ECE5DA', accent: '#5E7469', label: '錦青椰林・迦南島圓簸箕船', art: '<path d="M45 108 Q145 98 240 108 T435 108" stroke="#778A99" stroke-width="2.2" fill="none"/><ellipse cx="240" cy="96" rx="58" ry="20" fill="#C9B393" fill-opacity="0.5" stroke="#8E7552" stroke-width="2.4"/><path d="M215 92 L268 62" stroke="#5E7469" stroke-width="2.5"/>' },
         lantern: { bg1: '#F3E1D3', bg2: '#E3DFEA', accent: '#C68B73', label: '會安古鎮・秋盆河燈籠夜', art: '<path d="M60 32 Q240 52 420 32" stroke="#6C7378" stroke-width="1.8" fill="none"/><ellipse cx="165" cy="76" rx="22" ry="26" fill="#C68B73" fill-opacity="0.32" stroke="#A86E56" stroke-width="2.2"/><ellipse cx="240" cy="84" rx="25" ry="29" fill="#B87D8B" fill-opacity="0.32" stroke="#9D5D6C" stroke-width="2.2"/><ellipse cx="315" cy="76" rx="22" ry="26" fill="#C9B393" fill-opacity="0.4" stroke="#8E7552" stroke-width="2.2"/>' },
         dragon: { bg1: '#DDE3EC', bg2: '#F2E1D5', accent: '#C68B73', label: '韓江龍橋・21:00 噴火噴水秀', art: '<path d="M55 108 Q145 64 235 96 T415 84" stroke="#C9B393" stroke-width="4.5" fill="none"/><path d="M355 72 Q392 52 425 66 Q395 82 365 80 Z" fill="#C68B73" fill-opacity="0.5" stroke="#A86E56" stroke-width="2"/><path d="M45 124 H435" stroke="#778A99" stroke-width="2.5"/>' },
-        spa: { bg1: '#E0E8E2', bg2: '#EFE7DE', accent: '#5E7469', label: '草本精油・深層舒壓 SPA', art: '<ellipse cx="240" cy="108" rx="46" ry="15" fill="#7D9488" fill-opacity="0.32" stroke="#5E7469" stroke-width="2.2"/><ellipse cx="240" cy="86" rx="34" ry="12" fill="#7D9488" fill-opacity="0.24" stroke="#5E7469" stroke-width="2.2"/><ellipse cx="240" cy="68" rx="22" ry="9" fill="#C68B73" fill-opacity="0.3" stroke="#A86E56" stroke-width="2"/><path d="M295 88 Q325 62 342 82 Q320 100 295 88 Z" fill="#7D9488" fill-opacity="0.35"/>' },
-        dinner: { bg1: '#EFE0E5', bg2: '#E4E2EC', accent: '#B87D8B', label: '生日燭光・法式慶生晚宴', art: '<path d="M195 44 H221 L217 76 A13 13 0 0 1 199 76 Z M208 89 V116 M194 116 H222" stroke="#9D5D6C" stroke-width="2.2" fill="#B87D8B" fill-opacity="0.2"/><path d="M259 44 H285 L281 76 A13 13 0 0 1 263 76 Z M272 89 V116 M258 116 H286" stroke="#9D5D6C" stroke-width="2.2" fill="#B87D8B" fill-opacity="0.2"/>' },
-        nightmarket: { bg1: '#F1E3D6', bg2: '#DFE5EA', accent: '#C68B73', label: '山茶夜市・新鮮即榨蘋果汁', art: '<polygon points="150,64 330,64 350,86 130,86" fill="#C68B73" fill-opacity="0.35" stroke="#A86E56" stroke-width="2.2"/><rect x="155" y="86" width="170" height="44" fill="#FAF8F5" stroke="#A86E56" stroke-width="2"/><circle cx="240" cy="108" r="11" fill="#7D9488" fill-opacity="0.45"/>' },
-        shopping: { bg1: '#E2E9E3', bg2: '#EFE6DC', accent: '#5E7469', label: '腰果・滴漏咖啡・伴手禮', art: '<rect x="175" y="58" width="62" height="68" rx="8" fill="#FAF8F5" stroke="#5E7469" stroke-width="2.4"/><path d="M192 58 V46 A14 14 0 0 1 220 46 V58" stroke="#5E7469" stroke-width="2.4" fill="none"/><rect x="250" y="70" width="54" height="56" rx="8" fill="#C68B73" fill-opacity="0.25" stroke="#A86E56" stroke-width="2.2"/>' },
+        spa: { bg1: '#DFEAE3', bg2: '#F2E8DF', accent: '#5E7469', label: '🪷 Golden Lotus・漢方香薰與洗頭', art: '<path d="M240 42 Q252 62 240 76 Q228 62 240 42 Z" fill="#B87D8B" fill-opacity="0.35" stroke="#9D5D6C" stroke-width="1.8"/><path d="M240 76 Q216 56 206 72 Q222 84 240 76 Z M240 76 Q264 56 274 72 Q258 84 240 76 Z" fill="#B87D8B" fill-opacity="0.25" stroke="#9D5D6C" stroke-width="1.8"/><ellipse cx="240" cy="114" rx="48" ry="14" fill="#7D9488" fill-opacity="0.32" stroke="#5E7469" stroke-width="2.2"/><ellipse cx="240" cy="94" rx="34" ry="11" fill="#7D9488" fill-opacity="0.22" stroke="#5E7469" stroke-width="2"/><rect x="134" y="84" width="28" height="36" rx="7" fill="#FAF8F5" stroke="#A86E56" stroke-width="2"/><path d="M148 76 V84 M142 76 H154" stroke="#A86E56" stroke-width="2"/><path d="M312 96 Q344 72 362 92 Q338 110 312 96 Z" fill="#7D9488" fill-opacity="0.32" stroke="#5E7469" stroke-width="1.8"/>' },
+        dinner: { bg1: '#F3DFD6', bg2: '#E7DFEC', accent: '#B87D8B', label: '🥂 17:30 韓江日落・生日燭光晚宴', art: '<circle cx="240" cy="48" r="24" fill="#C68B73" fill-opacity="0.32"/><path d="M60 124 Q240 112 420 124" stroke="#778A99" stroke-width="2.2" fill="none"/><path d="M148 54 H174 L170 84 A13 13 0 0 1 152 84 Z M161 97 V120 M147 120 H175" stroke="#9D5D6C" stroke-width="2.2" fill="#B87D8B" fill-opacity="0.25"/><path d="M306 54 H332 L328 84 A13 13 0 0 1 310 84 Z M319 97 V120 M305 120 H333" stroke="#9D5D6C" stroke-width="2.2" fill="#B87D8B" fill-opacity="0.25"/><rect x="206" y="88" width="68" height="30" rx="8" fill="#FAF8F5" stroke="#9D5D6C" stroke-width="2.2"/><path d="M206 100 Q223 106 240 100 Q257 94 274 100" stroke="#B87D8B" stroke-width="2" fill="none"/><path d="M230 88 V74 M250 88 V74" stroke="#C68B73" stroke-width="2.2"/><circle cx="230" cy="69" r="3" fill="#C68B73"/><circle cx="250" cy="69" r="3" fill="#C68B73"/>' },
+        nightmarket: { bg1: '#F3E3D5', bg2: '#E1E7EC', accent: '#C68B73', label: '🍎 山茶夜市・燈籠與新鮮即榨蘋果汁', art: '<ellipse cx="122" cy="44" rx="14" ry="17" fill="#C68B73" fill-opacity="0.32" stroke="#A86E56" stroke-width="1.8"/><ellipse cx="358" cy="44" rx="14" ry="17" fill="#B87D8B" fill-opacity="0.32" stroke="#9D5D6C" stroke-width="1.8"/><polygon points="164,56 316,56 334,76 146,76" fill="#C68B73" fill-opacity="0.35" stroke="#A86E56" stroke-width="2.2"/><rect x="170" y="76" width="140" height="52" fill="#FAF8F5" stroke="#A86E56" stroke-width="2"/><rect x="224" y="88" width="24" height="32" rx="5" fill="#7D9488" fill-opacity="0.35" stroke="#5E7469" stroke-width="2"/><path d="M236 88 L246 76" stroke="#A86E56" stroke-width="2.2"/><circle cx="264" cy="108" r="10" fill="#C68B73" fill-opacity="0.45" stroke="#A86E56" stroke-width="1.8"/>' },
+        shopping: { bg1: '#E5ECE6', bg2: '#F2E7DC', accent: '#5E7469', label: '👗 Phan Châu Trinh・傍晚服飾與戰利品', art: '<path d="M110 34 H370" stroke="#778A99" stroke-width="2" stroke-dasharray="5 5"/><path d="M152 34 V46 Q142 52 162 52" stroke="#5E7469" stroke-width="2" fill="none"/><path d="M140 52 L130 64 L138 72 L144 68 V116 H180 V68 L186 72 L194 64 L184 52 Q162 60 140 52 Z" fill="#778A99" fill-opacity="0.24" stroke="#4D6170" stroke-width="2"/><path d="M236 34 V46 Q226 52 246 52" stroke="#9D5D6C" stroke-width="2" fill="none"/><path d="M226 52 L216 116 H266 L256 52 Q241 58 226 52 Z" fill="#B87D8B" fill-opacity="0.26" stroke="#9D5D6C" stroke-width="2"/><rect x="294" y="64" width="54" height="54" rx="8" fill="#FAF8F5" stroke="#5E7469" stroke-width="2.2"/><path d="M308 64 V52 A13 13 0 0 1 334 52 V64" stroke="#5E7469" stroke-width="2.2" fill="none"/>' },
         cafe: { bg1: '#EFE5DA', bg2: '#E1E7E2', accent: '#C68B73', label: '手沖特調・蛋糕慢活午後', art: '<rect x="185" y="64" width="66" height="54" rx="10" fill="#FAF8F5" stroke="#A86E56" stroke-width="2.5"/><path d="M251 74 H267 A9 9 0 0 1 267 102 H251" stroke="#A86E56" stroke-width="2.5" fill="none"/><path d="M204 52 C201 44 207 38 204 32 M226 52 C223 44 229 38 226 32" stroke="#5E7469" stroke-width="2.2" fill="none"/>' },
         vietfood: { bg1: '#EFE6DA', bg2: '#DFE7E0', accent: '#5E7469', label: '地道越式料理・河粉與脆餅', art: '<path d="M160 76 H320 A80 52 0 0 1 160 76 Z" fill="#FAF8F5" stroke="#5E7469" stroke-width="2.5"/><path d="M175 68 Q240 52 305 68" stroke="#C68B73" stroke-width="2.5" fill="none"/><path d="M265 44 L330 66 M275 38 L334 58" stroke="#A86E56" stroke-width="2.2"/>' }
       };
@@ -1483,17 +1559,70 @@
           ? 'bg-[#FBF3F5] dark:bg-[#281E23] border-morandi-rose/50'
           : 'bg-morandi-card dark:bg-[#202429] border-morandi-line dark:border-[#30363E]'
       }`;
-      banner.innerHTML = `
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-surface dark:bg-[#171A1E] text-morandi-ink dark:text-[#ECEAE4]">
-              ${day.label}・${day.date}
-            </span>
-            <span class="text-[11px] font-semibold text-morandi-terracottaDark dark:text-[#E2A890]">${day.badge}</span>
+      const birthdayStripHtml = day.isBirthday ? `
+        <div class="w-full mt-3 pt-3 border-t border-dashed border-morandi-rose/40">
+          <div class="flex items-center justify-between text-[11px] font-bold text-morandi-rose mb-2">
+            <span>🎂 12/2 壽星專屬手繪故事板・Happy Birthday!</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-morandi-rose/15">6 站儀式感全紀錄</span>
           </div>
-          <h2 class="text-base font-extrabold mt-1.5 leading-snug">${day.title}</h2>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="rounded-2xl p-2 bg-white/75 dark:bg-[#1C171A] border border-morandi-rose/25">
+              <svg viewBox="0 0 64 52" class="w-full h-11 mx-auto" fill="none" aria-hidden="true">
+                <polygon points="32,6 18,22 46,22" fill="#B87D8B" fill-opacity="0.32" stroke="#9D5D6C" stroke-width="1.8"/>
+                <rect x="16" y="22" width="32" height="24" rx="4" fill="#FAF8F5" stroke="#9D5D6C" stroke-width="1.8"/>
+                <path d="M27 46 V34 A5 5 0 0 1 37 34 V46" fill="#B87D8B" fill-opacity="0.25" stroke="#9D5D6C" stroke-width="1.6"/>
+                <circle cx="50" cy="14" r="5" fill="#C68B73" fill-opacity="0.35"/>
+              </svg>
+              <div class="text-[10px] font-bold text-morandi-ink dark:text-[#ECEAE4] mt-1">09:30 晨拍</div>
+            </div>
+            <div class="rounded-2xl p-2 bg-white/75 dark:bg-[#1C171A] border border-morandi-rose/25">
+              <svg viewBox="0 0 64 52" class="w-full h-11 mx-auto" fill="none" aria-hidden="true">
+                <ellipse cx="32" cy="39" rx="18" ry="6" fill="#7D9488" fill-opacity="0.35" stroke="#5E7469" stroke-width="1.8"/>
+                <ellipse cx="32" cy="30" rx="13" ry="5" fill="#7D9488" fill-opacity="0.22" stroke="#5E7469" stroke-width="1.8"/>
+                <path d="M22 18 Q32 8 42 18 Q32 24 22 18 Z" fill="#C68B73" fill-opacity="0.3" stroke="#A86E56" stroke-width="1.6"/>
+                <circle cx="48" cy="15" r="2.5" fill="#B87D8B"/>
+              </svg>
+              <div class="text-[10px] font-bold text-morandi-ink dark:text-[#ECEAE4] mt-1">14:00 SPA</div>
+            </div>
+            <div class="rounded-2xl p-2 bg-white/75 dark:bg-[#1C171A] border border-morandi-rose/25">
+              <svg viewBox="0 0 64 52" class="w-full h-11 mx-auto" fill="none" aria-hidden="true">
+                <circle cx="32" cy="16" r="9" fill="#C68B73" fill-opacity="0.32"/>
+                <path d="M18 16 H28 L26 30 A5 5 0 0 1 20 30 Z M23 35 V45 M18 45 H28" stroke="#9D5D6C" stroke-width="1.8" fill="#B87D8B" fill-opacity="0.25"/>
+                <path d="M36 16 H46 L44 30 A5 5 0 0 1 38 30 Z M41 35 V45 M36 45 H46" stroke="#9D5D6C" stroke-width="1.8" fill="#B87D8B" fill-opacity="0.25"/>
+                <path d="M30 10 L32 7 L34 10" stroke="#C68B73" stroke-width="1.6"/>
+              </svg>
+              <div class="text-[10px] font-bold text-morandi-ink dark:text-[#ECEAE4] mt-1">17:30 日落宴</div>
+            </div>
+            <div class="rounded-2xl p-2 bg-white/75 dark:bg-[#1C171A] border border-morandi-rose/25">
+              <svg viewBox="0 0 64 52" class="w-full h-11 mx-auto" fill="none" aria-hidden="true">
+                <path d="M24 14 L16 20 L20 26 L24 23 V43 H40 V23 L44 26 L48 20 L40 14 Q32 19 24 14 Z" fill="#778A99" fill-opacity="0.25" stroke="#5A6E7D" stroke-width="1.8"/>
+                <rect x="42" y="28" width="12" height="15" rx="3" fill="#C68B73" fill-opacity="0.3" stroke="#A86E56" stroke-width="1.6"/>
+              </svg>
+              <div class="text-[10px] font-bold text-morandi-ink dark:text-[#ECEAE4] mt-1">19:30 買新衫</div>
+            </div>
+          </div>
         </div>
-        ${getDayIllustration(day.illustration)}
+      ` : '';
+
+      banner.className = `rounded-3xl p-4 shadow-sm border ${
+        day.isBirthday
+          ? 'bg-gradient-to-br from-[#FBF3F5] via-[#FAF6F2] to-[#F4ECEE] dark:from-[#281E23] dark:to-[#201C22] border-morandi-rose/50'
+          : 'bg-morandi-card dark:bg-[#202429] border-morandi-line dark:border-[#30363E]'
+      }`;
+      banner.innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-morandi-surface dark:bg-[#171A1E] text-morandi-ink dark:text-[#ECEAE4]">
+                ${day.label}・${day.date}
+              </span>
+              <span class="text-[11px] font-semibold text-morandi-terracottaDark dark:text-[#E2A890]">${day.badge}</span>
+            </div>
+            <h2 class="text-base font-extrabold mt-1.5 leading-snug">${day.title}</h2>
+          </div>
+          ${getDayIllustration(day.illustration)}
+        </div>
+        ${birthdayStripHtml}
       `;
 
       renderDayMap(day);
@@ -1505,12 +1634,12 @@
           <article class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm">
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <div class="flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-full bg-morandi-sageDark text-white dark:bg-[#8FB0A0] dark:text-[#15181B] text-[11px] font-extrabold inline-flex items-center justify-center">${item.step}</span>
+                <span class="w-5 h-5 rounded-full ${day.isBirthday ? 'bg-morandi-rose text-white' : 'bg-morandi-sageDark text-white dark:bg-[#8FB0A0] dark:text-[#15181B]'} text-[11px] font-extrabold inline-flex items-center justify-center">${item.step}</span>
                 <span class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-xl bg-morandi-terracotta/15 text-morandi-terracottaDark dark:text-[#E6AF98] tabular-nums">
                   ${item.time} <span class="text-[10px] font-medium opacity-75">UTC+7</span>
                 </span>
               </div>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-morandi-sage/15 text-morandi-sageDark dark:text-[#9FC0B0]">
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${day.isBirthday ? 'bg-morandi-rose/15 text-morandi-rose' : 'bg-morandi-sage/15 text-morandi-sageDark dark:text-[#9FC0B0]'}">
                 ${item.tag}
               </span>
             </div>
@@ -1690,8 +1819,60 @@
       document.getElementById('cdS').textContent = pad(diffSec % 60);
     }
 
+    function renderAllBackupsSummary() {
+      const container = document.getElementById('drawerAllBackups');
+      if (!container) return;
+      container.innerHTML = DAYS.map(d => {
+        const itemsHtml = (d.backups || []).map((bk, idx) => {
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bk.query)}`;
+          const addrText = bk.address || bk.district;
+          return `
+            <div class="p-2.5 rounded-2xl bg-morandi-surface/85 dark:bg-[#171A1E] border border-morandi-line/60 dark:border-[#2C323B] space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-morandi-ink dark:text-[#ECEAE4] leading-snug">
+                  <span class="text-morandi-terracottaDark dark:text-[#E6AF98]">候補 ${idx + 1}：</span>${bk.name}
+                </div>
+                <a href="${mapUrl}" target="_blank" rel="noopener" class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-lg bg-morandi-sageDark text-white dark:bg-[#8FB0A0] dark:text-[#15181B]">
+                  地圖 ↗
+                </a>
+              </div>
+              <div class="text-[11px] text-morandi-sageDark dark:text-[#9FC0B0] font-semibold">
+                📍 地址：${addrText}
+              </div>
+              <div class="text-[11px] text-morandi-muted dark:text-[#9FA6B0] leading-relaxed">
+                ${bk.note}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between pt-1">
+              <button type="button" onclick="selectDay('${d.id}')" class="font-extrabold text-xs text-morandi-slate dark:text-[#A4B9CA] hover:underline">
+                ${d.label}・${d.date}（${d.title.replace(/^🎂\s*/, '')}）↗
+              </button>
+            </div>
+            ${itemsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openBackupSummary() {
+      const drawer = document.getElementById('drawerAllBackups');
+      const chev = document.getElementById('chevAllBackups');
+      const sec = document.getElementById('backupSummarySection');
+      if (drawer && drawer.classList.contains('hidden')) {
+        drawer.classList.remove('hidden');
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      }
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     renderTabs();
     renderDay();
+    renderAllBackupsSummary();
     renderChecklist();
     calcFx('vnd');
     tickClock();
