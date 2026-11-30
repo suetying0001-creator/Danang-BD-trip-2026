@@ -51,6 +51,56 @@
     stroke-linejoin: round;
   }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+  .leaflet-container {
+    font-family: inherit;
+    background: #E8EFEA;
+    z-index: 10;
+  }
+  .morandi-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 9999px;
+    background: #5E7469;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 11px;
+    border: 2px solid #FAF8F5;
+    box-shadow: 0 2px 6px rgba(47,52,55,0.28);
+  }
+  .morandi-hotel-pin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    background: #C68B73;
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 11px;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 2px 6px rgba(168,110,86,0.38);
+  }
+  .morandi-tooltip {
+    background: rgba(250, 248, 245, 0.94);
+    border: 1px solid #DCD4C9;
+    border-radius: 8px;
+    color: #2F3437;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 2px 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .morandi-tooltip::before {
+    display: none;
+  }
+</style>
 </head>
 <body class="bg-morandi-bg text-morandi-ink dark:bg-[#16191C] dark:text-[#ECEAE4] min-h-screen pb-16 transition-colors duration-200">
 
@@ -114,44 +164,8 @@
     </div>
   </header>
 
-  <!-- 頂部天數切換標籤（Day 1 ~ Day 8） -->
-  <nav aria-label="天數切換" class="sticky top-0 z-30 bg-morandi-bg/95 dark:bg-[#16191C]/95 backdrop-blur border-y border-morandi-line dark:border-[#2C323B] py-2.5">
-    <div id="dayTabs" class="max-w-xl mx-auto px-4 flex gap-2 overflow-x-auto no-scrollbar"></div>
-  </nav>
-
-  <!-- 主內容單欄：當日橫幅 + 專屬當日位置距離地圖 + 時間軸卡片 -->
-  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
-    <section id="dayBanner" class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3"></section>
-
-    <!-- 每天額外地圖卡片：展示每個行程點與 Balcona Hotel 之間的相對位置與距離 -->
-    <section id="dayMapCard" class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm" aria-label="當日行程與酒店位置距離圖"></section>
-
-    <section id="timelineList" class="space-y-3.5" aria-label="當日時間軸行程"></section>
-
-    <!-- 折疊式工具抽屜：行前清單 / 匯率換算 / 緊急聯絡資訊 -->
-    <section class="space-y-3 pt-1" aria-label="實用工具抽屜">
-      <div class="text-xs font-bold tracking-wider uppercase text-morandi-muted dark:text-[#9FA6B0] px-1">
-        實用抽屜・行前清單 / 匯率換算 / 緊急聯絡
-      </div>
-
-      <!-- 抽屜 1：可勾選的行前／行李清單 -->
-      <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
-        <button type="button" onclick="toggleDrawer('drawerChecklist', 'chevChecklist')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
-          <span class="flex items-center gap-2.5">
-            <svg class="w-6 h-6 text-morandi-sageDark dark:text-[#9FC0B0]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect x="6" y="5" width="20" height="23" rx="4" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
-              <path d="M10 12 L12 14 L15 10" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
-              <path d="M18 12 H22" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
-              <path d="M10 19 H22" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
-            </svg>
-            <span class="font-bold text-sm">可勾選・行前與行李清單</span>
-            <span id="checklistProgress" class="text-[11px] px-2 py-0.5 rounded-full bg-morandi-sage/20 text-morandi-sageDark dark:text-[#9FC0B0] font-semibold">0/8</span>
-          </span>
-          <span id="chevChecklist" class="text-xs text-morandi-muted transition-transform">▼</span>
-        </button>
-        <div id="drawerChecklist" class="hidden px-4 pb-4 pt-1 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-2"></div>
-      </div>
-
+  <!-- 匯率快速換算（置於時間倒數下方） -->
+  <section class="max-w-xl mx-auto px-4 pb-3" aria-label="匯率快速換算">
       <!-- 抽屜 2：VND ⇄ HKD 匯率換算 -->
       <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
         <button type="button" onclick="toggleDrawer('drawerFx', 'chevFx')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
@@ -191,6 +205,45 @@
             <button type="button" onclick="setQuickVnd(1000000)" class="text-xs px-2.5 py-1 rounded-full bg-morandi-surface dark:bg-[#2A3038] border border-morandi-line dark:border-[#373E48]">1,000k VND</button>
           </div>
         </div>
+      </div>
+  </section>
+
+  <!-- 頂部天數切換標籤（Day 1 ~ Day 8） -->
+  <nav aria-label="天數切換" class="sticky top-0 z-30 bg-morandi-bg/95 dark:bg-[#16191C]/95 backdrop-blur border-y border-morandi-line dark:border-[#2C323B] py-2.5">
+    <div id="dayTabs" class="max-w-xl mx-auto px-4 flex gap-2 overflow-x-auto no-scrollbar"></div>
+  </nav>
+
+  <!-- 主內容單欄：當日橫幅 + 專屬當日位置距離地圖 + 時間軸卡片 -->
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-4">
+    <section id="dayBanner" class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm flex items-center justify-between gap-3"></section>
+
+    <!-- 每天額外地圖卡片：展示每個行程點與 Balcona Hotel 之間的相對位置與距離 -->
+    <section id="dayMapCard" class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm" aria-label="當日行程與酒店位置距離圖"></section>
+
+    <section id="timelineList" class="space-y-3.5" aria-label="當日時間軸行程"></section>
+
+    <!-- 折疊式工具抽屜：行前清單 / 匯率換算 / 緊急聯絡資訊 -->
+    <section class="space-y-3 pt-1" aria-label="實用工具抽屜">
+      <div class="text-xs font-bold tracking-wider uppercase text-morandi-muted dark:text-[#9FA6B0] px-1">
+        實用抽屜・行前清單 / 匯率換算 / 緊急聯絡
+      </div>
+
+      <!-- 抽屜 1：可勾選的行前／行李清單 -->
+      <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDrawer('drawerChecklist', 'chevChecklist')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-6 h-6 text-morandi-sageDark dark:text-[#9FC0B0]" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="6" y="5" width="20" height="23" rx="4" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M10 12 L12 14 L15 10" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M18 12 H22" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+              <path d="M10 19 H22" stroke="currentColor" stroke-width="2" class="sketch-stroke"/>
+            </svg>
+            <span class="font-bold text-sm">可勾選・行前與行李清單</span>
+            <span id="checklistProgress" class="text-[11px] px-2 py-0.5 rounded-full bg-morandi-sage/20 text-morandi-sageDark dark:text-[#9FC0B0] font-semibold">0/8</span>
+          </span>
+          <span id="chevChecklist" class="text-xs text-morandi-muted transition-transform">▼</span>
+        </button>
+        <div id="drawerChecklist" class="hidden px-4 pb-4 pt-1 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-2"></div>
       </div>
 
       <!-- 抽屜 3：緊急聯絡資訊與航班酒店 -->
@@ -233,10 +286,33 @@
           </div>
         </div>
       </div>
+
+      <!-- 抽屜 4：已確認預訂憑證 -->
+      <div class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl overflow-hidden shadow-sm">
+        <button type="button" onclick="toggleDrawer('drawerBookings', 'chevBookings')" class="w-full px-4 py-3.5 flex items-center justify-between text-left">
+          <span class="flex items-center gap-2.5">
+            <span class="text-base" aria-hidden="true">🎟️</span>
+            <span class="font-bold text-sm">已確認預訂憑證（1 筆）</span>
+          </span>
+          <span id="chevBookings" class="text-xs text-morandi-muted transition-transform">▼</span>
+        </button>
+        <div id="drawerBookings" class="hidden px-4 pb-4 pt-2 border-t border-dashed border-morandi-line dark:border-[#323841] space-y-2 text-xs">
+          <div class="bg-morandi-surface dark:bg-[#171A1E] rounded-2xl p-3 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm">🥂 Cabanon Palace 生日晚餐</span>
+              <span class="px-2 py-0.5 rounded-full bg-morandi-sage/20 text-morandi-sageDark dark:text-[#9FC0B0] font-bold">已確認</span>
+            </div>
+            <div>日期時間：2026/12/2（週三）18:45（2 People）</div>
+            <div>預約姓名：SY W｜確認號碼：<span class="font-extrabold text-morandi-terracottaDark dark:text-[#E6AF98]">#99SPFT</span></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <script>
+    const HOTEL_COORDS = { lat: 16.0519, lng: 108.2471, name: '🏨 Balcona Hotel Da Nang' };
+
     const DAYS = [
       {
         id: 'd1',
@@ -246,7 +322,6 @@
         badge: '機場接駁＋海岸散步',
         illustration: 'beach',
         mapSummary: '活動集中在美溪沙灘周邊與市區西側，距酒店 0.15 – 5.5 km',
-        hotelPin: { x: 252, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Da+Nang+International+Airport&destination=Moc+Quan+Seafood+Da+Nang&waypoints=Balcona+Hotel+Da+Nang|Bun+Bo+Ba+Roi+Da+Nang|My+Khe+Beach&travelmode=driving',
         items: [
           {
@@ -257,7 +332,7 @@
             district: '海洲區 Nguyễn Văn Linh',
             distFromHotel: '5.5 km',
             transport: 'GrabCar 約 15 分鐘',
-            pin: { x: 68, y: 118 },
+            coords: [16.0539, 108.2022],
             query: 'Da Nang International Airport Terminal 2',
             note: '10:45 (HKT) 香港 T2 起飛，11:40 (ICT) 落地入境取行李，叫 Grab 前往酒店。',
             tag: '航班抵達'
@@ -270,9 +345,15 @@
             district: '美溪沙灘海濱 288 Võ Nguyên Giáp',
             distFromHotel: '0 km（大本營）',
             transport: '酒店大堂（14:00 入住）',
-            pin: { x: 252, y: 112 },
+            coords: [16.0519, 108.2471],
             query: 'Balcona Hotel Da Nang',
             note: '先寄存行李、輕裝出門吃午餐，下午再回房 check-in 休息。',
+            reviews: [
+              { who: '住客口碑', text: '「正對美溪沙灘第一排，過馬路就踩沙，頂樓泳池視野無敵，樓下超多餐廳與便利店。」' }
+            ],
+            links: [
+              { label: 'Balcona 官網', url: 'https://balconahotel.com/' }
+            ],
             tag: '連住 7 晚'
           },
           {
@@ -283,9 +364,17 @@
             district: '海洲區／韓江西岸市區',
             distFromHotel: '3.2 km',
             transport: 'GrabCar 約 10 分鐘',
-            pin: { x: 146, y: 94 },
+            coords: [16.0685, 108.2218],
             query: 'Bun Bo Ba Roi Da Nang',
             note: '湯底濃郁有層次，比一般 Pho 更驚豔；順路買杯招牌鹽咖啡解渴。',
+            reviews: [
+              { who: '朋友實吃心得', text: '「比一般越南河粉更驚豔！湯頭帶香茅與牛骨濃香，配料給得超大方。」' },
+              { who: '食客評價', text: '「Cà Phê Muối 鹽咖啡奶蓋鹹甜平衡，完全不死甜，配牛肉粉一流。」' }
+            ],
+            links: [
+              { label: 'Bún Bò Bà Rơi 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Bun+Bo+Ba+Roi+Da+Nang' },
+              { label: '鹽咖啡地標', url: 'https://www.google.com/maps/search/?api=1&query=Ca+Phe+Muoi+Hue+Da+Nang' }
+            ],
             tag: '地道午餐'
           },
           {
@@ -296,7 +385,7 @@
             district: '酒店正對面海岸線',
             distFromHotel: '0.15 km',
             transport: '步行約 2 分鐘',
-            pin: { x: 266, y: 126 },
+            coords: [16.0535, 108.2484],
             query: 'My Khe Beach Da Nang',
             note: '過馬路即達，吹海風看夕陽，純散步放空（不衝浪不下水）。',
             tag: '海風放空'
@@ -309,10 +398,47 @@
             district: '山茶區 Tô Hiến Thành',
             distFromHotel: '1.4 km',
             transport: 'GrabCar 約 5 分鐘',
-            pin: { x: 234, y: 74 },
+            coords: [16.0628, 108.2435],
             query: 'Moc Quan Seafood Da Nang',
             note: '高人氣海鮮名店，必點鮮甜蜆粥＋鮮榨果汁，建議提前訂位。',
+            reviews: [
+              { who: '朋友實吃心得', text: '「必點鮮甜蜆粥＋鮮榨果汁！環境有園林氛圍又乾淨，服務員會幫忙剝蝦。」' },
+              { who: '網友熱推', text: '「蒜蓉烤扇貝、鹹蛋黃炒蝦與海鮮炒飯幾乎零踩雷，晚餐時段經常爆滿建議預約。」' }
+            ],
+            links: [
+              { label: 'Mộc Quán 官網訂位', url: 'https://mocquan.vn/' },
+              { label: 'Google 評價', url: 'https://www.google.com/maps/search/?api=1&query=Moc+Quan+Seafood+Da+Nang' }
+            ],
             tag: '建議訂位'
+          }
+        ],
+        backups: [
+          {
+            name: 'My Hanh Seafood (美幸海鮮餐廳)',
+            district: '美溪沙灘海景第一排（距酒店 1.2 km）',
+            coords: [16.0625, 108.2464],
+            query: 'My Hanh Seafood Da Nang',
+            note: '1991 年開業的老字號米其林入選海鮮館，若 Mộc quán 滿座可無縫改吃這間海景露台位。',
+            reviews: [
+              { who: '網友評價', text: '「海景第一排吹海風超愜意，米其林推薦羅望子炒蟹配炸饅頭沾醬一絕，現撈秤重建議先確認單價。」' }
+            ],
+            links: [
+              { label: 'My Hanh 官網', url: 'https://myhanhseafood.vn/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=My+Hanh+Seafood+Da+Nang' }
+            ]
+          },
+          {
+            name: 'Bún Chả Cá 109（峴港招牌魚餅米線）',
+            district: '海洲區 Nguyễn Chí Thanh（距酒店 3.8 km）',
+            coords: [16.0718, 108.2215],
+            query: 'Bun Cha Ca 109 Da Nang',
+            note: '若第一天航班延誤或想快速吃碗熱湯粉，這間在地老字號上菜極快。',
+            reviews: [
+              { who: '網友評價', text: '「魚漿魚餅紮實彈牙、湯底帶微酸醃筍與海鮮甜味，完全無腥味，是峴港人從小吃到大的經典。」' }
+            ],
+            links: [
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Bun+Cha+Ca+109+Da+Nang' }
+            ]
           }
         ]
       },
@@ -325,7 +451,6 @@
         isBirthday: true,
         illustration: 'cake',
         mapSummary: '上午市區海洲區、下午全在酒店 1.5 km 生活圈內，距酒店 0.5 – 3.4 km',
-        hotelPin: { x: 252, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Son+Tra+Night+Market&waypoints=Da+Nang+Cathedral|Bep+Cuon+Da+Nang|Petanco+coffee+bakery+Da+Nang|Cabanon+Palace+Da+Nang&travelmode=driving',
         items: [
           {
@@ -336,7 +461,7 @@
             district: '海洲區 Trần Phú（市中心老城）',
             distFromHotel: '3.4 km',
             transport: 'GrabCar 約 10 分鐘',
-            pin: { x: 132, y: 76 },
+            coords: [16.0664, 108.2230],
             query: 'Da Nang Cathedral',
             note: '上午光線柔和、人潮較少，替壽星拍一組粉紅教堂生日紀念照（可順逛 Con Market）。',
             tag: '🎂 生日晨拍'
@@ -349,9 +474,16 @@
             district: '海洲區 Trần Văn Trứ',
             distFromHotel: '2.5 km',
             transport: '距教堂 1.6 km・車程約 6 分鐘',
-            pin: { x: 150, y: 122 },
+            coords: [16.0537, 108.2232],
             query: 'Bep Cuon Da Nang',
             note: '有冷氣的舒適越菜館，點豬肉脆餅拼盤、春捲與特色小菜幫壽星開胃。',
+            reviews: [
+              { who: '網友一致好評', text: '「有冷氣且店員會桌邊示範怎麼包越式春捲，招牌綜合拼盤一次吃到烤肉串、炸春捲與越式煎餅，對新手超友善。」' }
+            ],
+            links: [
+              { label: 'Bếp Cuốn 官網／訂位', url: 'https://bepcuon.vn/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Bep+Cuon+Da+Nang' }
+            ],
             tag: '建議訂位'
           },
           {
@@ -362,9 +494,16 @@
             district: '安海區／美溪沙灘周邊（近酒店）',
             distFromHotel: '0.8 – 1.5 km',
             transport: 'GrabCar 約 3–6 分鐘',
-            pin: { x: 232, y: 92 },
+            coords: [16.0575, 108.2412],
             query: 'Petanco coffee bakery Da Nang',
             note: '① Petanco coffee & bakery（距酒店 0.8 km，蛋糕下午茶）｜② Cửa Ngõ Café（距酒店 1.2 km，復古綠意巷弄店）｜③ Hẻm Cafe & Bistro - Trần Văn Dư（距酒店 1.5 km，營業至 23:00）。',
+            reviews: [
+              { who: '咖啡控心得', text: '「Petanco 的手工蛋糕精緻不甜膩，很適合生日午後；Cửa Ngõ 則是摩洛哥風拱門庭院，拍照超出片。」' }
+            ],
+            links: [
+              { label: 'Petanco 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Petanco+coffee+bakery+Da+Nang' },
+              { label: 'Cửa Ngõ Café 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Cua+Ngo+Cafe+Da+Nang' }
+            ],
             tag: '☕ 三選一'
           },
           {
@@ -375,23 +514,36 @@
             district: '美溪沙灘／安海生活圈',
             distFromHotel: '0.5 – 1.2 km',
             transport: 'GrabCar 約 3–5 分鐘',
-            pin: { x: 238, y: 128 },
+            coords: [16.0485, 108.2442],
             query: 'Golden Lotus Oriental Organic Spa Da Nang',
             note: '預約時可備註「Birthday」，讓壽星在生日當天好好洗頭＋按摩舒壓。',
+            reviews: [
+              { who: '旅客口碑', text: '「Golden Lotus 漢方草本香氣很療癒，力道精準、結束還有芒果與茶點，韓日與港台遊客回訪率超高。」' }
+            ],
+            links: [
+              { label: 'Golden Lotus Spa 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Golden+Lotus+Oriental+Organic+Spa+Da+Nang' }
+            ],
             tag: '🎂 生日禮遇'
           },
           {
             step: 5,
             shortName: 'Cabanon 晚宴',
-            time: '19:00',
-            name: 'Cabanon Palace 生日浪漫晚餐',
+            time: '18:45',
+            name: 'Cabanon Palace 生日浪漫晚餐（已確認 #99SPFT）',
             district: '海洲區市區質感餐飲街',
             distFromHotel: '2.6 km',
             transport: 'GrabCar 約 8–10 分鐘',
-            pin: { x: 146, y: 96 },
+            coords: [16.0638, 108.2248],
             query: 'Cabanon Palace Da Nang',
-            note: '主菜份量紮實不怕男生吃不飽，務必提前預約並備註慶生與甜點安排。',
-            tag: '🎂 生日大餐'
+            note: '已確認訂位（SY W・2 位・確認碼 #99SPFT）！主菜份量紮實不怕男生吃不飽，入座時可順便確認慶生與甜點安排。',
+            reviews: [
+              { who: '食客與米其林推薦心得', text: '「頂樓俯瞰韓江夜景超浪漫，法式經典主菜（油封鴨腿、牛排與手工甜點）火候極佳、份量紮實，慶生儀式感滿分！」' }
+            ],
+            links: [
+              { label: 'Cabanon Palace 官網', url: 'https://www.cabanonpalace.com/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Cabanon+Palace+Da+Nang' }
+            ],
+            tag: '✅ 已訂位 #99SPFT'
           },
           {
             step: 6,
@@ -401,10 +553,44 @@
             district: '山茶區龍橋東岸',
             distFromHotel: '1.8 km',
             transport: '距 Cabanon 2.2 km・車程約 7 分鐘',
-            pin: { x: 204, y: 102 },
+            coords: [16.0616, 108.2325],
             query: 'Son Tra Night Market Da Nang',
             note: '買一杯朋友狂推的新鮮即榨蘋果汁，替生日夜畫下清爽句點。',
+            reviews: [
+              { who: '朋友私房推薦', text: '「夜市裡的新鮮即榨蘋果汁清甜純粹，吃完法餐散步過去喝一杯剛剛好！」' }
+            ],
+            links: [
+              { label: '山茶夜市地圖', url: 'https://www.google.com/maps/search/?api=1&query=Son+Tra+Night+Market+Da+Nang' }
+            ],
             tag: '現榨蘋果汁'
+          }
+        ],
+        backups: [
+          {
+            name: 'Sky36 Rooftop Bar 或 Marine Sky Bar（生日微醺夜景續攤）',
+            district: '韓江畔 Novotel 頂樓／美溪海濱（距酒店 0.5 – 3.5 km）',
+            coords: [16.0772, 108.2244],
+            query: 'Sky36 Da Nang',
+            note: '若生日晚餐後還不想太早回房，可上高空酒吧小酌看峴港城市燈火。',
+            reviews: [
+              { who: '網友評價', text: '「360 度俯瞰韓江與大橋燈光秀視野震撼，氣氛熱鬧有 DJ，適合慶生小酌。」' }
+            ],
+            links: [
+              { label: 'Sky36 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Sky36+Da+Nang' }
+            ]
+          },
+          {
+            name: 'Reply 1988 Cafe（高顏值復古工業風咖啡廳）',
+            district: '山茶區 Lê Hồng Phong（距酒店 2.4 km）',
+            coords: [16.0641, 108.2212],
+            query: 'Reply 1988 Cafe Da Nang',
+            note: '下午茶若想改去市區靠近教堂一帶，這間空間寬敞、冷氣足且甜點選擇多。',
+            reviews: [
+              { who: '網友評價', text: '「三層樓復古韓系水泥風空間超好拍，提拉米蘇與草莓拿鐵水準很高。」' }
+            ],
+            links: [
+              { label: 'Reply 1988 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Reply+1988+Cafe+Da+Nang' }
+            ]
           }
         ]
       },
@@ -416,7 +602,6 @@
         badge: '睡到自然醒＋擼貓逗狗',
         illustration: 'coffee',
         mapSummary: '先在海灘北側吃越菜，午後進海洲區撸貓與吃 Pizza，距酒店 0 – 3.6 km',
-        hotelPin: { x: 252, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Pizza+4Ps+Hoang+Van+Thu+Da+Nang&waypoints=An+Thoi+Da+Nang|Phin+Cu+Coffee+Da+Nang&travelmode=driving',
         items: [
           {
@@ -427,7 +612,7 @@
             district: 'Balcona Hotel 頂樓',
             distFromHotel: '0 km（酒店內）',
             transport: '搭電梯直達',
-            pin: { x: 252, y: 112 },
+            coords: [16.0519, 108.2471],
             query: 'Balcona Hotel Da Nang',
             note: '昨晚慶生完今天睡飽再出門，完全不趕路，享受慢活假期節奏。',
             tag: '慢活放空'
@@ -440,9 +625,16 @@
             district: '山茶區 Lê Văn Quý',
             distFromHotel: '1.6 km',
             transport: 'GrabCar 約 6 分鐘',
-            pin: { x: 230, y: 68 },
+            coords: [16.0652, 108.2415],
             query: 'An Thoi Restaurant Da Nang',
             note: '朋友清單 MVP 1st 越南菜（必試烤生蠔與特色越菜），熱門時段建議提前預約。',
+            reviews: [
+              { who: '朋友實吃心得', text: '「整趟峴港越南菜清單 MVP 第一名！烤生蠔肥美多汁，每道越式家常菜都無雷。」' },
+              { who: '米其林必比登食客', text: '「獲得米其林必比登推介，價格親民、海鮮炒麵與虎蝦春捲必點，飯點常常要排隊。」' }
+            ],
+            links: [
+              { label: 'Ăn Thôi Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=An+Thoi+Restaurant+Da+Nang' }
+            ],
             tag: '必吃越菜'
           },
           {
@@ -453,9 +645,15 @@
             district: '海洲區市區巷弄',
             distFromHotel: '3.2 km',
             transport: '距 Ăn Thôi 2.8 km・車程約 9 分鐘',
-            pin: { x: 142, y: 84 },
+            coords: [16.0715, 108.2210],
             query: 'Phin Cu Coffee Da Nang',
             note: '指定必去寵物咖啡廳！店內有親人可愛的貓咪與狗狗，點杯越南滴漏咖啡度過慵懶午後。',
+            reviews: [
+              { who: '貓狗控心得', text: '「藏在市區巷弄的懷舊老宅咖啡，毛孩們溫馴又親人，點杯椰子咖啡就能待上一整個下午。」' }
+            ],
+            links: [
+              { label: 'Phin Cu Coffee 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Phin+Cu+Coffee+Da+Nang' }
+            ],
             tag: '貓狗療癒'
           },
           {
@@ -466,10 +664,46 @@
             district: '海洲區 Hoàng Văn Thụ',
             distFromHotel: '3.6 km',
             transport: '距 Phin Cu 1.5 km・車程約 6 分鐘',
-            pin: { x: 134, y: 114 },
+            coords: [16.0604, 108.2192],
             query: 'Pizza 4Ps Hoang Van Thu Da Nang',
             note: '極難訂位的神級手工芝士薄餅，建議點雙拼披薩＋螃蟹意粉＋布拉塔芝士沙拉。',
+            reviews: [
+              { who: '朋友實吃心得', text: '「越南必朝聖的神級窯烤披薩！自家製 Burrata 芝士配火腿、蟹肉番茄意粉好吃到想二訪。」' },
+              { who: '網友提醒', text: '「Hoang Van Thu 分店氣氛最好，可點 Half & Half 雙拼一次試兩種口味，務必官網提早訂位。」' }
+            ],
+            links: [
+              { label: 'Pizza 4P’s 官網訂位', url: 'https://booking.pizza4ps.com/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Pizza+4Ps+Hoang+Van+Thu+Da+Nang' }
+            ],
             tag: '務必提前訂位'
+          }
+        ],
+        backups: [
+          {
+            name: 'Bánh Mì AA Happy Bread（人氣爆餡越南法包）',
+            district: '海洲區 Hùng Vương（距 Phin Cu 0.9 km）',
+            coords: [16.0692, 108.2219],
+            query: 'Banh Mi AA Happy Bread Da Nang',
+            note: '如果午餐吃太飽或下午想墊墊胃，這間法包外皮酥脆、內餡豐富，走路就能順買。',
+            reviews: [
+              { who: '網友評價', text: '「現烤法包外脆內軟，招牌綜合肉醬與烤豬肉香氣十足，店內還有冷氣座位可以坐著吃。」' }
+            ],
+            links: [
+              { label: 'Happy Bread 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Banh+Mi+AA+Happy+Bread+Da+Nang' }
+            ]
+          },
+          {
+            name: 'Thìa Gỗ Restaurant（米其林推介清爽越菜）',
+            district: '海洲區 Phan Thúc Duyện（距酒店 1.8 km）',
+            coords: [16.0462, 108.2385],
+            query: 'Thia Go Restaurant Da Nang',
+            note: '若 Ăn Thôi 客滿排不到位，這間同樣獲米其林推介，湯河粉與春捲清爽不油膩。',
+            reviews: [
+              { who: '網友評價', text: '「環境文青乾淨、冷氣很涼，生春捲配花生醬與牛肉河粉湯底清甜，價格非常實惠。」' }
+            ],
+            links: [
+              { label: 'Thìa Gỗ 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Thia+Go+Restaurant+Da+Nang' }
+            ]
           }
         ]
       },
@@ -481,7 +715,6 @@
         badge: '佛手金橋＋四手聯彈＋火焰秀',
         illustration: 'mountain',
         mapSummary: '白天往西上巴拿山（35 km），傍晚回到酒店 1.1 km 內做四手按摩與看火焰秀',
-        hotelPin: { x: 256, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang&waypoints=Sun+World+Ba+Na+Hills|Herbal+Spa+Da+Nang&travelmode=driving',
         items: [
           {
@@ -492,9 +725,16 @@
             district: '和榮縣 Hòa Ninh 山區（西側）',
             distFromHotel: '35.0 km',
             transport: 'GrabCar 約 50–60 分鐘',
-            pin: { x: 46, y: 66 },
+            coords: [15.9977, 107.9881],
             query: 'Sun World Ba Na Hills',
             note: '買純門票即可（不買自助餐套票），玩高山滑車與啤酒廠；務必在 17:00 前搭纜車下山並帶防風外套。',
+            reviews: [
+              { who: '過來人經驗', text: '「早上 9 點前上山人最少，佛手金橋雲霧繚繞最夢幻；山頂比市區低 6–8 度，帶件防風外套很關鍵！」' }
+            ],
+            links: [
+              { label: 'Sun World 官網', url: 'https://banahills.sunworld.vn/en' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Sun+World+Ba+Na+Hills' }
+            ],
             tag: '17:00 前下山'
           },
           {
@@ -505,9 +745,16 @@
             district: '山茶區 Dương Đình Nghệ（美溪旁）',
             distFromHotel: '1.1 km',
             transport: 'GrabCar 約 4 分鐘',
-            pin: { x: 226, y: 86 },
+            coords: [16.0645, 108.2412],
             query: 'Herbal Spa 201 Duong Dinh Nghe Da Nang',
             note: '兩位理療師同步四手按摩＋深層越式洗頭，務必提前官網或 LINE 預約。',
+            reviews: [
+              { who: '旅客一致激推', text: '「走完巴拿山來做四手按摩簡直重生！兩位技師默契極佳、配合熱石與天然草本精油，按完直接想睡著。」' }
+            ],
+            links: [
+              { label: 'Herbal Spa 官網預約', url: 'https://herbalspa.vn/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Herbal+Spa+201+Duong+Dinh+Nghe+Da+Nang' }
+            ],
             tag: '四手按摩'
           },
           {
@@ -518,10 +765,45 @@
             district: '美溪沙灘海濱（酒店北側）',
             distFromHotel: '0.6 km',
             transport: '距 Spa 0.9 km・步行回酒店 8 分鐘',
-            pin: { x: 258, y: 92 },
+            coords: [16.0574, 108.2468],
             query: 'ESCO Beach Bar Lounge & Restaurant Da Nang',
             note: '美溪沙灘海濱餐廳，週五晚間 21:30 有精彩火焰秀，吃完走回酒店只需幾分鐘。',
+            reviews: [
+              { who: '沙灘夜生活心得', text: '「直接踩在美溪沙灘上的懶人沙發區超 Chill，週五 21:30 火舞秀近距離看超震撼，調酒與薄餅都不錯。」' }
+            ],
+            links: [
+              { label: 'ESCO Beach 官網', url: 'https://escobeach.com/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=ESCO+Beach+Bar+Lounge+%26+Restaurant+Da+Nang' }
+            ],
             tag: '21:30 火焰秀'
+          }
+        ],
+        backups: [
+          {
+            name: 'Phở Bắc 63（下山暖胃老字號生牛肉河粉）',
+            district: '海洲區 Đống Đa（距酒店 3.9 km）',
+            coords: [16.0768, 108.2198],
+            query: 'Pho Bac 63 Da Nang',
+            note: '若巴拿山下山後只想快速喝碗熱湯粉暖胃、不想吃海灘西餐，這間北部風味河粉超適合。',
+            reviews: [
+              { who: '網友評價', text: '「湯頭清甜不油膩，生牛肉片嫩滑、牛肉丸彈牙，點大碗加一根油條沾湯吃超過癮。」' }
+            ],
+            links: [
+              { label: 'Phở Bắc 63 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Pho+Bac+63+Da+Nang' }
+            ]
+          },
+          {
+            name: 'Queen Spa Da Nang（備用高品質竹筒／熱石按摩）',
+            district: '山茶區 Phạm Cự Lượng（距酒店 1.7 km）',
+            coords: [16.0618, 108.2368],
+            query: 'Queen Spa Da Nang',
+            note: '若 Herbal Spa 週五傍晚時段約滿，這間同樣在美溪生活圈內、口碑極穩。',
+            reviews: [
+              { who: '網友評價', text: '「招牌竹筒按摩與草本熱敷包非常有特色，環境靜謐、細節貼心，按完還會送上熱湯與點心。」' }
+            ],
+            links: [
+              { label: 'Queen Spa 官網', url: 'https://queenspa.vn/' }
+            ]
           }
         ]
       },
@@ -533,7 +815,6 @@
         badge: '石洞登高＋燈籠河畔',
         illustration: 'lantern',
         mapSummary: '沿海岸線一路往南：先經五行山（7.5 km），再到會安古鎮（27 km）',
-        hotelPin: { x: 242, y: 34 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Hoi+An+Ancient+Town&waypoints=Marble+Mountains+Da+Nang|Madam+Khanh+The+Banh+Mi+Queen+Hoi+An|Restaurant+JAN+Hoi+An&travelmode=driving',
         items: [
           {
@@ -544,9 +825,15 @@
             district: '五行山區 Hòa Hải（往會安途中）',
             distFromHotel: '7.5 km',
             transport: 'GrabCar 約 12–15 分鐘',
-            pin: { x: 248, y: 74 },
+            coords: [16.0033, 108.2634],
             query: 'Marble Mountains Da Nang',
             note: '建議買電梯票直達水山觀景台與玄空洞，輕鬆不費腿。',
+            reviews: [
+              { who: '旅客提醒', text: '「花點小錢搭玻璃電梯直上省一半體力，玄空洞中午陽光從洞頂灑落的光束超級神聖！」' }
+            ],
+            links: [
+              { label: '五行山 Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Marble+Mountains+Da+Nang' }
+            ],
             tag: '建議搭電梯'
           },
           {
@@ -557,7 +844,7 @@
             district: '會安錦青社 Cẩm Thanh',
             distFromHotel: '23.5 km',
             transport: '距五行山 16 km・車程約 25 分鐘',
-            pin: { x: 266, y: 124 },
+            coords: [15.8758, 108.3635],
             query: 'Cam Thanh Coconut Village Hoi An',
             note: '視當天下午天氣與心情決定是否體驗；若下雨或不想坐，直接跳過提前進會安古鎮。',
             tag: '後備彈性'
@@ -570,9 +857,15 @@
             district: '會安市 Trần Cao Vân',
             distFromHotel: '26.0 km',
             transport: '車程約 35–40 分鐘',
-            pin: { x: 222, y: 126 },
+            coords: [15.8819, 108.3274],
             query: 'Madam Khanh The Banh Mi Queen Hoi An',
             note: '攻略力推會安必吃法國麵包，外脆內多汁，買一份邊走邊吃剛剛好。',
+            reviews: [
+              { who: '食客狂推', text: '「法包皇后名不虛傳！靈魂在於自製微辣鹹甜醬汁＋炭烤豬肉與肝醬，咬下去酥脆爆汁。」' }
+            ],
+            links: [
+              { label: 'Madam Khanh 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Madam+Khanh+The+Banh+Mi+Queen+Hoi+An' }
+            ],
             tag: '會安法包'
           },
           {
@@ -583,9 +876,15 @@
             district: '會安古鎮外圍區域',
             distFromHotel: '26.5 km',
             transport: '距法包店 1 km・車程約 4 分鐘',
-            pin: { x: 204, y: 138 },
+            coords: [15.8788, 108.3238],
             query: 'Restaurant JAN Hoi An',
             note: '避開古鎮核心觀光餐廳，專賣越式煎餅 (Bánh Xèo) 酥脆地道。',
+            reviews: [
+              { who: '在地口碑', text: '「老闆親切又會教怎麼用米紙包煎餅與烤肉串，餅皮金黃酥脆不油膩，CP 值比河邊觀光店高很多。」' }
+            ],
+            links: [
+              { label: 'Restaurant JAN 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Restaurant+JAN+Hoi+An' }
+            ],
             tag: '地道煎餅'
           },
           {
@@ -596,10 +895,39 @@
             district: '會安古鎮秋盆河兩岸',
             distFromHotel: '27.0 km',
             transport: '回酒店 Grab 約 35–40 分鐘',
-            pin: { x: 236, y: 146 },
+            coords: [15.8772, 108.3282],
             query: 'Hoi An Ancient Town',
             note: '傍晚五點半後全城燈籠亮起最夢幻，逛完約 21:00 叫 Grab 返回峴港酒店。',
             tag: '燈籠夜景'
+          }
+        ],
+        backups: [
+          {
+            name: 'Faifo Coffee（會安古鎮屋頂黃牆咖啡廳）',
+            district: '會安古鎮 Trần Phú 130 號（古鎮中心）',
+            coords: [15.8778, 108.3289],
+            query: 'Faifo Coffee Hoi An',
+            note: '若下午太曬或不想坐椰子船，直接進古鎮上這間三樓天台吹風喝蛋咖啡、俯瞰會安瓦片屋頂。',
+            reviews: [
+              { who: '網友評價', text: '「三樓天台俯瞰整片會安黃牆紅瓦屋頂視野無敵，蛋咖啡綿密香濃，黃昏拍照光線最美。」' }
+            ],
+            links: [
+              { label: 'Faifo Coffee 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Faifo+Coffee+Hoi+An' }
+            ]
+          },
+          {
+            name: 'Morning Glory Original 或 Miss Ly Cafe（會安三大名菜備選）',
+            district: '會安古鎮 Nguyễn Thái Học（古鎮內）',
+            coords: [15.8771, 108.3296],
+            query: 'Morning Glory Original Hoi An',
+            note: '若晚餐想一次集齊「會安高樓麵 Cao Lầu、白玫瑰餃子、會安雞飯」，可選這兩間老牌名店。',
+            reviews: [
+              { who: '網友評價', text: '「白玫瑰蝦餃皮薄晶瑩、高樓麵彈牙帶煙燻肉香，環境有冷氣且菜單圖文並茂。」' }
+            ],
+            links: [
+              { label: 'Morning Glory 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Morning+Glory+Original+Hoi+An' },
+              { label: 'Miss Ly Cafe 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Miss+Ly+Cafe+Hoi+An' }
+            ]
           }
         ]
       },
@@ -611,7 +939,6 @@
         badge: '超市掃貨＋21:00 噴火秀',
         illustration: 'shopping',
         mapSummary: '白天海洲區採買手信，晚上 21:00 在距酒店 2.1 km 的龍橋看噴火秀',
-        hotelPin: { x: 252, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Dragon+Bridge+Da+Nang&waypoints=GO!+Da+Nang|Vigift+Da+Nang+Specialities&travelmode=driving',
         items: [
           {
@@ -622,23 +949,36 @@
             district: '海洲區市區商場與手信街',
             distFromHotel: '3.8 – 4.5 km',
             transport: 'GrabCar 約 12 分鐘',
-            pin: { x: 118, y: 92 },
+            coords: [16.0669, 108.2136],
             query: 'GO! Da Nang Supermarket',
             note: '一站式掃貨越南咖啡、腰果、椰子餅乾與河粉包；可順逛 Hoa Ly Shop 買冰箱貼。',
+            reviews: [
+              { who: '掃貨心得', text: '「GO! 超市明碼標價又好逛，帶皮鹽焗腰果、G7/中原咖啡與綠豆糕一次買齊最省心。」' }
+            ],
+            links: [
+              { label: 'GO! SuperMarket 地圖', url: 'https://www.google.com/maps/search/?api=1&query=GO!+Da+Nang+Supermarket' },
+              { label: 'Vigift 手信店地圖', url: 'https://www.google.com/maps/search/?api=1&query=Vigift+Da+Nang+Specialities' }
+            ],
             tag: '伴手禮採買'
           },
           {
             step: 2,
             shortName: '市區晚餐',
             time: '18:30',
-            name: '市區輕鬆晚餐（可二訪愛店或選 Bánh Xèo Bà Dưỡng）',
-            district: '海洲區／韓江兩岸市區',
-            distFromHotel: '2.0 – 3.5 km',
-            transport: 'GrabCar 約 8–10 分鐘',
-            pin: { x: 144, y: 124 },
+            name: '市區輕鬆晚餐（Bánh Xèo Bà Dưỡng 越式煎餅老店）',
+            district: '海洲區 Hoàng Diệu 巷內',
+            distFromHotel: '3.2 km',
+            transport: 'GrabCar 約 10 分鐘',
+            coords: [16.0548, 108.2185],
             query: 'Banh Xeo Ba Duong Da Nang',
-            note: '今晚輕鬆吃越式煎餅或輕食，保留體力看晚間噴火秀。',
-            tag: '彈性晚餐'
+            note: '今晚輕鬆吃米其林推介越式煎餅與烤肉串，保留體力看晚間噴火秀。',
+            reviews: [
+              { who: '米其林與食客口碑', text: '「藏在深巷裡的傳奇老店！現煎脆餅配炭烤豬肉串與濃郁花生肝醬汁，包著新鮮生菜吃超滿足。」' }
+            ],
+            links: [
+              { label: 'Bánh Xèo Bà Dưỡng 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Banh+Xeo+Ba+Duong+Da+Nang' }
+            ],
+            tag: '米其林推介'
           },
           {
             step: 3,
@@ -648,10 +988,38 @@
             district: '橫跨韓江（連接海洲與山茶）',
             distFromHotel: '2.1 km',
             transport: 'GrabCar 約 7 分鐘',
-            pin: { x: 192, y: 108 },
+            coords: [16.0611, 108.2297],
             query: 'Dragon Bridge Da Nang',
             note: '週日 21:00 準時開始（約 10 分鐘），建議 20:40 到龍頭東側橋畔卡位，注意水霧噴濺。',
             tag: '21:00 噴火秀'
+          }
+        ],
+        backups: [
+          {
+            name: 'Cộng Cà Phê（韓江畔越共風招牌椰子咖啡冰沙）',
+            district: '海洲區 Bạch Đằng 98 號（距龍橋 0.8 km）',
+            coords: [16.0676, 108.2248],
+            query: 'Cong Caphe Bach Dang Da Nang',
+            note: '採買完下午走累了，或晚餐後等 21:00 龍橋噴火秀前，可在韓江邊陽台喝杯招牌椰子咖啡消磨時間。',
+            reviews: [
+              { who: '網友評價', text: '「椰子咖啡冰沙濃郁香甜帶咖啡微苦，二樓陽台正對韓江微風超舒服，冷氣也很給力。」' }
+            ],
+            links: [
+              { label: 'Cộng Cà Phê 韓江店地圖', url: 'https://www.google.com/maps/search/?api=1&query=Cong+Caphe+Bach+Dang+Da+Nang' }
+            ]
+          },
+          {
+            name: 'Mì Quảng Bà Mua（峴港特色薑黃廣南麵）',
+            district: '海洲區 Trần Bình Trọng（距酒店 3.3 km）',
+            coords: [16.0631, 108.2202],
+            query: 'Mi Quang Ba Mua Da Nang',
+            note: '如果不想排隊等越式煎餅，這間廣南麵出餐超快，能吃到峴港最道地的少湯拌麵。',
+            reviews: [
+              { who: '網友評價', text: '「薑黃寬麵條配蝦仁、豬肉、鵪鶉蛋與香脆米餅，拌入濃郁高湯與花生碎，口感層次豐富。」' }
+            ],
+            links: [
+              { label: 'Mì Quảng Bà Mua 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Mi+Quang+Ba+Mua+Da+Nang' }
+            ]
           }
         ]
       },
@@ -663,7 +1031,6 @@
         badge: '木系早午餐＋壓軸活海鮮',
         illustration: 'seafood',
         mapSummary: '全天都在美溪沙灘生活圈輕鬆散步或短程車程，距酒店僅 1.1 – 1.5 km',
-        hotelPin: { x: 252, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Hai+San+Be+Ni+2+Da+Nang&waypoints=The+Hideout+Cafe+Da+Nang|Herbal+Spa+Da+Nang&travelmode=driving',
         items: [
           {
@@ -674,9 +1041,15 @@
             district: '五行山區 72/24 Nguyễn Văn Thoại',
             distFromHotel: '1.1 km',
             transport: 'GrabCar 約 4 分鐘／步行 14 分鐘',
-            pin: { x: 222, y: 132 },
+            coords: [16.0486, 108.2414],
             query: 'The Hideout Cafe 72/24 Nguyen Van Thoai Da Nang',
             note: '高分木系咖啡廳，招牌清爽 Salad 與早午餐非常療癒。',
+            reviews: [
+              { who: '早午餐控評價', text: '「藏在美溪巷子裡的森林木系小院，酪梨吐司、健康能量碗與手沖咖啡顏值與味道都在線，環境安靜。」' }
+            ],
+            links: [
+              { label: 'The Hideout 地圖', url: 'https://www.google.com/maps/search/?api=1&query=The+Hideout+Cafe+72%2F24+Nguyen+Van+Thoai+Da+Nang' }
+            ],
             tag: '木系早午餐'
           },
           {
@@ -687,9 +1060,12 @@
             district: '美溪沙灘區（近酒店）',
             distFromHotel: '1.1 km',
             transport: 'GrabCar 約 4 分鐘',
-            pin: { x: 226, y: 86 },
+            coords: [16.0645, 108.2412],
             query: 'Herbal Spa Da Nang',
             note: '行程倒數第二天再按一次，把整趟旅途疲勞歸零（建議提前 1 天預約）。',
+            links: [
+              { label: 'Herbal Spa 官網', url: 'https://herbalspa.vn/' }
+            ],
             tag: '收尾 SPA'
           },
           {
@@ -700,10 +1076,45 @@
             district: '山茶區美溪沙灘北側',
             distFromHotel: '1.5 km',
             transport: 'GrabCar 約 5 分鐘',
-            pin: { x: 242, y: 66 },
+            coords: [16.0682, 108.2454],
             query: 'Hai San Be Ni 2 Da Nang',
             note: '朋友回訪三次的壓軸愛店！水池現挑活螃蟹、瀨尿蝦並自選蒜蓉／椒鹽／清蒸煮法。',
+            reviews: [
+              { who: '朋友回訪 3 次心得', text: '「朋友去峴港回訪三次的壓軸愛店！水池現撈活蟹與瀨尿蝦，選蒜蓉牛油或椒鹽爆炒鮮甜到舔手指，價格實在！」' },
+              { who: '網友攻略提醒', text: '「在地人與遊客都超多，先到水池區挑海鮮秤重確認價錢與煮法再入座，蒜蓉炒蛤蜊與烤扇貝必加點。」' }
+            ],
+            links: [
+              { label: 'Bé Ni 2 Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Hai+San+Be+Ni+2+Da+Nang' }
+            ],
             tag: '壓軸海鮮'
+          }
+        ],
+        backups: [
+          {
+            name: 'Bikini Bottom Express（美溪區美式手工漢堡＆早午餐）',
+            district: '五行山區 An Thượng 2（距酒店 0.9 km）',
+            coords: [16.0488, 108.2458],
+            query: 'Bikini Bottom Express Da Nang',
+            note: '連吃幾天越南菜如果想換換口味，這間離酒店步行 10 分鐘，手工雙層芝士漢堡與奶昔超邪惡。',
+            reviews: [
+              { who: '網友評價', text: '「肉餅多汁焦香、培根給得超豪邁，美式復古裝潢氣氛輕鬆，男生絕對吃得超滿足。」' }
+            ],
+            links: [
+              { label: 'Bikini Bottom 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Bikini+Bottom+Express+Da+Nang' }
+            ]
+          },
+          {
+            name: 'Hải Sản Năm Đảnh（在地人激推平價海鮮大排檔）',
+            district: '山茶區 Trần Quang Khải 巷內（距酒店 4.2 km）',
+            coords: [16.0912, 108.2448],
+            query: 'Hai San Nam Danh Da Nang',
+            note: '若 Bé Ni 2 現場人潮過多想體驗更地道平價的本地大排檔，這間是峴港本地人心頭好。',
+            reviews: [
+              { who: '網友評價', text: '「價錢幾乎是海邊餐廳的一半！香茅蒸蛤蜊、烤章魚與蟹肉湯鮮美划算，建議 17:30 前到免久等。」' }
+            ],
+            links: [
+              { label: 'Năm Đảnh 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Hai+San+Nam+Danh+Da+Nang' }
+            ]
           }
         ]
       },
@@ -715,7 +1126,6 @@
         badge: '12:00 退房・18:30 起飛',
         illustration: 'plane',
         mapSummary: '從酒店往西進市區吃告別午餐（3.2 km），再直達峴港機場 T2（5.5 km）',
-        hotelPin: { x: 252, y: 112 },
         routeUrl: 'https://www.google.com/maps/dir/?api=1&origin=Balcona+Hotel+Da+Nang&destination=Da+Nang+International+Airport+Terminal+2&waypoints=Epic+Vietnamese+Bistro+Da+Nang|Chocolate+Corner+by+Savall+Da+Nang&travelmode=driving',
         items: [
           {
@@ -726,7 +1136,7 @@
             district: 'Balcona Hotel Da Nang',
             distFromHotel: '0 km（起點酒店）',
             transport: '12:00 前辦理退房',
-            pin: { x: 252, y: 112 },
+            coords: [16.0519, 108.2471],
             query: 'Balcona Hotel Da Nang',
             note: '最後看一眼美溪沙灘海景，退房後可先寄放行李或直接帶上 Grab 進市區。',
             tag: '12:00 退房'
@@ -739,9 +1149,17 @@
             district: '海洲區市區核心',
             distFromHotel: '3.2 km',
             transport: 'GrabCar 約 10 分鐘',
-            pin: { x: 144, y: 96 },
+            coords: [16.0672, 108.2226],
             query: 'Epic Vietnamese Bistro Da Nang',
             note: '可刷卡質感越菜館，步行 3 分鐘買手工巧克力作最後手信。',
+            reviews: [
+              { who: '離境前食客推薦', text: '「上飛機前把剩餘越南盾花光＋刷卡補差額最方便！環境雅緻有冷氣，擺盤精緻、菜色清爽不油。」' },
+              { who: '巧克力店口碑', text: '「Chocolate Corner by Savall 的越南單一產區黑巧與百香果夾心巧克力度數高、包裝體面，當手信超有質感。」' }
+            ],
+            links: [
+              { label: 'Epic Bistro 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Epic+Vietnamese+Bistro+Da+Nang' },
+              { label: 'Chocolate Corner 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Chocolate+Corner+by+Savall+Da+Nang' }
+            ],
             tag: '告別午餐'
           },
           {
@@ -752,17 +1170,47 @@
             district: '海洲區 Nguyễn Văn Linh',
             distFromHotel: '5.5 km（距午餐 3.5 km）',
             transport: 'GrabCar 約 12 分鐘（16:00 前抵機場）',
-            pin: { x: 68, y: 118 },
+            coords: [16.0539, 108.2022],
             query: 'Da Nang International Airport Terminal 2',
             note: '18:30 (ICT) 峴港 T2 起飛，預計 21:25 (HKT) 抵達香港國際機場 T1。',
             tag: '返程航班'
+          }
+        ],
+        backups: [
+          {
+            name: 'Maison Marou Café Da Nang（越南國寶級精品手工巧克力店）',
+            district: '海洲區 Bạch Đằng 197 號（距午餐 0.6 km）',
+            coords: [16.0655, 108.2246],
+            query: 'Maison Marou Cafe Da Nang',
+            note: '若 Chocolate Corner 某款禮盒缺貨，這間越南頂級可可品牌旗艦店就在旁邊，還可喝杯濃郁冰可可再走。',
+            reviews: [
+              { who: '網友評價', text: '「越南精品巧克力天花板！包裝極具殖民風美感，推薦海鹽焦糖與越南咖啡口味排裝。」' }
+            ],
+            links: [
+              { label: 'Maison Marou 官網', url: 'https://maisonmarou.com/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=Maison+Marou+Cafe+Da+Nang' }
+            ]
+          },
+          {
+            name: '43 Factory Coffee Roaster（世界級工業風精品咖啡館）',
+            district: '五行山區 Ngũ Hành Sơn（距酒店 1.6 km）',
+            coords: [16.0432, 108.2398],
+            query: '43 Factory Coffee Roaster Da Nang',
+            note: '若退房後想先留在酒店附近喝杯頂級手沖咖啡、晚點再直接叫車去機場，這間建築美感極高。',
+            reviews: [
+              { who: '咖啡愛好者評價', text: '「清水模與錦鯉水池設計如美術館般震撼，咖啡師專業細心，適合安靜享受離境前最後悠閒時光。」' }
+            ],
+            links: [
+              { label: '43 Factory 官網', url: 'https://43factory.coffee/' },
+              { label: 'Google 地圖', url: 'https://www.google.com/maps/search/?api=1&query=43+Factory+Coffee+Roaster+Da+Nang' }
+            ]
           }
         ]
       }
     ];
 
     const CHECKLIST = [
-      { id: 'c1', text: '預約 12/2 19:00 Cabanon Palace 生日晚餐（備註慶生）' },
+      { id: 'c1', text: '已預約 12/2 18:45 Cabanon Palace 生日晚餐（確認碼 #99SPFT・SY W・2位）' },
       { id: 'c2', text: '預約 Pizza 4P’s (Hoang Van Thu) 12/3 18:30 晚餐' },
       { id: 'c3', text: '預約 Herbal Spa 四手聯彈按摩＋越式洗頭（12/4 18:00）' },
       { id: 'c4', text: '購買巴拿山 Sun World 純門票（不買自助餐套票）' },
@@ -776,7 +1224,7 @@
       { t: '2026-12-01T10:45:00+08:00', title: '🛫 去程起飛：HK Express UO556', meta: '12/1 10:45 香港 T2 (UTC+8) → 11:40 峴港 T2 (UTC+7)' },
       { t: '2026-12-01T11:40:00+07:00', title: '🇻🇳 抵達峴港國際機場 T2', meta: '12/1 11:40 (UTC+7) 叫 Grab 前往 Balcona Hotel' },
       { t: '2026-12-02T09:30:00+07:00', title: '🎂 生日快樂！Day 2 粉紅大教堂晨拍', meta: '12/2 09:30 (UTC+7) 越菜午餐・酒店旁咖啡廳・生日 SPA・Cabanon 大餐' },
-      { t: '2026-12-02T19:00:00+07:00', title: '🥂 生日浪漫晚餐：Cabanon Palace', meta: '12/2 19:00 (UTC+7) 隨後可逛山茶夜市喝現榨蘋果汁' },
+      { t: '2026-12-02T18:45:00+07:00', title: '🥂 生日浪漫晚餐：Cabanon Palace（#99SPFT）', meta: '12/2 18:45 (UTC+7)・SY W 2位已確認，隨後可逛山茶夜市喝現榨蘋果汁' },
       { t: '2026-12-03T14:30:00+07:00', title: '🐱 Day 3：Phin Cu 貓狗咖啡廳', meta: '12/3 14:30 (UTC+7) 18:30 吃 Pizza 4P’s' },
       { t: '2026-12-04T08:30:00+07:00', title: '🏔️ Day 4：巴拿山全日行程', meta: '12/4 08:30 (UTC+7) 17:00 前下山・18:00 Herbal Spa 四手按摩' },
       { t: '2026-12-05T10:30:00+07:00', title: '🏮 Day 5：五行山＆會安古鎮燈籠夜', meta: '12/5 10:30 (UTC+7) 吃 Madam Khanh 法包與 Restaurant JAN 煎餅' },
@@ -801,32 +1249,25 @@
       return map[type] || map.beach;
     }
 
+    let leafletMap = null;
+
+    function focusMapPoint(lat, lng, zoomLevel) {
+      if (!leafletMap) return;
+      leafletMap.flyTo([lat, lng], zoomLevel || 15, { duration: 0.6 });
+    }
+
+    function fitDayBounds(dayId) {
+      const day = DAYS.find(d => d.id === dayId);
+      if (!day || !leafletMap) return;
+      const pts = [[HOTEL_COORDS.lat, HOTEL_COORDS.lng], ...day.items.map(it => it.coords)];
+      leafletMap.fitBounds(L.latLngBounds(pts), { padding: [36, 36], maxZoom: 15 });
+    }
+
     function renderDayMap(day) {
       const container = document.getElementById('dayMapCard');
-      const hp = day.hotelPin;
-      const polyPoints = day.items.map(it => `${it.pin.x},${it.pin.y}`).join(' ');
-      const radialLines = day.items.map(it => {
-        if (it.pin.x === hp.x && it.pin.y === hp.y) return '';
-        return `<line x1="${hp.x}" y1="${hp.y}" x2="${it.pin.x}" y2="${it.pin.y}" stroke="#C68B73" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.65"/>`;
-      }).join('');
-
-      const stopNodes = day.items.map(it => {
-        const isHotelSpot = it.pin.x === hp.x && it.pin.y === hp.y;
-        if (isHotelSpot) return '';
-        const labelOffsetX = it.pin.x > 225 ? -6 : 8;
-        const anchor = it.pin.x > 225 ? 'end' : 'start';
-        const labelOffsetY = it.pin.y < 55 ? 13 : -7;
-        return `
-          <g>
-            <circle cx="${it.pin.x}" cy="${it.pin.y}" r="8.5" fill="#5E7469" stroke="#FAF8F5" stroke-width="2"/>
-            <text x="${it.pin.x}" y="${it.pin.y + 3}" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">${it.step}</text>
-            <text x="${it.pin.x + labelOffsetX}" y="${it.pin.y + labelOffsetY}" text-anchor="${anchor}" font-size="8.5" font-weight="700" fill="#2F3437">${it.shortName}</text>
-          </g>
-        `;
-      }).join('');
 
       const distRows = day.items.map(it => `
-        <div class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-2xl bg-morandi-surface/80 dark:bg-[#171A1E] text-xs">
+        <button type="button" onclick="focusMapPoint(${it.coords[0]}, ${it.coords[1]}, 15)" class="w-full text-left flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-2xl bg-morandi-surface/80 hover:bg-morandi-surface dark:bg-[#171A1E] dark:hover:bg-[#242930] text-xs transition">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-5 h-5 rounded-full bg-morandi-sageDark text-white dark:bg-[#8FB0A0] dark:text-[#15181B] text-[10px] font-extrabold flex items-center justify-center shrink-0">${it.step}</span>
             <div class="truncate">
@@ -837,49 +1278,92 @@
           <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-morandi-terracotta/15 text-morandi-terracottaDark dark:text-[#E6AF98] tabular-nums">
             距酒店 ${it.distFromHotel}
           </span>
-        </div>
+        </button>
       `).join('');
 
       container.innerHTML = `
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
             <div class="text-xs font-extrabold flex items-center gap-1.5">
-              <span>🗺️ ${day.label} 位置與酒店距離圖</span>
+              <span>🗺️ ${day.label} 真實比例互動地圖（可縮放・拖曳）</span>
             </div>
             <p class="text-[11px] text-morandi-muted dark:text-[#9FA6B0] mt-0.5">${day.mapSummary}</p>
           </div>
-          <a href="${day.routeUrl}" target="_blank" rel="noopener" class="shrink-0 text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-morandi-terracotta/15 text-morandi-terracottaDark dark:text-[#E6AF98] hover:opacity-80">
-            全天路線 ↗
-          </a>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="fitDayBounds('${day.id}')" class="text-[11px] font-bold px-2 py-1.5 rounded-xl bg-morandi-surface dark:bg-[#171A1E] border border-morandi-line dark:border-[#323841] text-morandi-ink dark:text-[#D5D9DF]">
+              總覽全天
+            </button>
+            <a href="${day.routeUrl}" target="_blank" rel="noopener" class="text-[11px] font-bold px-2.5 py-1.5 rounded-xl bg-morandi-terracotta/15 text-morandi-terracottaDark dark:text-[#E6AF98] hover:opacity-80">
+              導航 ↗
+            </a>
+          </div>
         </div>
 
-        <div class="rounded-2xl overflow-hidden border border-morandi-line dark:border-[#323841] bg-[#E8EFEA]">
-          <svg viewBox="0 0 320 165" class="w-full h-auto block" role="img" aria-label="${day.label} 景點與酒店相對位置圖">
-            <rect x="0" y="0" width="320" height="165" fill="#DCE8EC"/>
-            <path d="M 0,0 L 238,0 C 245,35 248,75 256,115 C 262,140 272,155 280,165 L 0,165 Z" fill="#F5F1EA" stroke="#CFC6B8" stroke-width="1.8"/>
-            <path d="M 176,0 C 172,48 170,95 162,165" fill="none" stroke="#B8D4DF" stroke-width="6" stroke-linecap="round"/>
-            <text x="292" y="45" font-size="8.5" font-weight="700" fill="#5D7E8C" text-anchor="middle">南中國海</text>
-            <text x="292" y="57" font-size="7.5" fill="#5D7E8C" text-anchor="middle">美溪海岸</text>
-            <text x="162" y="22" font-size="7.5" font-weight="700" fill="#5D7E8C" text-anchor="middle">韓江</text>
-
-            ${radialLines}
-            <polyline points="${polyPoints}" fill="none" stroke="#5E7469" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="0.85"/>
-            ${stopNodes}
-
-            <g>
-              <circle cx="${hp.x}" cy="${hp.y}" r="11" fill="#C68B73" fill-opacity="0.25"/>
-              <circle cx="${hp.x}" cy="${hp.y}" r="7" fill="#C68B73" stroke="#FFFFFF" stroke-width="2"/>
-              <text x="${hp.x}" y="${hp.y + 2.8}" text-anchor="middle" font-size="8" font-weight="800" fill="#FFFFFF">H</text>
-              <rect x="${hp.x - 42}" y="${hp.y + 10}" width="84" height="14" rx="4" fill="#FFFFFF" stroke="#C68B73" stroke-width="1"/>
-              <text x="${hp.x}" y="${hp.y + 19.5}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#A86E56">🏨 Balcona 酒店</text>
-            </g>
-          </svg>
+        <div class="rounded-2xl overflow-hidden border border-morandi-line dark:border-[#323841] relative">
+          <div id="realLeafletMap" class="w-full h-64 sm:h-72"></div>
         </div>
 
-        <div class="mt-2.5 space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] text-morandi-muted dark:text-[#9FA6B0] mt-1.5 px-1">
+          <span>雙指或點擊 ＋ / － 可自由縮放比例（左下角附真實比例尺）</span>
+          <span>點擊下方地點可定位</span>
+        </div>
+
+        <div class="mt-2 space-y-1.5">
           ${distRows}
         </div>
       `;
+
+      if (leafletMap) {
+        leafletMap.remove();
+        leafletMap = null;
+      }
+
+      if (typeof L !== 'undefined') {
+        leafletMap = L.map('realLeafletMap', {
+          zoomControl: true,
+          attributionControl: false
+        });
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          maxZoom: 19
+        }).addTo(leafletMap);
+
+        L.control.scale({ imperial: false, metric: true, position: 'bottomleft' }).addTo(leafletMap);
+
+        const boundsPts = [[HOTEL_COORDS.lat, HOTEL_COORDS.lng]];
+
+        // Hotel marker
+        const hotelIcon = L.divIcon({
+          className: '',
+          html: '<div class="morandi-hotel-pin">H</div>',
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+        L.marker([HOTEL_COORDS.lat, HOTEL_COORDS.lng], { icon: hotelIcon, zIndexOffset: 500 })
+          .addTo(leafletMap)
+          .bindTooltip('🏨 Balcona 酒店', { permanent: true, direction: 'bottom', offset: [0, 12], className: 'morandi-tooltip' });
+
+        // Stop markers (no lines)
+        day.items.forEach(it => {
+          boundsPts.push(it.coords);
+          const isSameAsHotel = Math.abs(it.coords[0] - HOTEL_COORDS.lat) < 0.0005 && Math.abs(it.coords[1] - HOTEL_COORDS.lng) < 0.0005;
+          if (isSameAsHotel) return;
+
+          const pinIcon = L.divIcon({
+            className: '',
+            html: `<div class="morandi-pin">${it.step}</div>`,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          });
+
+          L.marker(it.coords, { icon: pinIcon })
+            .addTo(leafletMap)
+            .bindTooltip(`${it.step}. ${it.shortName}`, { permanent: true, direction: 'top', offset: [0, -12], className: 'morandi-tooltip' })
+            .bindPopup(`<strong>${it.step}. ${it.name}</strong><br/><span style="font-size:11px;color:#6C7378;">${it.time}・距酒店 ${it.distFromHotel}</span>`);
+        });
+
+        leafletMap.fitBounds(L.latLngBounds(boundsPts), { padding: [36, 36], maxZoom: 15 });
+      }
     }
 
     function renderTabs() {
@@ -896,6 +1380,32 @@
           </button>
         `;
       }).join('');
+    }
+
+    function renderReviewsAndLinks(item) {
+      const reviewsHtml = (item.reviews && item.reviews.length)
+        ? `<div class="mt-2.5 space-y-1.5 bg-morandi-surface/75 dark:bg-[#171A1E] rounded-2xl p-2.5 border border-morandi-line/60 dark:border-[#2C323B]">
+            ${item.reviews.map(r => `
+              <div class="text-[11px] leading-relaxed">
+                <span class="font-extrabold text-morandi-sageDark dark:text-[#9FC0B0]">💬 ${r.who}：</span>
+                <span class="text-morandi-ink/90 dark:text-[#D5D9DF]">${r.text}</span>
+              </div>
+            `).join('')}
+          </div>`
+        : '';
+
+      const linksHtml = (item.links && item.links.length)
+        ? `<div class="mt-2 flex flex-wrap gap-1.5">
+            ${item.links.map(lk => `
+              <a href="${lk.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-xl bg-morandi-terracotta/15 text-morandi-terracottaDark dark:text-[#E6AF98] hover:opacity-80 transition">
+                <span>🔗 ${lk.label}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            `).join('')}
+          </div>`
+        : '';
+
+      return reviewsHtml + linksHtml;
     }
 
     function renderDay() {
@@ -922,7 +1432,7 @@
       renderDayMap(day);
 
       const list = document.getElementById('timelineList');
-      list.innerHTML = day.items.map(item => {
+      const mainCardsHtml = day.items.map(item => {
         const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query)}`;
         return `
           <article class="bg-morandi-card dark:bg-[#202429] border border-morandi-line dark:border-[#30363E] rounded-3xl p-4 shadow-sm">
@@ -945,6 +1455,8 @@
             </div>
             <p class="text-xs text-morandi-ink/90 dark:text-[#D5D9DF] mt-2 leading-relaxed">${item.note}</p>
 
+            ${renderReviewsAndLinks(item)}
+
             <div class="mt-3 pt-2.5 border-t border-dashed border-morandi-line dark:border-[#323841] flex items-center justify-between gap-2 flex-wrap">
               <span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-xl bg-morandi-surface dark:bg-[#171A1E] text-morandi-ink dark:text-[#D5D9DF]">
                 🚗 ${item.transport}
@@ -957,6 +1469,43 @@
           </article>
         `;
       }).join('');
+
+      const backupsHtml = (day.backups && day.backups.length)
+        ? `<div class="pt-1 space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-xs font-extrabold tracking-wide text-morandi-slate dark:text-[#9AB0C1]">
+                🌿 ${day.label} 後備彈性方案（若滿座、天氣變化或想加碼）
+              </span>
+            </div>
+            ${day.backups.map((bk, idx) => {
+              const bkMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bk.query)}`;
+              return `
+                <article class="bg-morandi-card/85 dark:bg-[#1D2126] border border-dashed border-morandi-slate/50 dark:border-[#3A434E] rounded-3xl p-4 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-morandi-slate/15 text-morandi-slate dark:text-[#A4B9CA]">
+                      後備選項 ${idx + 1}
+                    </span>
+                    <span class="text-[11px] text-morandi-muted dark:text-[#9FA6B0]">📍 ${bk.district}</span>
+                  </div>
+                  <h4 class="text-sm font-bold leading-snug mt-1">${bk.name}</h4>
+                  <p class="text-xs text-morandi-ink/90 dark:text-[#D5D9DF] mt-1.5 leading-relaxed">${bk.note}</p>
+                  ${renderReviewsAndLinks(bk)}
+                  <div class="mt-2.5 pt-2 border-t border-dashed border-morandi-line dark:border-[#323841] flex items-center justify-between gap-2">
+                    <button type="button" onclick="focusMapPoint(${bk.coords[0]}, ${bk.coords[1]}, 15); window.scrollTo({ top: 320, behavior: 'smooth' });" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-morandi-surface dark:bg-[#171A1E] text-morandi-ink dark:text-[#D5D9DF]">
+                      🗺️ 在地圖查看位置
+                    </button>
+                    <a href="${bkMapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-xl bg-morandi-slate text-white dark:bg-[#8DA3B5] dark:text-[#15181B]">
+                      <span>Maps 導航</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>`
+        : '';
+
+      list.innerHTML = mainCardsHtml + backupsHtml;
     }
 
     function selectDay(id) {
